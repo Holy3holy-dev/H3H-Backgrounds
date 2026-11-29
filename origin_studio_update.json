@@ -1,9 +1,9 @@
 {
-    "versionCode": 116,
-    "versionName": "2.9.3",
-    "apkUrl": "https://github.com/Holy3holy-dev/OriginOS-Studio/releases/download/v2.9.3/OriginOS-Studio-2.9.3.apk",
-    "apkSizeBytes": 5612982,
+    "versionCode": 117,
+    "versionName": "2.9.4",
+    "apkUrl": "https://github.com/Holy3holy-dev/OriginOS-Studio/releases/download/v2.9.4/OriginOS-Studio-2.9.4.apk",
+    "apkSizeBytes": 6449551,
     "bannerUrl": "https://raw.githubusercontent.com/elementary/wallpapers/master/backgrounds/odin.jpg",
     "catalogUrl": "https://raw.githubusercontent.com/Holy3holy-dev/OriginOS-Studio/main/catalog.json",
-    "changelog": "• **Добавление виджетов без лишних запросов разрешений:**\n  – убраны повторные запросы «Ярлыки рабочего стола (авто-добавление)» при нажатии на виджеты на китайской OriginOS;\n  – нажатие на любой виджет в Студии теперь сразу открывает родную карточку виджета на рабочем столе Vivo с кнопкой «Добавить» и перетаскиванием.\n• **Обновлённая витрина и HD-превью в «Комплектах Origin»:**\n  – сглаженные стеклянные превью высокого разрешения для всех 13 виджетов, точные размеры ячеек сетки (`4×2`, `4×1`, `2×2`, `2×1`, `1×1`) и аккуратные названия карточек."
+    "changelog": "• **Рабочее добавление виджетов из Студии (`JUMP_ORIGIN`):**\n  – добавлено системное разрешение `com.bbk.launcher2.permission.JUMP_ORIGIN`: нажатие на любой виджет в Студии сразу открывает родной экран OriginOS на выбранном виджете с кнопкой «Добавить комплект» без пустых запросов подтверждения.\n• **Исправлены превью и поиск в «Комплектах Origin»:**\n  – убраны старые кэшированные заглушки и подключены новые стеклянные HD-превью `preview_studio_v2_*` для всех 13 виджетов;\n  – обновлены подписи виджетов (`... • Студия`) для удобного отображения и поиска по слову «студия» в «Комплектах Origin»."
 }
