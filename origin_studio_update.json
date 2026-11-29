@@ -1,9 +1,9 @@
 {
-    "versionCode": 120,
-    "versionName": "2.9.7",
-    "apkUrl": "https://github.com/Holy3holy-dev/OriginOS-Studio/releases/download/v2.9.7/OriginOS-Studio-2.9.7.apk",
-    "apkSizeBytes": 6457743,
+    "versionCode": 121,
+    "versionName": "2.9.8",
+    "apkUrl": "https://github.com/Holy3holy-dev/OriginOS-Studio/releases/download/v2.9.8/OriginOS-Studio-2.9.8.apk",
+    "apkSizeBytes": 6474127,
     "bannerUrl": "https://raw.githubusercontent.com/elementary/wallpapers/master/backgrounds/odin.jpg",
     "catalogUrl": "https://raw.githubusercontent.com/Holy3holy-dev/OriginOS-Studio/main/catalog.json",
-    "changelog": "• **Свободное изменение размера всех виджетов Студии на рабочем столе:**\n  – сняты жёсткие ограничения `minResizeWidth` / `minResizeHeight`, чтобы виджеты можно было компактно поджимать под любую плотную сетку рабочего стола OriginOS без потери полезного места.\n• **Истинно чёрный AMOLED (`#000000`) и чистые силуэты игр без белых кругов.**"
+    "changelog": "• **Быстрая перенастройка виджетов прямо с рабочего стола OriginOS:**\n  – добавлена системная поддержка кнопки «Изменить / Настроить» при удержании виджетов Студии на рабочем столе (Фото / Полароид, Погода, Обратный отсчёт, Быстрая заметка, Список задач).\n• **Визуальный редактор режимов отдельной иконки:**\n  – в диалоге редактирования любого приложения добавлена полоса с живыми мини-превью 4 режимов рендера (`Авто`, `Гравюра`, `В рамке`, `Оригинал 1:1`)."
 }
