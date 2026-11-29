@@ -1,9 +1,9 @@
 {
-    "versionCode": 119,
-    "versionName": "2.9.6",
-    "apkUrl": "https://github.com/Holy3holy-dev/OriginOS-Studio/releases/download/v2.9.6/OriginOS-Studio-2.9.6.apk",
-    "apkSizeBytes": 6453647,
+    "versionCode": 120,
+    "versionName": "2.9.7",
+    "apkUrl": "https://github.com/Holy3holy-dev/OriginOS-Studio/releases/download/v2.9.7/OriginOS-Studio-2.9.7.apk",
+    "apkSizeBytes": 6457743,
     "bannerUrl": "https://raw.githubusercontent.com/elementary/wallpapers/master/backgrounds/odin.jpg",
     "catalogUrl": "https://raw.githubusercontent.com/Holy3holy-dev/OriginOS-Studio/main/catalog.json",
-    "changelog": "• **Истинно чёрный стиль значков AMOLED (`#000000`):**\n  – убран серо-синий градиент и размытое двоение контуров: подложка всех значков `1×1`, карточек и живых системных иконок теперь 100% чёрная OLED `#000000` с чётким контрастным символом выбранной палитры без сжатия сторонних значков в мини-квадрат.\n• **Исправлены белые круги на играх и сложных иконках (`Material You`, `AMOLED`, `Жидкое стекло`):**\n  – устранена круговая заливка полнокадровых игровых обложек и изолюминантных круглых медальонов: теперь извлекается детальный графический силуэт без сплошных белых шаров."
+    "changelog": "• **Свободное изменение размера всех виджетов Студии на рабочем столе:**\n  – сняты жёсткие ограничения `minResizeWidth` / `minResizeHeight`, чтобы виджеты можно было компактно поджимать под любую плотную сетку рабочего стола OriginOS без потери полезного места.\n• **Истинно чёрный AMOLED (`#000000`) и чистые силуэты игр без белых кругов.**"
 }
