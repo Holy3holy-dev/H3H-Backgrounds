@@ -1,9 +1,9 @@
 {
-    "versionCode": 117,
-    "versionName": "2.9.4",
-    "apkUrl": "https://github.com/Holy3holy-dev/OriginOS-Studio/releases/download/v2.9.4/OriginOS-Studio-2.9.4.apk",
+    "versionCode": 118,
+    "versionName": "2.9.5",
+    "apkUrl": "https://github.com/Holy3holy-dev/OriginOS-Studio/releases/download/v2.9.5/OriginOS-Studio-2.9.5.apk",
     "apkSizeBytes": 6449551,
     "bannerUrl": "https://raw.githubusercontent.com/elementary/wallpapers/master/backgrounds/odin.jpg",
     "catalogUrl": "https://raw.githubusercontent.com/Holy3holy-dev/OriginOS-Studio/main/catalog.json",
-    "changelog": "• **Рабочее добавление виджетов из Студии (`JUMP_ORIGIN`):**\n  – добавлено системное разрешение `com.bbk.launcher2.permission.JUMP_ORIGIN`: нажатие на любой виджет в Студии сразу открывает родной экран OriginOS на выбранном виджете с кнопкой «Добавить комплект» без пустых запросов подтверждения.\n• **Исправлены превью и поиск в «Комплектах Origin»:**\n  – убраны старые кэшированные заглушки и подключены новые стеклянные HD-превью `preview_studio_v2_*` для всех 13 виджетов;\n  – обновлены подписи виджетов (`... • Студия`) для удобного отображения и поиска по слову «студия» в «Комплектах Origin»."
+    "changelog": "• **Исправлена отрисовка виджета «Сейчас играет» на рабочем столе:**\n  – устранён сбой `InflateException` (вечная белая плашка загрузки) в макете `widget_origin_music.xml` путём замены базового `<View>` на разрешённый в `RemoteViews` `<FrameLayout>`.\n• **Рабочее добавление виджетов из Студии (`JUMP_ORIGIN`):**\n  – нажатие на любой виджет в Студии сразу открывает родной экран OriginOS на выбранном виджете с кнопкой «Добавить комплект».\n• **Новые стеклянные HD-превью в «Комплектах Origin»:**\n  – сглаженные стеклянные превью `preview_studio_v2_*` для всех 13 виджетов и поиск по слову «студия»."
 }
