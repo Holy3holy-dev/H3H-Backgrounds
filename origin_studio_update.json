@@ -1,9 +1,9 @@
 {
-    "versionCode": 129,
-    "versionName": "2.9.16",
-    "apkUrl": "https://github.com/Holy3holy-dev/OriginOS-Studio/releases/download/v2.9.16/OriginOS-Studio-2.9.16.apk",
-    "apkSizeBytes": 6544115,
+    "versionCode": 130,
+    "versionName": "2.9.17",
+    "apkUrl": "https://github.com/Holy3holy-dev/OriginOS-Studio/releases/download/v2.9.17/OriginOS-Studio-2.9.17.apk",
+    "apkSizeBytes": 6564768,
     "bannerUrl": "https://raw.githubusercontent.com/elementary/wallpapers/master/backgrounds/odin.jpg",
     "catalogUrl": "https://raw.githubusercontent.com/Holy3holy-dev/OriginOS-Studio/main/catalog.json",
-    "changelog": "• **Кнопка Telegram и поддержка проекта на главном экране:**\n  – добавлена круглая кнопка быстрого перехода в Telegram-канал автора `✈` (`t.me/holy3holy`) в шапку приложения;\n  – снизу витрины «Мастерская» добавлены компактные карточки `✈ Telegram-канал H3H` (`t.me/holy3holy`) и `♥ Поддержать проект` (DonationAlerts: `donationalerts.com/r/holy3holy`);\n  – во вкладке «Система → Дополнительно» добавлена кнопка `Поддержать проект • DonationAlerts` рядом с кнопкой Telegram (RU / EN).\n• **Сохранены все возможности версии 2.9.15:**\n  – живые стеклянные виджеты OriginOS 7 (`Liquid Glass`), реактивная синхронизация стекла `JOB_ID_GLASS_SYNC = 7403`, стеклянные виджет-иконки `1×1` и масштаб карточек (`75%–108%`)."
+    "changelog": "• **Изоляция группы «Живого стекла» (`mGroupId = 307`) и расцветка `1×1`:**\n  – добавлена отдельная группа материала для тонированных плиток `1×1`, чтобы линза/блик не смешивались с базовыми системными виджетами;\n  – добавлены настройки динамической расцветки стекла и плитки `1×1` (Нейтральное, Обои, Палитра, Свой цвет) и гибкая настройка скругления углов `1×1`.\n• **Исправлено растягивание стеклянных иконок `1×1 → 4×4`:**\n  – пересчёт учитывает актуальные `newOptions` при изменении размера, а сетл-перерисовка стекла (`450 / 1250 мс`) и обновлённые пороги радиусов не обрезают линзу.\n• **Непрерывное пакетное добавление иконок `1×1` без Shizuku:**\n  – диалог `Добавить пачкой (списком 1×1)`, автоматическое переоткрытие витрины виджетов по очереди (с Shizuku и без Shizuku), откат очереди при отмене и интерактивное уведомление-пульт `Добавить: ...`.\n• **Сохранены все возможности версии 2.9.16:**\n  – кнопки Telegram (`t.me/holy3holy`) и DonationAlerts, живые стеклянные виджеты OriginOS 7 (`Liquid Glass`) и масштаб карточек (`75%–108%`)."
 }
