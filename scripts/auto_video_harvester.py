@@ -43,6 +43,7 @@ from scripts.title_id_resolver import TitleIdResolver
 from h3h_studio.core.steamgriddb import SteamGridDBClient
 from h3h_studio.core.google_drive import GoogleDriveHelper, GoogleDriveClient
 from h3h_studio.core.github_publisher import GitHubPublisher
+from h3h_studio.core.github_storage import GitHubMediaStorage
 from tg_bot.config import (
     GDRIVE_FOLDER_ID,
     GDRIVE_AFTER_DARK_FOLDER_ID,
@@ -773,16 +774,16 @@ class AutoVideoHarvester:
             if not ok or not out_mp4.exists() or out_mp4.stat().st_size == 0:
                 return False
 
-            print(f"  -> Uploading to Google Drive...")
-            up_res = GoogleDriveClient.upload_file(out_mp4, self.folder_id, gdrive_token)
+            storage_bucket = "ad" if self.mode == "after_dark" else "main"
+            print(f"  -> Uploading to GitHub Releases ({storage_bucket})...")
+            up_res = GitHubMediaStorage.upload_file(out_mp4, bucket=storage_bucket, generate_preview=True)
             fid = up_res.get("id")
             if not fid:
-                print("  [!] Failed to upload to Google Drive.")
+                print("  [!] Failed to upload to GitHub Releases.")
                 return False
 
-            GoogleDriveClient.make_public(fid, gdrive_token)
-            direct_url = GoogleDriveHelper.to_direct_download_url(fid)
-            preview_url = GoogleDriveHelper.to_preview_url(fid)
+            direct_url = up_res.get("directUrl", "")
+            preview_url = up_res.get("previewUrl", "")
 
             size_bytes = out_mp4.stat().st_size
             h_sha = hashlib.sha256(out_mp4.read_bytes()).hexdigest().upper()

@@ -37,6 +37,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "studio"))
 
 from h3h_studio.core.google_drive import GoogleDriveHelper, GoogleDriveClient
 from h3h_studio.core.github_publisher import GitHubPublisher
+from h3h_studio.core.github_storage import GitHubMediaStorage
 from scripts.title_id_resolver import TitleIdResolver
 from tg_bot.config import (
     GDRIVE_FOLDER_ID,
@@ -453,18 +454,17 @@ def process_local_wallpaper_engine(limit: int = 15) -> int:
         file_sha256 = compute_sha256(out_mp4)
         size_bytes = out_mp4.stat().st_size
 
-        # Select Google Drive folder
-        target_folder = GDRIVE_FOLDER_ID if target_cat == "MAIN" else GDRIVE_AFTER_DARK_FOLDER_ID
-        print(f"  -> Uploading to Google Drive ({size_bytes / 1024 / 1024:.2f} MB)...")
-        gdrive_token = get_gdrive_token() or gdrive_token
+        # Upload to GitHub Media Storage
+        storage_bucket = "main" if target_cat == "MAIN" else "ad"
+        print(f"  -> Uploading to GitHub Releases ({storage_bucket}, {size_bytes / 1024 / 1024:.2f} MB)...")
         try:
-            up_res = GoogleDriveClient.upload_file(out_mp4, target_folder, gdrive_token)
+            up_res = GitHubMediaStorage.upload_file(out_mp4, bucket=storage_bucket, generate_preview=True)
             file_id = up_res.get("id") or up_res.get("fileId")
-            direct_url = up_res.get("directUrl") or f"https://drive.google.com/uc?export=download&id={file_id}"
-            preview_url = up_res.get("previewUrl") or f"https://drive.google.com/thumbnail?id={file_id}&sz=w640"
-            print(f"  [+] Uploaded! File ID: {file_id}")
+            direct_url = up_res.get("directUrl", "")
+            preview_url = up_res.get("previewUrl", "")
+            print(f"  [+] Uploaded! Asset ID: {file_id}")
         except Exception as e:
-            print(f"  [-] Google Drive upload failed: {e}")
+            print(f"  [-] GitHub upload failed: {e}")
             continue
 
         # Generate and upload Video Icon if needed (for Switch Main titles)
@@ -474,8 +474,8 @@ def process_local_wallpaper_engine(limit: int = 15) -> int:
                 print(f"  -> Generating Ultra-HQ 256x256 Video Icon for {gname}...")
                 if generate_video_icon(out_mp4, icon_mp4):
                     try:
-                        GoogleDriveClient.upload_file(icon_mp4, GDRIVE_ICONS_FOLDER_ID, gdrive_token)
-                        print(f"  [+] Video Icon uploaded to Google Drive!")
+                        GitHubMediaStorage.upload_file(icon_mp4, bucket="icons", generate_preview=False)
+                        print(f"  [+] Video Icon uploaded to GitHub Releases!")
                     except Exception as ie:
                         print(f"  [-] Icon upload warning: {ie}")
 

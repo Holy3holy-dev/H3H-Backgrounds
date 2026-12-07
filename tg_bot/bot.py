@@ -62,6 +62,7 @@ from tg_bot.config import (
 from scripts.title_id_resolver import TitleIdResolver
 from h3h_studio.core.google_drive import GoogleDriveHelper, GoogleDriveClient
 from h3h_studio.core.github_publisher import GitHubPublisher
+from h3h_studio.core.github_storage import GitHubMediaStorage
 
 # Auto-detect local proxy for stable Telegram connectivity
 local_proxy = detect_local_proxy()
@@ -742,19 +743,14 @@ def get_catalog_stats() -> dict:
 
 @bot.message_handler(commands=["status", "ping"])
 def handle_status(message: types.Message):
-    access_tok, folder_id = get_gdrive_auth("standard")
-    last_err = getattr(GoogleDriveHelper, "last_error", "Нет деталей")
-    if access_tok:
-        gdrive_status = "✅ Авторизован (токен получен)"
-    else:
-        gdrive_status = f"❌ Ошибка: {last_err}"
+    storage_status = "✅ GitHub Releases (H3H-Media-Storage)" if GITHUB_TOKEN else "❌ GitHub токен не задан"
 
     stats = get_catalog_stats()
     bot.reply_to(
         message,
         f"🤖 <b>H3H Uploader Bot Status</b>\n\n"
-        f"• <b>Версия:</b> v1.3.6-cloud\n"
-        f"• <b>Google Drive:</b> {gdrive_status}\n"
+        f"• <b>Версия:</b> v1.4.0-github-storage\n"
+        f"• <b>Хранилище:</b> {storage_status}\n"
         f"• <b>Каталог H3H:</b> {stats['std_games']} игр ({stats['std_vars']} видеофонов)\n"
         f"• <b>Видеоиконки 4IFIR:</b> {stats['std_icons']} иконок ({stats['std_icon_games']} тайтлов)\n"
         f"• <b>Каталог After Dark:</b> {stats['ad_games']} игр ({stats['ad_vars']} видеофонов)\n"
@@ -1649,24 +1645,15 @@ def _do_single_publish_async(chat_id: int, message_id: int, sess: dict):
 
         bot.edit_message_text(
             "⏳ <b>Обработка ролика...</b>\n"
-            "2/3: ☁️ Загрузка на Google Диск...",
+            "2/3: ☁️ Загрузка в хранилище GitHub Releases...",
             chat_id=chat_id,
             message_id=message_id,
             parse_mode="HTML"
         )
 
-        # Step 2: Google Drive Upload
+        # Step 2: GitHub Media Storage Upload
         category = sess.get("category", "standard")
-        access_tok, folder_id = get_gdrive_auth(category)
-        if not access_tok:
-            bot.edit_message_text(
-                "❌ <b>Ошибка авторизации Google Drive</b>\nТокен истёк или недоступен. Обратитесь к администратору бота.",
-                chat_id=chat_id,
-                message_id=message_id,
-                parse_mode="HTML"
-            )
-            reset_session(chat_id)
-            return
+        storage_bucket = "ad" if category == "after_dark" else "main"
 
         direct_url = ""
         preview_url = ""
@@ -1677,15 +1664,16 @@ def _do_single_publish_async(chat_id: int, message_id: int, sess: dict):
         # Upload cover if produced
         if out_mp4 and out_mp4.exists():
             bot.edit_message_text(
-                "⏳ <b>Загрузка...</b>\n2/3: ☁️ Загрузка фона на Google Диск...",
+                "⏳ <b>Загрузка...</b>\n2/3: ☁️ Загрузка фона в GitHub Releases...",
                 chat_id=chat_id,
                 message_id=message_id,
                 parse_mode="HTML"
             )
-            upload_res = GoogleDriveClient.upload_file(
+            upload_res = GitHubMediaStorage.upload_file(
                 file_path=out_mp4,
-                folder_id=folder_id,
-                token=access_tok
+                bucket=storage_bucket,
+                token=GITHUB_TOKEN,
+                generate_preview=True
             )
             direct_url = upload_res.get("directUrl", "")
             preview_url = upload_res.get("previewUrl", "")
@@ -1694,15 +1682,16 @@ def _do_single_publish_async(chat_id: int, message_id: int, sess: dict):
         # Upload icon if produced
         if out_icon_mp4 and out_icon_mp4.exists():
             bot.edit_message_text(
-                "⏳ <b>Загрузка...</b>\n2/3: 🔲 Загрузка видеоиконки в облако...",
+                "⏳ <b>Загрузка...</b>\n2/3: 🔲 Загрузка видеоиконки в GitHub Releases...",
                 chat_id=chat_id,
                 message_id=message_id,
                 parse_mode="HTML"
             )
-            i_upload_res = GoogleDriveClient.upload_file(
+            i_upload_res = GitHubMediaStorage.upload_file(
                 file_path=out_icon_mp4,
-                folder_id=GDRIVE_ICONS_FOLDER_ID,
-                token=access_tok
+                bucket="icons",
+                token=GITHUB_TOKEN,
+                generate_preview=False
             )
             icon_direct_url = i_upload_res.get("directUrl", "")
             icon_size = i_upload_res.get("size", out_icon_mp4.stat().st_size)
@@ -1856,11 +1845,7 @@ def process_batch_upload(chat_id: int, msg_id: int, items: List[Dict[str, Any]],
     total = len(items)
     success_count = 0
     target_catalog_rel = CATALOG_PATH_AFTER_DARK if category == "after_dark" else CATALOG_PATH_STANDARD
-
-    access_tok, folder_id = get_gdrive_auth(category)
-    if not access_tok:
-        bot.edit_message_text("❌ Ошибка авторизации Google Drive (токен истёк).", chat_id=chat_id, message_id=msg_id)
-        return
+    storage_bucket = "ad" if category == "after_dark" else "main"
 
     published_titles = []
     codec_tag = "HEVC (H.265)" if codec == "hevc" else "H.264"
@@ -1871,7 +1856,7 @@ def process_batch_upload(chat_id: int, msg_id: int, items: List[Dict[str, Any]],
                 f"⏳ <b>Пакетная обработка ({idx}/{total}):</b>\n\n"
                 f"🎮 <b>{item['game_name']}</b>\n"
                 f"🎬 Вариант: <i>{item['variant_name']}</i>\n"
-                f"⚙️ Быстрая конвертация 720p ({codec_tag}) ➔ Google Диск...",
+                f"⚙️ Быстрая конвертация 720p ({codec_tag}) ➔ GitHub Releases...",
                 chat_id=chat_id,
                 message_id=msg_id,
                 parse_mode="HTML"
@@ -1891,10 +1876,11 @@ def process_batch_upload(chat_id: int, msg_id: int, items: List[Dict[str, Any]],
                 item_codec = codec
                 transcode_to_switch_720p(src_vid, out_mp4, out_thumb, codec=item_codec)
 
-            upload_res = GoogleDriveClient.upload_file(
+            upload_res = GitHubMediaStorage.upload_file(
                 file_path=out_mp4,
-                folder_id=folder_id,
-                token=access_tok
+                bucket=storage_bucket,
+                token=GITHUB_TOKEN,
+                generate_preview=True
             )
 
             direct_url = upload_res.get("directUrl")
