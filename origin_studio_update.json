@@ -1,9 +1,9 @@
 {
-    "versionCode": 136,
-    "versionName": "2.9.22",
-    "apkUrl": "https://github.com/Holy3holy-dev/OriginOS-Studio/releases/download/v2.9.22/OriginOS-Studio-2.9.22.apk",
-    "apkSizeBytes": 6979233,
+    "versionCode": 137,
+    "versionName": "2.9.23",
+    "apkUrl": "https://github.com/Holy3holy-dev/OriginOS-Studio/releases/download/v2.9.23/OriginOS-Studio-2.9.23.apk",
+    "apkSizeBytes": 6983329,
     "bannerUrl": "https://raw.githubusercontent.com/elementary/wallpapers/master/backgrounds/odin.jpg",
     "catalogUrl": "https://raw.githubusercontent.com/Holy3holy-dev/OriginOS-Studio/main/catalog.json",
-    "changelog": "• **Исправление анимации сворачивания приложений на стеклянных виджетах OriginOS 7:**\n  – устранён баг лаунчера BBKLauncher2, при котором во время закрытия приложения к стеклянному виджету 1×1..4×4 прилетал уменьшенный острый прямоугольник по границам логотипа и резко щёлкал в полную плитку;\n  – добавлены 4 невидимых осевых краевых якоря (в дополнение к угловым), устойчивых к круглому и капсульному GPU-скруглению (HardwareRenderer), и защищены все остальные стеклянные виджеты Студии (часы, календарь, погода, музыка, батарея, заметка, фото, монитор, отсчёт, задачи, KWGT и стек)."
+    "changelog": "• **Живые виджет-иконки с аппаратным стеклом:**\n  – исправлена рандомная поломка анимации закрытия приложений и обрезка острым квадратом с обоями на OriginOS 7 (удалена конфликтующая метадата `vivo.support.material.widget`).\n• **Стеклянные `.itz`-иконки и морф-карточки:**\n  – усилен оптический торец краёв и углов (`iOS 26 Glass` / `Liquid Glass`) для ровного сворачивания анимации.\n• **Чистый рабочий стол:**\n  – скрыты системные подписи под виджетами Студии на рабочем столе."
 }
