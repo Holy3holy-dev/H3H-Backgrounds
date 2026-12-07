@@ -1,0 +1,9 @@
+{
+    "versionCode": 137,
+    "versionName": "2.9.23",
+    "apkUrl": "https://github.com/Holy3holy-dev/OriginOS-Studio/releases/download/v2.9.23/OriginOS-Studio-2.9.23.apk",
+    "apkSizeBytes": 6983329,
+    "bannerUrl": "https://raw.githubusercontent.com/elementary/wallpapers/master/backgrounds/odin.jpg",
+    "catalogUrl": "https://raw.githubusercontent.com/Holy3holy-dev/OriginOS-Studio/main/catalog.json",
+    "changelog": "• **Живые виджет-иконки с аппаратным стеклом:**\n  – исправлена рандомная поломка анимации закрытия приложений и обрезка острым квадратом с обоями на OriginOS 7 (удалена конфликтующая метадата `vivo.support.material.widget`).\n• **Стеклянные `.itz`-иконки и морф-карточки:**\n  – усилен оптический торец краёв и углов (`iOS 26 Glass` / `Liquid Glass`) для ровного сворачивания анимации.\n• **Чистый рабочий стол:**\n  – скрыты системные подписи под виджетами Студии на рабочем столе."
+}
