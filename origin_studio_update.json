@@ -1,9 +1,9 @@
 {
-    "versionCode": 137,
-    "versionName": "2.9.23",
-    "apkUrl": "https://github.com/Holy3holy-dev/OriginOS-Studio/releases/download/v2.9.23/OriginOS-Studio-2.9.23.apk",
-    "apkSizeBytes": 6983329,
+    "versionCode": 138,
+    "versionName": "2.9.24",
+    "apkUrl": "https://github.com/Holy3holy-dev/OriginOS-Studio/releases/download/v2.9.24/OriginOS-Studio-2.9.24.apk",
+    "apkSizeBytes": 6987691,
     "bannerUrl": "https://raw.githubusercontent.com/elementary/wallpapers/master/backgrounds/odin.jpg",
     "catalogUrl": "https://raw.githubusercontent.com/Holy3holy-dev/OriginOS-Studio/main/catalog.json",
-    "changelog": "• **Живые виджет-иконки с аппаратным стеклом:**\n  – исправлена рандомная поломка анимации закрытия приложений и обрезка острым квадратом с обоями на OriginOS 7 (удалена конфликтующая метадата `vivo.support.material.widget`).\n• **Стеклянные `.itz`-иконки и морф-карточки:**\n  – усилен оптический торец краёв и углов (`iOS 26 Glass` / `Liquid Glass`) для ровного сворачивания анимации.\n• **Чистый рабочий стол:**\n  – скрыты системные подписи под виджетами Студии на рабочем столе."
+    "changelog": "• **Живые виджет-иконки (`1×1..4×4`) с аппаратным стеклом:**\n  – возвращена нативная анимация закрытия с живым аппаратным стеклом (`vivo.support.material.widget=true` — в полёте летит целое стекло с прозрачными углами без «голой иконки» и без серой рамки);\n  – возвращено эталонное сочное преломление стекла `140/60` с мягкой защитой от «песочных часов» на узких кругах и капсулах;\n  – полностью скрыты системные подписи «Студия OriginOS» под виджет-иконками `1×1` и `2×1..4×4`;\n  – выровнена компактная высота однострочных виджетов `2×1` (`60 dp`) и защищены полукруглые торцы капсул в полёте (`bg_widget_icon_tile_edges`) без скачка высоты и без бокового среза."
 }
