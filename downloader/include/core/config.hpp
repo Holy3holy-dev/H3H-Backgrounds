@@ -75,7 +75,7 @@ public:
 
     // Application Version
 
-    static constexpr const char* APP_VERSION = "1.5.0";
+    static constexpr const char* APP_VERSION = "1.5.1";
 
     static constexpr const char* VERSION_CHECK_URL =
 

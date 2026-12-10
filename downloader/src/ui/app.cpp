@@ -1627,6 +1627,12 @@ void App::update() {
         }
     }
 
+    // Каталог, вшитый в .nro, и cache.json устаревают: всегда подтягиваем свежий каталог при запуске.
+    if (!m_startupCatalogFetched && SDL_GetTicks() > 1500) {
+        m_startupCatalogFetched = true;
+        fetchRemoteCatalog();
+    }
+
     // Proactive background update check after UI has settled (after 2 seconds)
     if (!m_startupUpdateChecked && SDL_GetTicks() > 2000) {
         m_startupUpdateChecked = true;
@@ -1849,6 +1855,16 @@ void App::processSingleDownloadTask(int taskIdx) {
         if (taskIdx < 0 || taskIdx >= static_cast<int>(m_downloadQueue.size())) {
             m_isProcessingQueue.store(false);
             return;
+        }
+        // Задача хранит копию варианта на момент постановки в очередь.
+        // Берём актуальные ссылки из текущего каталога: после смены хранилища старые ссылки мертвы.
+        if (const GameCatalogEntry* fresh = m_catalogManager.findByTitleId(m_downloadQueue[taskIdx].titleId)) {
+            for (const auto& fv : fresh->variants) {
+                if (!fv.id.empty() && fv.id == m_downloadQueue[taskIdx].variant.id) {
+                    m_downloadQueue[taskIdx].variant = fv;
+                    break;
+                }
+            }
         }
         m_downloadQueue[taskIdx].state = TaskState::Downloading;
         currentTask = m_downloadQueue[taskIdx];

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-13T11:05:40.212333+00:00",
+  "updatedAt": "2026-12-10T17:52:43Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -363,30 +363,6 @@
       "title": "Worms WMD [NSZ][RUS/Multi6]",
       "publisher": "Unknown",
       "variants": [
-        {
-          "id": "var-standard",
-          "name": "Standard",
-          "style": "Animated Art",
-          "version": "1.0",
-          "url": "https://drive.google.com/uc?export=download&id=1-xmJ_5PsqPcDiJuy3jU_SQmjxAD6q3aT",
-          "previewUrl": "https://drive.google.com/thumbnail?id=1-xmJ_5PsqPcDiJuy3jU_SQmjxAD6q3aT&sz=w640",
-          "sizeBytes": 3670016,
-          "sha256": "",
-          "durationSec": 20.0,
-          "author": "Holy3holy-dev",
-          "codec": "h264",
-          "width": 1280,
-          "height": 720,
-          "fps": 30.0,
-          "hasAudio": false,
-          "notes": "Google Drive: 01001AE005166000.mp4",
-          "hasIcon": true,
-          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/1xwOlDh_4szhVMMcOMOhtg6tGVWZTYtnN.mp4",
-          "iconSizeBytes": 290712,
-          "iconCodec": "h264",
-          "iconWidth": 256,
-          "iconHeight": 256
-        },
         {
           "id": "icon-01001ae005166000",
           "name": "4IFIR Иконка: Worms WMD [NSZ][RUS/Multi6]",
@@ -997,30 +973,6 @@
           "fps": 30.0,
           "hasAudio": false,
           "notes": "Google Drive: 01006A800016E000_Smash_Bros_Ultimate.mp4",
-          "hasIcon": true,
-          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/1ZBmbBEYOpjbOlQxGdqRq3DGh2tqe5CKg.mp4",
-          "iconSizeBytes": 12307,
-          "iconCodec": "h264",
-          "iconWidth": 256,
-          "iconHeight": 256
-        },
-        {
-          "id": "var-standard",
-          "name": "Standard",
-          "style": "Animated Art",
-          "version": "1.0",
-          "url": "https://drive.google.com/uc?export=download&id=13L0QbHKRxLh3im4P3R6GBcLSvy2xnbZo",
-          "previewUrl": "https://drive.google.com/thumbnail?id=13L0QbHKRxLh3im4P3R6GBcLSvy2xnbZo&sz=w640",
-          "sizeBytes": 5762988,
-          "sha256": "",
-          "durationSec": 20.0,
-          "author": "Holy3holy-dev",
-          "codec": "h264",
-          "width": 1280,
-          "height": 720,
-          "fps": 30.0,
-          "hasAudio": false,
-          "notes": "Google Drive: 01006A800016E000.mp4",
           "hasIcon": true,
           "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/1ZBmbBEYOpjbOlQxGdqRq3DGh2tqe5CKg.mp4",
           "iconSizeBytes": 12307,
@@ -2184,24 +2136,6 @@
           "iconCodec": "h264",
           "iconWidth": 256,
           "iconHeight": 256
-        },
-        {
-          "id": "var-standard",
-          "name": "Standard",
-          "style": "Animated Art",
-          "version": "1.0",
-          "url": "https://drive.google.com/uc?export=download&id=1QHnHwbIO1GD4D-rfA4-MAD-o0JElkeH-",
-          "previewUrl": "https://drive.google.com/thumbnail?id=1QHnHwbIO1GD4D-rfA4-MAD-o0JElkeH-&sz=w640",
-          "sizeBytes": 2137545,
-          "sha256": "",
-          "durationSec": 20.0,
-          "author": "Holy3holy-dev",
-          "codec": "h264",
-          "width": 1280,
-          "height": 720,
-          "fps": 30.0,
-          "hasAudio": false,
-          "notes": "Google Drive: 01007EF00011E000.mp4"
         },
         {
           "id": "mv_980ef1be",
@@ -43383,56 +43317,13 @@
       "titleId": "01009C701A35E000",
       "title": "Last Labyrinth -Lucidity Lost-",
       "publisher": "AMATA K.K.",
-      "variants": [
-        {
-          "id": "var-3ef03d15",
-          "name": "Trailer remix",
-          "style": "Community Animated",
-          "version": "1.0",
-          "url": "https://drive.google.com/uc?export=download&id=1xRuKJSprYX2OWQS9zeAdxYC4IxL3a9VJ",
-          "previewUrl": "https://drive.google.com/thumbnail?id=1xRuKJSprYX2OWQS9zeAdxYC4IxL3a9VJ&sz=w640",
-          "sizeBytes": 19588537,
-          "sha256": "",
-          "durationSec": 20.0,
-          "author": "@Secondchancetomourn",
-          "codec": "h264",
-          "width": 1280,
-          "height": 720,
-          "fps": 30.0,
-          "hasAudio": false,
-          "notes": "Submitted via Telegram by @Secondchancetomourn"
-        }
-      ]
+      "variants": []
     },
     {
       "titleId": "010067300059A000",
       "title": "Mario + Rabbids Битва за королевство",
       "publisher": "Ubisoft",
       "variants": [
-        {
-          "id": "var-1676691e",
-          "name": "Trailer remix",
-          "style": "Community Animated",
-          "version": "1.0",
-          "url": "https://drive.google.com/uc?export=download&id=1-ZCEdAVt9dwh53N9e4MqvD8smQXaTeFs",
-          "previewUrl": "https://drive.google.com/thumbnail?id=1-ZCEdAVt9dwh53N9e4MqvD8smQXaTeFs&sz=w640",
-          "sizeBytes": 19884431,
-          "sha256": "",
-          "durationSec": 20.0,
-          "author": "@Secondchancetomourn",
-          "codec": "h264",
-          "width": 1280,
-          "height": 720,
-          "fps": 30.0,
-          "hasAudio": false,
-          "notes": "Submitted via Telegram by @Secondchancetomourn",
-          "hasIcon": true,
-          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/1hEE_6SiQiCWTgeQx-5JgaC0Ylma6DHCM.mp4",
-          "iconSizeBytes": 923894,
-          "iconCodec": "h264",
-          "iconWidth": 256,
-          "iconHeight": 256
-        },
         {
           "id": "v_330d3a32",
           "name": "Sandrone Marionette Genshin Impact",
@@ -58853,24 +58744,6 @@
           "notes": "Submitted via Telegram by @MoeWalls"
         },
         {
-          "id": "var-f58df6b4",
-          "name": "Dynamic Action",
-          "style": "Community Animated",
-          "version": "1.0",
-          "url": "https://drive.google.com/uc?export=download&id=1CsSvit6aYXrgDMfQfeCfZOfe9V5ufQ88",
-          "previewUrl": "https://drive.google.com/thumbnail?id=1CsSvit6aYXrgDMfQfeCfZOfe9V5ufQ88&sz=w640",
-          "sizeBytes": 20157361,
-          "sha256": "",
-          "durationSec": 20.0,
-          "author": "@Secondchancetomourn",
-          "codec": "h264",
-          "width": 1280,
-          "height": 720,
-          "fps": 30.0,
-          "hasAudio": false,
-          "notes": "Submitted via Telegram by @Secondchancetomourn"
-        },
-        {
           "id": "icon-05988a343c507000",
           "name": "4IFIR Ultra-HQ: Metal Gear Rising: Revengeance",
           "style": "4IFIR Dynamic Icon",
@@ -61491,30 +61364,6 @@
       "title": "The Legend of Zelda: The Wind Waker HD",
       "publisher": "Nintendo",
       "variants": [
-        {
-          "id": "var-8705568a",
-          "name": "The Great Sea Intro & Sailing",
-          "style": "Cinematic",
-          "version": "1.0",
-          "url": "https://drive.google.com/uc?export=download&id=1Jb8_zkql6D8W18F-WTC4tmgsFpu_JSTR",
-          "previewUrl": "https://drive.google.com/thumbnail?id=1Jb8_zkql6D8W18F-WTC4tmgsFpu_JSTR&sz=w640",
-          "sizeBytes": 19192088,
-          "sha256": "",
-          "durationSec": 20.0,
-          "author": "@Secondchancetomourn",
-          "codec": "h264",
-          "width": 1280,
-          "height": 720,
-          "fps": 30.0,
-          "hasAudio": false,
-          "hasIcon": true,
-          "notes": "Submitted via Telegram by @Secondchancetomourn",
-          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/1BxMmUwbspG5rySvXLALDjgyEByLTI0Tw.mp4",
-          "iconSizeBytes": 373219,
-          "iconCodec": "hevc",
-          "iconWidth": 256,
-          "iconHeight": 256
-        },
         {
           "id": "var-windwaker-pixel",
           "name": "The Great Sea Pixel Art (60fps)",
@@ -180133,6 +179982,6 @@
     }
   ],
   "totalGames": 5423,
-  "totalVariants": 7246,
+  "totalVariants": 7239,
   "lastUpdated": "2026-11-13T06:33:24Z"
 }

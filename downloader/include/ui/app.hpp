@@ -433,6 +433,7 @@ private:
 
     // Thread-safe async startup update check
     bool m_startupUpdateChecked{false};
+    bool m_startupCatalogFetched{false};
     std::thread m_startupUpdateThread;
     std::atomic<bool> m_isCheckingUpdateStartup{false};
     std::atomic<bool> m_startupUpdateDone{false};
