@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T22:52:36Z",
+  "updatedAt": "2026-12-21T23:34:18Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -102110,7 +102110,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": true,
-          "notes": "Switch 720p 30fps H264 | Rise of the Triad: Ludicrous Edition — R"
+          "notes": "Switch 720p 30fps H264 | Rise of the Triad: Ludicrous Edition — R",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_d3fa90b400b66716.mp4",
+          "iconSizeBytes": 99162,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -192025,5 +192031,5 @@
   ],
   "totalGames": 5447,
   "totalVariants": 7759,
-  "lastUpdated": "2026-12-21T22:52:36Z"
+  "lastUpdated": "2026-12-21T23:34:18Z"
 }
