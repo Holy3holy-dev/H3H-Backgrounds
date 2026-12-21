@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T16:55:27Z",
+  "updatedAt": "2026-12-21T17:25:56Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -27556,7 +27556,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100BF500207C000_Bloodstained__Ritual_of_the_Night___5.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100BF500207C000_Bloodstained__Ritual_of_the_Night___5.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_a131c75013bfea9d.mp4",
+          "iconSizeBytes": 207381,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         },
         {
           "id": "v_21d9f68c",
@@ -28058,6 +28064,42 @@
       "title": "SOMA [NSZ][RUS (Voice Mod.)/Multi8]",
       "publisher": "Abylight Barcelona",
       "variants": [
+        {
+          "id": "sgdb_888e09248a",
+          "name": "SteamGridDB Hero #5",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_a6bc6998b8b432b6.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_a6bc6998b8b432b6.jpg",
+          "sizeBytes": 4621110,
+          "sha256": "A6BC6998B8B432B66D1478E5BEFAEB58FDA7E849179AF225F43298755170F831",
+          "durationSec": 14.4,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (65493КБ -> 4512КБ)"
+        },
+        {
+          "id": "sgdb_fd0d4cefa2",
+          "name": "SteamGridDB Hero #4",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_1e281b0e040457ab.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_1e281b0e040457ab.jpg",
+          "sizeBytes": 4599157,
+          "sha256": "1E281B0E040457AB42264D9D4FC77242CA4A06130E297BBCDFD349B5BD29F954",
+          "durationSec": 14.27,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (48148КБ -> 4491КБ)"
+        },
         {
           "id": "var-1tuN5f2l",
           "name": "SOMA",
@@ -63610,6 +63652,24 @@
       "publisher": "Nintendo Switch",
       "iconUrl": "https://raw.githubusercontent.com/Langegen/switch-game-collection/main/covers/01004C300E9F0000.jpg",
       "variants": [
+        {
+          "id": "sgdb_29bded2e9e",
+          "name": "SteamGridDB Hero #5",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_33e2e7cb5f9ec733.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_33e2e7cb5f9ec733.jpg",
+          "sizeBytes": 1615364,
+          "sha256": "33E2E7CB5F9EC733B8AF88610F543CCEDF54CB63EA82E4CDBC45DE55DCF3FC7C",
+          "durationSec": 5.97,
+          "author": "SGDB/Strik3rz",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (6405КБ -> 1577КБ)"
+        },
         {
           "id": "v_29bded2e",
           "name": "Paper Mario: The Origami King Hero",
@@ -181782,6 +181842,6 @@
     }
   ],
   "totalGames": 5423,
-  "totalVariants": 7335,
-  "lastUpdated": "2026-12-21T16:55:27Z"
+  "totalVariants": 7338,
+  "lastUpdated": "2026-12-21T17:25:56Z"
 }
