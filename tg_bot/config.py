@@ -6,8 +6,25 @@ import os
 import socket
 from pathlib import Path
 
-# Telegram Bot Token (obtained via @BotFather in Telegram)
-BOT_TOKEN = os.getenv("BOT_TOKEN", "8930658933:AAEBml3fA4huJmEeSDPKxJJBpPJ_O77-HEI")
+# Telegram Bot Token (MUST be set via BOT_TOKEN env var on Render or local gitignored .env — NEVER hardcode!)
+def _load_dotenv_value(key: str) -> str:
+    val = (os.getenv(key) or "").strip()
+    if val:
+        return val
+    root = Path(__file__).parent.parent.resolve()
+    for env_path in (root / ".env", root / "tg_bot" / ".env"):
+        if env_path.exists():
+            for line in env_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+                line = line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                k, v = line.split("=", 1)
+                if k.strip() == key:
+                    return v.strip().strip("\"'")
+    return ""
+
+
+BOT_TOKEN = _load_dotenv_value("BOT_TOKEN")
 
 _PROJECT_ROOT = Path(__file__).parent.parent.resolve()
 

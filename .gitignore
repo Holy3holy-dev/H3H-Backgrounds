@@ -35,3 +35,7 @@ Thumbs.db
 permanent_gdrive_credentials.txt
 *.token
 *.zip
+
+.env
+.env.*
+tg_bot/.env

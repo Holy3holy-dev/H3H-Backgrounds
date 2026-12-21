@@ -75,6 +75,12 @@ if local_proxy:
     os.environ["http_proxy"] = local_proxy
     os.environ["https_proxy"] = local_proxy
 
+if not BOT_TOKEN:
+    raise RuntimeError(
+        "BOT_TOKEN не задан! Укажите переменную окружения BOT_TOKEN в настройках Render "
+        "(или в локальном файле .env, который не коммитится в Git)."
+    )
+
 bot = telebot.TeleBot(BOT_TOKEN, parse_mode="HTML")
 
 # --- Cloud Web Health Check Server & Anti-Sleep Self-Pinger (Port 10000 for Render) ---
@@ -2130,6 +2136,19 @@ def handle_text_fallback(message: types.Message):
 # ----------------- Main Entrypoint -----------------
 
 def main():
+    # При каждом старте гарантированно очищаем чужие вебхуки/кнопки мини-приложений и ставим чистые команды
+    try:
+        bot.delete_webhook(drop_pending_updates=False)
+        bot.set_chat_menu_button(menu_button=types.MenuButtonDefault())
+        bot.set_my_commands([
+            types.BotCommand("start", "Запуск и инструкция"),
+            types.BotCommand("status", "Статус бота и каталога"),
+            types.BotCommand("icons", "Список игр с видеоиконками"),
+        ])
+        print("[*] Telegram menu button reset to default & commands synced.")
+    except Exception as e:
+        print(f"[!] Menu/command sync notice: {e}")
+
     print("=" * 60)
     print("  H3H BACKGROUNDS - COMMUNITY TELEGRAM UPLOADER BOT")
     print(f"  Bot Username: @h3h_uploader_bot")
