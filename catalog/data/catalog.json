@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T20:16:33Z",
+  "updatedAt": "2026-12-21T20:24:55Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -37720,7 +37720,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01001260143FC000_Townscaper.mp4"
+          "notes": "SteamGridDB Animated Grid: 01001260143FC000_Townscaper.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_2961caa563f7780a.mp4",
+          "iconSizeBytes": 21800,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -37745,7 +37751,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100F7600F3B8000_Tangle_Tower.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100F7600F3B8000_Tangle_Tower.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_b34e5858999bbae8.mp4",
+          "iconSizeBytes": 123660,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -37754,6 +37766,42 @@
       "title": "Griftlands [NSP][RUS/Multi9]",
       "publisher": "Klei Entertainment Inc.",
       "variants": [
+        {
+          "id": "sgdb_04a6f91a18",
+          "name": "SteamGridDB Hero #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_2668a0658f56a4f6.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_2668a0658f56a4f6.jpg",
+          "sizeBytes": 581792,
+          "sha256": "2668A0658F56A4F638B1E03E82D0727E961AFC1C28F1C97E22614719CF5B8141",
+          "durationSec": 3.83,
+          "author": "SGDB/ECHOSUD",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (7859КБ -> 568КБ)"
+        },
+        {
+          "id": "sgdb_152e2bfa6d",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_4616c64b5d2ae2e4.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_4616c64b5d2ae2e4.jpg",
+          "sizeBytes": 353155,
+          "sha256": "4616C64B5D2AE2E492800AA0E03E92450B5633BF93ADD458F99FA1C5258811BB",
+          "durationSec": 3.43,
+          "author": "SGDB/ECHOSUD",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (4694КБ -> 344КБ)"
+        },
         {
           "id": "var-1-Gb7zbr",
           "name": "Griftlands",
@@ -37805,6 +37853,30 @@
       "publisher": "Devolver Digital",
       "variants": [
         {
+          "id": "sgdb_1c8c40bf02",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_92fdb255ab867dde.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_92fdb255ab867dde.jpg",
+          "sizeBytes": 357151,
+          "sha256": "92FDB255AB867DDE2C8D9B2D1CAC384C3BD93E94C0AA2F69BDC43AE2440B1C7D",
+          "durationSec": 4.47,
+          "author": "SGDB/SomeJegs",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (275КБ -> 348КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_4c30be9ba2d60b5c.mp4",
+          "iconSizeBytes": 47021,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
           "id": "var-1j3tfSbZ",
           "name": "Loop Hero",
           "style": "Animated Art",
@@ -37845,7 +37917,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100447018BAE000_Lost_in_Play.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100447018BAE000_Lost_in_Play.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_6b41a63ec359e95b.mp4",
+          "iconSizeBytes": 138619,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -37879,6 +37957,48 @@
       "title": "Saeko Giantess Dating Sim [NSP][RUS/Multi10]",
       "publisher": "Serenity Forge, Hyper Real",
       "variants": [
+        {
+          "id": "sgdb_5e20bfe614",
+          "name": "SteamGridDB Hero #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_a875a0ae21d37363.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_a875a0ae21d37363.jpg",
+          "sizeBytes": 526927,
+          "sha256": "A875A0AE21D37363E9BA75C126C6DF9552D11907C9E31841555117CDC6AC4911",
+          "durationSec": 17.9,
+          "author": "SGDB/Rosebonbon",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (414КБ -> 514КБ)"
+        },
+        {
+          "id": "sgdb_3539784f99",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_3e0ac5ecb3b7f2ee.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_3e0ac5ecb3b7f2ee.jpg",
+          "sizeBytes": 510230,
+          "sha256": "3E0AC5ECB3B7F2EEAE211F9F6CE7ACF5C20E98A38F62AE6941D828C4A9CA3F3D",
+          "durationSec": 17.9,
+          "author": "SGDB/Rosebonbon",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (609КБ -> 498КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_9452826a57e93ee2.mp4",
+          "iconSizeBytes": 40993,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1twHFLs9",
           "name": "Saeko Giantess Dating Sim",
@@ -37920,7 +38040,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01003BC010208000_Pilgrims.mp4"
+          "notes": "SteamGridDB Animated Grid: 01003BC010208000_Pilgrims.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_61a3857dfa473148.mp4",
+          "iconSizeBytes": 79098,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -37945,7 +38071,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01007F2019132000_Dorfromantik.mp4"
+          "notes": "SteamGridDB Animated Grid: 01007F2019132000_Dorfromantik.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_80e96a8340a0f8af.mp4",
+          "iconSizeBytes": 78050,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -37970,7 +38102,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100CEA007D09000_Crypt_of_the_NecroDancer___Hatsune_Miku_.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100CEA007D09000_Crypt_of_the_NecroDancer___Hatsune_Miku_.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_88826bfac3234dfd.mp4",
+          "iconSizeBytes": 30629,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -37979,6 +38117,30 @@
       "title": "Trombone Champ [NSZ][ENG]",
       "publisher": "Holy Wow Studios",
       "variants": [
+        {
+          "id": "sgdb_cb47bf93d0",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_7e2081243db65981.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_7e2081243db65981.jpg",
+          "sizeBytes": 880849,
+          "sha256": "7E2081243DB65981FF9DB2147004D586AA43B2FC919D4484E7F52394FF2DAF0C",
+          "durationSec": 2.37,
+          "author": "SGDB/RoughSocks",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (9455КБ -> 860КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_6af33d3341eeccc0.mp4",
+          "iconSizeBytes": 91591,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1Lcp0W16",
           "name": "Trombone Champ",
@@ -38154,7 +38316,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100FCF002A58000_Ultimate_Chicken_Horse.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100FCF002A58000_Ultimate_Chicken_Horse.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_058bd6baeafb18e5.mp4",
+          "iconSizeBytes": 20343,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -38163,6 +38331,30 @@
       "title": "Death and Taxes [NSZ][RUS (Mod.)/ENG]",
       "publisher": "Pineapple Works",
       "variants": [
+        {
+          "id": "sgdb_82786035b9",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_df8f08fb35c4d8d9.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_df8f08fb35c4d8d9.jpg",
+          "sizeBytes": 1198850,
+          "sha256": "DF8F08FB35C4D8D9F574C9B44E73FF77F16B90C17109C83E6FD20F04F4A3E4AA",
+          "durationSec": 8.17,
+          "author": "SGDB/cosminnicu",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (3903КБ -> 1170КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_c9bc57da9fcb9581.mp4",
+          "iconSizeBytes": 93118,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1j6Sy-Be",
           "name": "Death and Taxes",
@@ -38189,6 +38381,30 @@
       "publisher": "Klei Entertainment Inc.",
       "variants": [
         {
+          "id": "sgdb_974087a6f2",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_06194acd07cf552e.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_06194acd07cf552e.jpg",
+          "sizeBytes": 825931,
+          "sha256": "06194ACD07CF552E9FCEBF4538EEC694BF98AD963192B2B3CBCB43CAC3D0B095",
+          "durationSec": 6.0,
+          "author": "SGDB/cosminnicu",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (4345КБ -> 806КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_4460b77fb5c9460b.mp4",
+          "iconSizeBytes": 127541,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
           "id": "var-1pJ4MIOr",
           "name": "Mark of the Ninja Remastered",
           "style": "Animated Art",
@@ -38214,6 +38430,30 @@
       "publisher": "Amanita Design",
       "variants": [
         {
+          "id": "sgdb_b86f9557fb",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_d9ec06cbf903f00c.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_d9ec06cbf903f00c.jpg",
+          "sizeBytes": 1724065,
+          "sha256": "D9EC06CBF903F00CD13F383CE5126D322D9A903ABA119614ABF813E6CAD93D76",
+          "durationSec": 7.6,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (52921КБ -> 1683КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_baee9853e993a5f4.mp4",
+          "iconSizeBytes": 142818,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
           "id": "var-1_90182b",
           "name": "Machinarium",
           "style": "Animated Art",
@@ -38238,6 +38478,30 @@
       "title": "Chants of Sennaar [NSP][RUS/Multi10]",
       "publisher": "Focus Entertainment",
       "variants": [
+        {
+          "id": "sgdb_eda04b825c",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_bbda6b39fb8647e0.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_bbda6b39fb8647e0.jpg",
+          "sizeBytes": 431538,
+          "sha256": "BBDA6B39FB8647E07AA48D12E664734FF41D4865E555D67382CFD10CB33FFA2F",
+          "durationSec": 6.3,
+          "author": "SGDB/cosminnicu",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (2460КБ -> 421КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_3d2184f0fcd191f3.mp4",
+          "iconSizeBytes": 61231,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-16Dm2znW",
           "name": "Chants of Sennaar",
@@ -38279,7 +38543,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100FD901000C000_Heaven_s_Vault.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100FD901000C000_Heaven_s_Vault.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_361517e9be71c31f.mp4",
+          "iconSizeBytes": 33300,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -38288,6 +38558,30 @@
       "title": "Broken Reality [NSZ][ENG]",
       "publisher": "Digital Tribe",
       "variants": [
+        {
+          "id": "sgdb_46603acfba",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_b77ddce675d1bcb9.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_b77ddce675d1bcb9.jpg",
+          "sizeBytes": 601510,
+          "sha256": "B77DDCE675D1BCB9A4709A06C101BD3E0AF750D2FC2A703FA9640C9E15AE89BC",
+          "durationSec": 1.47,
+          "author": "SGDB/effcol",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (1294КБ -> 587КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_13b0f4e8cb6efee1.mp4",
+          "iconSizeBytes": 41325,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1i3hIZ_w",
           "name": "Broken Reality",
@@ -38329,7 +38623,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100CD6023C84000_Achilles_Survivor.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100CD6023C84000_Achilles_Survivor.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_aba69c4679af73ec.mp4",
+          "iconSizeBytes": 56682,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -38354,7 +38654,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 010069200EB80000_Ministry_of_Broadcast.mp4"
+          "notes": "SteamGridDB Animated Grid: 010069200EB80000_Ministry_of_Broadcast.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_3b848392ab8295c0.mp4",
+          "iconSizeBytes": 73755,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -38404,7 +38710,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01002D3007962000_Sundered_Eldritch.mp4"
+          "notes": "SteamGridDB Animated Grid: 01002D3007962000_Sundered_Eldritch.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_d3056ebd0e093697.mp4",
+          "iconSizeBytes": 66298,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -38413,6 +38725,24 @@
       "title": "Iron Meat [NSZ][RUS/Multi13]",
       "publisher": "Retroware, Screenwave Media",
       "variants": [
+        {
+          "id": "sgdb_8a621979d3",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_1abeadec24deed50.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_1abeadec24deed50.jpg",
+          "sizeBytes": 2014059,
+          "sha256": "1ABEADEC24DEED50CFD14465EE862F31565E4849B184882095FDDB07B3D7B527",
+          "durationSec": 6.0,
+          "author": "SGDB/shingo3",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (7272КБ -> 1966КБ)"
+        },
         {
           "id": "var-1OwcYjcz",
           "name": "Iron Meat",
@@ -38439,6 +38769,30 @@
       "publisher": "Neowiz",
       "variants": [
         {
+          "id": "sgdb_8a1a0dd06f",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_3584f95d8daeb962.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_3584f95d8daeb962.jpg",
+          "sizeBytes": 1339733,
+          "sha256": "3584F95D8DAEB962039C6357B92D636DDECD8C610F06C642960FD9D2ABA4C77E",
+          "durationSec": 10.03,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (30201КБ -> 1308КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_70bcdef20b2b2958.mp4",
+          "iconSizeBytes": 149106,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
           "id": "var-1LvftGmX",
           "name": "Skul the Hero Slayer + Mythology Pack",
           "style": "Animated Art",
@@ -38463,6 +38817,42 @@
       "title": "Darkest Dungeon II (2) + DLC Inhuman Bondage, The Binding Blade, Infernal Pack, Hero Origin [NSZ][RUS/Multi14]",
       "publisher": "Red Hook Studios",
       "variants": [
+        {
+          "id": "sgdb_f69d5fdc87",
+          "name": "SteamGridDB Hero #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_e78a1437a9b9b471.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_e78a1437a9b9b471.jpg",
+          "sizeBytes": 1811074,
+          "sha256": "E78A1437A9B9B47103C6B6139AD5848AA3A7F214A2331FBC53D022C1D493337E",
+          "durationSec": 9.67,
+          "author": "SGDB/ECHOSUD",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (13406КБ -> 1768КБ)"
+        },
+        {
+          "id": "sgdb_ffdb5f3fec",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_4820f16bac872577.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_4820f16bac872577.jpg",
+          "sizeBytes": 202023,
+          "sha256": "4820F16BAC872577B99C60A5192C80E265D08A7537144AEDD7069C4D99C10490",
+          "durationSec": 2.0,
+          "author": "SGDB/ECHOSUD",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (27395КБ -> 197КБ)"
+        },
         {
           "id": "var-1uG3cToU",
           "name": "Darkest Dungeon II + Inhuman Bondage, The Binding Blade, Infernal Pack, Hero Origin",
@@ -188328,6 +188718,6 @@
     }
   ],
   "totalGames": 5423,
-  "totalVariants": 7624,
-  "lastUpdated": "2026-12-21T20:16:33Z"
+  "totalVariants": 7639,
+  "lastUpdated": "2026-12-21T20:24:55Z"
 }
