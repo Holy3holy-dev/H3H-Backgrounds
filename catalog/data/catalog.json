@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T21:24:42Z",
+  "updatedAt": "2026-12-21T21:38:31Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -81732,7 +81732,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": true,
-          "notes": "Switch 720p 30fps H264 | Easy Delivery Co. — Easy Delivery Co. | "
+          "notes": "Switch 720p 30fps H264 | Easy Delivery Co. — Easy Delivery Co. | ",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_14d4ea5dfa24f2ab.mp4",
+          "iconSizeBytes": 32862,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -191035,5 +191041,5 @@
   ],
   "totalGames": 5423,
   "totalVariants": 7723,
-  "lastUpdated": "2026-12-21T21:24:42Z"
+  "lastUpdated": "2026-12-21T21:38:31Z"
 }
