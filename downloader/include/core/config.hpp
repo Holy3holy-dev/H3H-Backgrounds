@@ -81,7 +81,7 @@ public:
 
     // Application Version
 
-    static constexpr const char* APP_VERSION = "1.7.0";
+    static constexpr const char* APP_VERSION = "1.8.0";
 
     static constexpr const char* VERSION_CHECK_URL =
         "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Backgrounds/main/version.json";
@@ -136,6 +136,32 @@ public:
 
         return upper;
 
+    }
+
+    // Виртуальные 16-hex Title ID для свободных коллекций и кастомных портов (Nintendo их не использует):
+    // 0000000000000000 — Свободная коллекция (After Dark / Universal)
+    // 0A01............ — PS Vita (порты / Vita2HOS / форвардеры)
+    // 0A02............ — PSP (PPSSPP / форвардеры)
+    // 0A03............ — Xbox 360 (XenonRecomp / порты)
+    // 0A04............ — PC / Homebrew Port (фанатские порты)
+    static bool isVirtualPlatformTitleId(const std::string& titleId) {
+        if (titleId.length() != 16) return false;
+        std::string norm = normalizeTitleId(titleId);
+        if (norm == "0000000000000000") return true;
+        return norm.rfind("0A01", 0) == 0 ||
+               norm.rfind("0A02", 0) == 0 ||
+               norm.rfind("0A03", 0) == 0 ||
+               norm.rfind("0A04", 0) == 0;
+    }
+
+    static std::string getVirtualPlatformLabel(const std::string& titleId) {
+        if (titleId.length() != 16) return "";
+        std::string norm = normalizeTitleId(titleId);
+        if (norm.rfind("0A01", 0) == 0) return "PS Vita";
+        if (norm.rfind("0A02", 0) == 0) return "PSP";
+        if (norm.rfind("0A03", 0) == 0) return "Xbox 360";
+        if (norm.rfind("0A04", 0) == 0) return "Port";
+        return "";
     }
 
 

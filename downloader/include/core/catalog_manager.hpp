@@ -39,6 +39,12 @@ public:
     // Find game by Title ID (strictly case-insensitive)
     const GameCatalogEntry* findByTitleId(const std::string& titleId) const;
 
+    // Нормализация названия игры для авто-матчинга форвардеров (PS Vita / PSP / Xbox 360 / региональных версий)
+    static std::string normalizeTitleForMatch(const std::string& rawTitle, bool stripEditionWords = false);
+
+    // Поиск игры по нормализованному названию (O(1) через предвычисленные индексы)
+    const GameCatalogEntry* findByTitleName(const std::string& rawTitle) const;
+
     // Search games by title keyword (case-insensitive substring)
     std::vector<GameCatalogEntry> searchByTitle(const std::string& keyword) const;
 
@@ -52,7 +58,9 @@ private:
     int m_schemaVersion{1};
     std::string m_updatedAt;
     std::vector<GameCatalogEntry> m_games;
-    std::unordered_map<std::string, size_t> m_titleIdIndex; // Normalized uppercase -> index in m_games
+    std::unordered_map<std::string, size_t> m_titleIdIndex;       // Normalized uppercase -> index in m_games
+    std::unordered_map<std::string, size_t> m_exactNormTitleIndex; // Нормализованное название -> index in m_games
+    std::unordered_map<std::string, size_t> m_coreNormTitleIndex;  // Очищенное ядро названия -> index in m_games
     size_t m_totalVariantsCount{0};
     size_t m_hevcVariantsCount{0};
 };

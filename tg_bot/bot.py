@@ -894,7 +894,7 @@ def handle_status(message: types.Message):
             if r.status_code == 200:
                 login = r.json().get("login", "OK")
                 rem = r.headers.get("X-RateLimit-Remaining", "?")
-                storage_status = f"✅ GitHub Releases (@{login} • лимит {rem}/5000)"
+                storage_status = f"✅ GitHub Releases (@{login} • свободно {rem}/5000 запр./ч)"
             else:
                 storage_status = f"❌ Токен GitHub отклонён (HTTP {r.status_code})"
         except Exception as e:
@@ -996,8 +996,8 @@ def cmd_start(message: types.Message):
         "• 📦 Принимать <b>ZIP архивы</b> с несколькими фонами (до 20 МБ)\n"
         "• 🆔 Автоматически считывать <b>Title ID</b> прямо из имени файла (например: <code>0100F2C0115B6000.mp4</code>)\n"
         "• 🧠 Распознавать игру по названию, сленгу и персонажам (Ботва, Ведьмак, 2B, Пайра)\n"
-        "• ⚙️ Конвертировать в идеальный Switch-формат <b>720p 30fps H.264</b>\n"
-        "• ☁️ Загружать на Google Диск и сразу обновлять каталог на <b>GitHub</b>\n"
+        "• ⚙️ Конвертировать в идеальный Switch-формат <b>720p 30fps HEVC (H.265) / H.264</b>\n"
+        "• ☁️ Загружать в <b>GitHub Releases</b> и сразу обновлять каталог на <b>GitHub</b>\n"
         "• 🌸 Поддерживать как обычный каталог, так и коллекцию <b>After Dark (18+)</b>\n• 🔲 <b>/icons</b> — Посмотреть все игры с анимированными видеоиконками 4IFIR\n\n"
         "🎬 <b>Чтобы начать, просто отправьте видеофайл или ZIP архив!</b>"
     )
@@ -2129,7 +2129,7 @@ def handle_text_fallback(message: types.Message):
             "👋 <b>H3H Backgrounds Uploader Bot</b>\n\n"
             "Чтобы добавить живой видеофон на Nintendo Switch:\n"
             "1. 📹 <b>Отправьте сюда видеофайл</b> (.mp4, .webm, .mov) или <b>ZIP-архив</b> (до 20 МБ).\n"
-            "2. Бот автоматически подготовит его для Switch (720p 30fps), загрузит на Google Диск и опубликует в каталог!\n\n"
+            "2. Бот автоматически подготовит его для Switch (720p 30fps HEVC), загрузит в GitHub Releases и опубликует в каталог!\n\n"
             "<i>Нажмите /start для сброса или подробного описания.</i>"
         )
 

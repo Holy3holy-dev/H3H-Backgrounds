@@ -191,7 +191,7 @@ public:
     void renderGamePicker();
 
     // Collection / Variant Browser (Browse variants by name with static + live mini-previews)
-    void openCollectionBrowser(const GameCatalogEntry& entry);
+    void openCollectionBrowser(const GameCatalogEntry& entry, const std::string& overrideTargetTid = "", const std::string& overrideTargetName = "");
     void closeCollectionBrowser();
     void renderCollectionBrowser();
     void loadCollectionThumbnail(const Variant& variant);
@@ -207,6 +207,7 @@ public:
     void rebuildVideoIconsFilter();
     void openVideoIconsKeyboard();
     bool isIconInstalled(const std::string& titleId) const;
+    const InstalledTitle* findInstalledGameForCatalogEntry(const std::string& catalogTitleId) const;
     int getSelectedVideoIconVariantIndex(const GameCatalogEntry& entry) const;
     void loadVideoIconDockPreview(const GameCatalogEntry& entry, const Variant& iconVar);
 

@@ -2977,8 +2977,11 @@ void App::onButtonPress(int button) {
             if (!m_collectionVariants.empty() && m_collectionSelectedIndex >= 0 &&
                 m_collectionSelectedIndex < vCount) {
                 const Variant& chosenVar = m_collectionVariants[m_collectionSelectedIndex];
-                if (m_collectionTitleId.empty() || m_collectionTitleId == "0000000000000000") {
-                    openGamePicker(chosenVar, m_collectionGameName);
+                if (m_collectionTitleId.empty() || Config::isVirtualPlatformTitleId(m_collectionTitleId)) {
+                    Variant pickVar = chosenVar;
+                    bool isPureIconVar = (pickVar.id.rfind("icon-", 0) == 0) || (pickVar.width == 256 && pickVar.height == 256);
+                    if (isPureIconVar && pickVar.id.rfind("icon-", 0) != 0) pickVar.id = "icon-" + pickVar.id;
+                    openGamePicker(pickVar, m_collectionGameName);
                     return;
                 }
                 bool isPureIcon = (chosenVar.id.rfind("icon-", 0) == 0) || (chosenVar.width == 256 && chosenVar.height == 256);
@@ -3302,16 +3305,23 @@ void App::onButtonPress(int button) {
                 return;
             } else if (button == 0 /* A - Install / Save */) {
                 if (m_previewIsIconSquare) {
+                    Variant chosenVar = m_previewVariants[m_previewVariantIndex];
+                    if (m_previewTitleId.empty() || Config::isVirtualPlatformTitleId(m_previewTitleId)) {
+                        if (chosenVar.id.rfind("icon-", 0) != 0) chosenVar.id = "icon-" + chosenVar.id;
+                        std::string gName = m_previewGameName;
+                        closeFullscreenPreview();
+                        openGamePicker(chosenVar, gName);
+                        return;
+                    }
                     InstalledTitle targetGame;
                     targetGame.titleId = m_previewTitleId;
                     targetGame.name = m_previewGameName;
                     targetGame.hasCatalogMatch = true;
-                    Variant chosenVar = m_previewVariants[m_previewVariantIndex];
                     closeFullscreenPreview();
                     queueDownloadIconOnly(targetGame, chosenVar);
                     return;
                 }
-                if (m_previewTitleId == "0000000000000000") {
+                if (m_previewTitleId.empty() || Config::isVirtualPlatformTitleId(m_previewTitleId)) {
                     Variant var = m_previewVariants[m_previewVariantIndex];
                     std::string gName = m_previewGameName;
                     closeFullscreenPreview();
@@ -3580,20 +3590,25 @@ void App::onButtonPress(int button) {
                 if (!entry.variants.empty()) {
                     int vIdx = getSelectedVideoIconVariantIndex(entry);
                     const auto& chosenVar = entry.variants[vIdx];
-                    if (entry.titleId == "0000000000000000") {
+                    const auto* matchedInst = findInstalledGameForCatalogEntry(entry.titleId);
+                    if (!matchedInst && Config::isVirtualPlatformTitleId(entry.titleId)) {
                         Variant icoVar = chosenVar;
                         if (icoVar.id.rfind("icon-", 0) != 0) icoVar.id = "icon-" + icoVar.id;
                         openGamePicker(icoVar, entry.title);
                     } else {
                         InstalledTitle targetGame;
-                        targetGame.titleId = entry.titleId;
-                        targetGame.name = entry.title;
-                        targetGame.hasCatalogMatch = true;
-                        targetGame.catalogEntry = entry;
+                        if (matchedInst) {
+                            targetGame = *matchedInst;
+                        } else {
+                            targetGame.titleId = entry.titleId;
+                            targetGame.name = entry.title;
+                            targetGame.hasCatalogMatch = true;
+                            targetGame.catalogEntry = entry;
+                        }
                         queueDownloadIconOnly(targetGame, chosenVar);
                         m_statusNotification = (m_language == Language::Russian)
-                            ? ("Добавлена в загрузки: " + entry.title + " (" + chosenVar.name + ")")
-                            : ("Queued icon download: " + entry.title + " (" + chosenVar.name + ")");
+                            ? ("Добавлена в загрузки: " + targetGame.name + " (" + chosenVar.name + ")")
+                            : ("Queued icon download: " + targetGame.name + " (" + chosenVar.name + ")");
                         m_notificationFramesRemaining = 120;
                     }
                 }
@@ -3690,7 +3705,7 @@ void App::onButtonPress(int button) {
                 int realIdx = m_filteredMyGamesIndices[std::clamp(m_myGamesSelectedIndex, 0, filteredCount - 1)];
                 const auto& g = m_installedGames[realIdx];
                 if (g.titleId == "0000000000000000" || g.catalogEntry.variants.size() > 8) {
-                    openCollectionBrowser(g.catalogEntry);
+                    openCollectionBrowser(g.catalogEntry, g.titleId, g.name);
                 } else if (g.hasCatalogMatch && !g.catalogEntry.variants.empty()) {
                     m_myGamesActivePane = MyGamesPane::VariantsList;
                     m_selectedVariantIndex = 0;
@@ -4852,7 +4867,12 @@ void App::renderTabMyGames() {
             subLine = std::to_string(game.installedCoversCount) + tr(" слота на SD", " slots on SD");
         } else if (game.hasCatalogMatch) {
             int vc = static_cast<int>(game.catalogEntry.variants.size());
-            subLine = std::to_string(vc) + tr(" вар. в базе", " in catalog");
+            if (game.matchedByTitle) {
+                std::string pTag = Config::getVirtualPlatformLabel(game.catalogEntry.titleId);
+                subLine = (!pTag.empty() ? (pTag + " • ") : tr("Авто • ", "Auto • ")) + std::to_string(vc) + tr(" вар.", " var.");
+            } else {
+                subLine = std::to_string(vc) + tr(" вар. в базе", " in catalog");
+            }
             for (const auto& cv : game.catalogEntry.variants) {
                 if (cv.codec == "hevc" || cv.codec == "h265") { subLine += " • HEVC"; break; }
             }
@@ -5430,15 +5450,9 @@ void App::renderTabCatalog() {
         bool isFocused = (i == m_catalogSelectedIndex);
         bool isFav = hasGameFavorites(game.titleId);
 
-        bool isOnConsole = false;
-        bool hasActiveCoverOnConsole = false;
-        for (const auto& ig : m_installedGames) {
-            if (ig.titleId == game.titleId) {
-                isOnConsole = true;
-                hasActiveCoverOnConsole = ig.hasInstalledCover || ig.hasInstalledIcon;
-                break;
-            }
-        }
+        const auto* matchedOnConsole = findInstalledGameForCatalogEntry(game.titleId);
+        bool isOnConsole = (matchedOnConsole != nullptr);
+        bool hasActiveCoverOnConsole = isOnConsole && (matchedOnConsole->hasInstalledCover || matchedOnConsole->hasInstalledIcon);
 
         drawGlassCard(listX, y, listW, 88, isFocused, isFocused);
 
@@ -5483,6 +5497,18 @@ void App::renderTabCatalog() {
 
         // Компактный ряд бейджей снизу строки (y + 56)
         int curBadgeX = infoX;
+        std::string platLabel = Config::getVirtualPlatformLabel(game.titleId);
+        if (!platLabel.empty()) {
+            Color pCol = Theme::COLOR_WARNING;
+            if (platLabel == "PS Vita") pCol = {0x38, 0xBD, 0xF8, 0xFF};
+            else if (platLabel == "PSP") pCol = {0xA7, 0x8B, 0xFA, 0xFF};
+            else if (platLabel == "Xbox 360") pCol = {0x4A, 0xDE, 0x80, 0xFF};
+            int pW = measureTextWidth(platLabel, 10) + 14;
+            drawRoundedRect(curBadgeX, y + 56, pW, 20, 5, {pCol.r, pCol.g, pCol.b, 0x26});
+            drawRoundedOutline(curBadgeX, y + 56, pW, 20, 5, pCol, pCol, 1);
+            drawTextCentered(platLabel, curBadgeX + pW / 2, y + 59, pCol, 10);
+            curBadgeX += pW + 6;
+        }
         int vCount = static_cast<int>(covVars.size());
         std::string vStr = std::to_string(vCount) + tr(" фон.", " cov.");
         int vBadgeW = measureTextWidth(vStr, 10) + 14;
@@ -7048,15 +7074,14 @@ void App::openFullscreenPreviewForCatalogGame(const GameCatalogEntry& entry, int
     m_previewInstalledCoverSizeBytes = 0;
     m_previewInstalledCoverPath.clear();
 
-    for (const auto& g : m_installedGames) {
-        if (g.titleId == entry.titleId) {
-            m_previewIsGameInstalled = true;
-            m_previewHasInstalledCover = g.hasInstalledCover;
-            m_previewInstalledVariantId = g.installedVariantId;
-            m_previewInstalledCoverSizeBytes = g.installedCoverSizeBytes;
-            m_previewInstalledCoverPath = g.installedCoverPath;
-            break;
-        }
+    if (const auto* g = findInstalledGameForCatalogEntry(entry.titleId)) {
+        m_previewTitleId = g->titleId;
+        m_previewGameName = g->name;
+        m_previewIsGameInstalled = true;
+        m_previewHasInstalledCover = g->hasInstalledCover;
+        m_previewInstalledVariantId = g->installedVariantId;
+        m_previewInstalledCoverSizeBytes = g->installedCoverSizeBytes;
+        m_previewInstalledCoverPath = g->installedCoverPath;
     }
 
     m_previewOpenedAt = SDL_GetTicks();
@@ -7480,7 +7505,7 @@ void App::renderGamePicker() {
 
 // ----------------- Collection / Variant Browser & Live Dock Preview Implementation -----------------
 
-void App::openCollectionBrowser(const GameCatalogEntry& entry) {
+void App::openCollectionBrowser(const GameCatalogEntry& entry, const std::string& overrideTargetTid, const std::string& overrideTargetName) {
     auto covVars = getCoverVariants(entry);
     auto iconVars = getUniqueIconVariants(entry);
     // Append standalone 256x256 icon variants (icon-*) so all icons of this game can also be browsed & previewed here
@@ -7508,6 +7533,12 @@ void App::openCollectionBrowser(const GameCatalogEntry& entry) {
     if (!m_linkingTargetTitleId.empty()) {
         m_collectionTitleId = m_linkingTargetTitleId;
         m_collectionGameName = m_linkingTargetGameName + " <- " + entry.title;
+    } else if (!overrideTargetTid.empty()) {
+        m_collectionTitleId = overrideTargetTid;
+        m_collectionGameName = overrideTargetName.empty() ? entry.title : overrideTargetName;
+    } else if (const auto* matchedInst = findInstalledGameForCatalogEntry(entry.titleId)) {
+        m_collectionTitleId = matchedInst->titleId;
+        m_collectionGameName = matchedInst->name;
     } else {
         m_collectionTitleId = entry.titleId;
         m_collectionGameName = entry.title;
@@ -8039,15 +8070,17 @@ void App::rebuildCatalogFilter() {
     std::string qLower = utf8ToLower(m_catalogSearchQuery);
 
     for (const auto& g : allGames) {
-        // 1. Search Query filter (matches Title, Title ID, Publisher, and Variant Names in EN and RU)
+        // 1. Search Query filter (matches Title, Title ID, Publisher, Platform Badge, and Variant Names in EN and RU)
         if (!qLower.empty()) {
             std::string titleLower = utf8ToLower(g.title);
             std::string tidLower = utf8ToLower(g.titleId);
             std::string pubLower = utf8ToLower(g.publisher);
+            std::string platLower = utf8ToLower(Config::getVirtualPlatformLabel(g.titleId));
 
             bool match = (titleLower.find(qLower) != std::string::npos) ||
                          (tidLower.find(qLower) != std::string::npos) ||
-                         (pubLower.find(qLower) != std::string::npos);
+                         (pubLower.find(qLower) != std::string::npos) ||
+                         (!platLower.empty() && platLower.find(qLower) != std::string::npos);
             if (!match) {
                 for (const auto& v : g.variants) {
                     std::string vname = utf8ToLower(v.name);
@@ -8060,16 +8093,9 @@ void App::rebuildCatalogFilter() {
             if (!match) continue;
         }
 
-        // 2. Installed Only filter
+        // 2. Installed Only filter (учитывает и авто-матчинг по названию для портов PS Vita / PSP / Xbox 360)
         if (m_catalogSortMode == CatalogSortMode::InstalledOnly) {
-            bool isInst = false;
-            for (const auto& ig : m_installedGames) {
-                if (ig.titleId == g.titleId) {
-                    isInst = true;
-                    break;
-                }
-            }
-            if (!isInst) continue;
+            if (!findInstalledGameForCatalogEntry(g.titleId)) continue;
         }
 
         // 3. Audio Only filter
@@ -9698,9 +9724,23 @@ void App::drawPillButton(int x, int y, int w, int h, const std::string& text, bo
 #endif
 }
 
+const InstalledTitle* App::findInstalledGameForCatalogEntry(const std::string& catalogTitleId) const {
+    if (catalogTitleId.empty()) return nullptr;
+    std::string norm = Config::normalizeTitleId(catalogTitleId);
+    for (const auto& ig : m_installedGames) {
+        if (ig.titleId == norm) return &ig;
+    }
+    for (const auto& ig : m_installedGames) {
+        if (ig.hasCatalogMatch && ig.catalogEntry.titleId == norm) return &ig;
+    }
+    return nullptr;
+}
+
 bool App::isIconInstalled(const std::string& titleId) const {
     if (titleId.empty()) return false;
-    return m_installedIconTitleIds.count(Config::normalizeTitleId(titleId)) > 0;
+    if (m_installedIconTitleIds.count(Config::normalizeTitleId(titleId)) > 0) return true;
+    const auto* ig = findInstalledGameForCatalogEntry(titleId);
+    return ig && ig->hasInstalledIcon;
 }
 
 void App::rebuildVideoIconsFilter() {
@@ -9718,7 +9758,10 @@ void App::rebuildVideoIconsFilter() {
         if (!q.empty()) {
             std::string t = utf8ToLower(entry.title);
             std::string id = utf8ToLower(entry.titleId);
-            if (t.find(q) == std::string::npos && id.find(q) == std::string::npos) {
+            std::string plat = utf8ToLower(Config::getVirtualPlatformLabel(entry.titleId));
+            if (t.find(q) == std::string::npos &&
+                id.find(q) == std::string::npos &&
+                (plat.empty() || plat.find(q) == std::string::npos)) {
                 continue;
             }
         }
@@ -9773,15 +9816,16 @@ void App::openFullscreenVideoIconPreview(const GameCatalogEntry& entry, int vari
 
     int vIdx = std::clamp(variantIndex, 0, static_cast<int>(iconVars.size()) - 1);
 
-    m_previewTitleId = entry.titleId;
-    m_previewGameName = entry.title;
+    const auto* matchedInst = findInstalledGameForCatalogEntry(entry.titleId);
+    m_previewTitleId = matchedInst ? matchedInst->titleId : entry.titleId;
+    m_previewGameName = matchedInst ? matchedInst->name : entry.title;
     m_previewVariants = iconVars;
     m_previewVariantIndex = vIdx;
-    m_previewIsGameInstalled = true;
-    m_previewHasInstalledCover = isIconInstalled(entry.titleId);
+    m_previewIsGameInstalled = (matchedInst != nullptr) || !Config::isVirtualPlatformTitleId(entry.titleId);
+    m_previewHasInstalledCover = matchedInst ? matchedInst->hasInstalledIcon : isIconInstalled(entry.titleId);
     m_previewIsIconSquare = true;
     m_previewInstalledVariantId = iconVars[vIdx].id;
-    m_previewInstalledCoverPath = m_platform->getIconsDirectory() + "/" + Config::getTargetIconFileName(entry.titleId);
+    m_previewInstalledCoverPath = m_platform->getIconsDirectory() + "/" + Config::getTargetIconFileName(m_previewTitleId);
     m_isFullscreenPreview = true;
     m_previewOpenedAt = SDL_GetTicks();
 
@@ -10115,12 +10159,18 @@ void App::executeActionSheetSelection() {
         bool isLinking = !m_linkingTargetTitleId.empty();
         std::string targetTid = isLinking ? m_linkingTargetTitleId : entry.titleId;
         bool foundInstalled = false;
-        for (const auto& ig : m_installedGames) {
-            if (ig.titleId == targetTid) {
-                targetGame = ig;
-                foundInstalled = true;
-                break;
+        if (isLinking) {
+            for (const auto& ig : m_installedGames) {
+                if (ig.titleId == targetTid) {
+                    targetGame = ig;
+                    foundInstalled = true;
+                    break;
+                }
             }
+        } else if (const auto* matchedInst = findInstalledGameForCatalogEntry(entry.titleId)) {
+            targetGame = *matchedInst;
+            targetTid = matchedInst->titleId;
+            foundInstalled = true;
         }
         if (!foundInstalled) {
             targetGame.titleId = targetTid;
@@ -10131,7 +10181,7 @@ void App::executeActionSheetSelection() {
 
         int selCovIdx = getSelectedCatalogVariantIndex(entry);
         if (cmd == ActionSheetCmd::InstallCombo || cmd == ActionSheetCmd::AppendNewSlot) {
-            if (targetTid == "0000000000000000") {
+            if (Config::isVirtualPlatformTitleId(targetTid)) {
                 auto covs = getCoverVariants(entry);
                 if (!covs.empty()) {
                     int pickIdx = std::clamp(selCovIdx, 0, static_cast<int>(covs.size()) - 1);
@@ -10177,17 +10227,16 @@ void App::executeActionSheetSelection() {
         if (cmd == ActionSheetCmd::FullscreenPreview) {
             openFullscreenVideoIconPreview(entry, vIdx);
         } else if (cmd == ActionSheetCmd::InstallCombo) {
-            if (entry.titleId == "0000000000000000" && !entry.variants.empty()) {
+            const auto* matchedInst = findInstalledGameForCatalogEntry(entry.titleId);
+            if (!matchedInst && Config::isVirtualPlatformTitleId(entry.titleId) && !entry.variants.empty()) {
                 Variant icoVar = entry.variants[vIdx];
                 if (icoVar.id.rfind("icon-", 0) != 0) icoVar.id = "icon-" + icoVar.id;
                 openGamePicker(icoVar, entry.title);
             } else {
                 InstalledTitle targetGame;
-                bool found = false;
-                for (const auto& ig : m_installedGames) {
-                    if (ig.titleId == entry.titleId) { targetGame = ig; found = true; break; }
-                }
-                if (!found) {
+                if (matchedInst) {
+                    targetGame = *matchedInst;
+                } else {
                     targetGame.titleId = entry.titleId;
                     targetGame.name = entry.title;
                     targetGame.hasCatalogMatch = true;
@@ -10218,7 +10267,7 @@ void App::executeActionSheetSelection() {
         int vIdx = std::clamp(m_selectedVariantIndex, 0, std::max(0, static_cast<int>(selGame.catalogEntry.variants.size()) - 1));
 
         if (selGame.titleId == "0000000000000000" && (cmd == ActionSheetCmd::InstallCombo || cmd == ActionSheetCmd::AppendNewSlot)) {
-            openCollectionBrowser(selGame.catalogEntry);
+            openCollectionBrowser(selGame.catalogEntry, selGame.titleId, selGame.name);
         } else if (cmd == ActionSheetCmd::InstallCombo) {
             queueComboPack(selGame, selGame.catalogEntry, vIdx);
         } else if (cmd == ActionSheetCmd::AppendNewSlot) {

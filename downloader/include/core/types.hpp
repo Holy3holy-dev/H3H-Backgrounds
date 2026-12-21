@@ -117,6 +117,7 @@ struct InstalledTitle {
     
     // Matched catalog data
     bool hasCatalogMatch{false};
+    bool matchedByTitle{false};
     GameCatalogEntry catalogEntry;
 };
 

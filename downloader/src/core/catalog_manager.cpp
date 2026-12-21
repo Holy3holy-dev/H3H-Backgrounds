@@ -22,6 +22,111 @@ std::string toLowerString(const std::string& str) {
     return lower;
 }
 
+// Lowercase ASCII + базовая кириллица UTF-8 (А-Я, Ё -> а-я, е)
+std::string toLowerUtf8Basic(const std::string& s) {
+    std::string out;
+    out.reserve(s.size());
+    for (size_t i = 0; i < s.size(); ) {
+        unsigned char c = static_cast<unsigned char>(s[i]);
+        if (c < 0x80) {
+            out.push_back(static_cast<char>(std::tolower(c)));
+            i += 1;
+        } else if (c == 0xD0 && i + 1 < s.size()) {
+            unsigned char c2 = static_cast<unsigned char>(s[i + 1]);
+            if (c2 == 0x81) {
+                // Ё -> е (0xD0 0xB5)
+                out.push_back(static_cast<char>(0xD0));
+                out.push_back(static_cast<char>(0xB5));
+            } else if (c2 >= 0x90 && c2 <= 0x9F) {
+                // А-П -> а-п (0xD0 0xB0..0xBF)
+                out.push_back(static_cast<char>(0xD0));
+                out.push_back(static_cast<char>(c2 + 0x20));
+            } else if (c2 >= 0xA0 && c2 <= 0xAF) {
+                // Р-Я -> р-я (0xD1 0x80..0x8F)
+                out.push_back(static_cast<char>(0xD1));
+                out.push_back(static_cast<char>(c2 - 0x20));
+            } else {
+                out.push_back(s[i]);
+                out.push_back(s[i + 1]);
+            }
+            i += 2;
+        } else if (c == 0xD1 && i + 1 < s.size() && static_cast<unsigned char>(s[i + 1]) == 0x91) {
+            // ё -> е
+            out.push_back(static_cast<char>(0xD0));
+            out.push_back(static_cast<char>(0xB5));
+            i += 2;
+        } else {
+            out.push_back(s[i]);
+            i += 1;
+        }
+    }
+    return out;
+}
+
+bool isFourDigitYear(const std::string& s) {
+    if (s.size() != 4) return false;
+    for (char c : s) {
+        if (!std::isdigit(static_cast<unsigned char>(c))) return false;
+    }
+    int yr = (s[0] - '0') * 1000 + (s[1] - '0') * 100 + (s[2] - '0') * 10 + (s[3] - '0');
+    return yr >= 1980 && yr <= 2035;
+}
+
+bool isForwarderNoiseToken(const std::string& tok) {
+    static const char* const kNoise[] = {
+        "psvita", "psp", "xbox360", "x360", "ppsspp", "retroarch",
+        "vita2hos", "xenonrecomp", "recompiled", "recomp", "forwarder",
+        "nsp", "nsz", "xci", "repack", "homebrew", "vpk", "iso", "cso"
+    };
+    for (const char* w : kNoise) {
+        if (tok == w) return true;
+    }
+    return false;
+}
+
+bool isEditionSuffixToken(const std::string& tok) {
+    static const char* const kEditions[] = {
+        "the", "edition", "complete", "definitive", "remastered",
+        "hd", "deluxe", "goty", "special", "ultimate", "enhanced",
+        "directors", "cut", "port", "usa", "eur", "jpn", "rus", "eng"
+    };
+    for (const char* w : kEditions) {
+        if (tok == w) return true;
+    }
+    return false;
+}
+
+std::string mapRomanToken(const std::string& tok) {
+    if (tok == "ii") return "2";
+    if (tok == "iii") return "3";
+    if (tok == "iv") return "4";
+    if (tok == "vi") return "6";
+    if (tok == "vii") return "7";
+    if (tok == "viii") return "8";
+    if (tok == "ix") return "9";
+    if (tok == "xi") return "11";
+    if (tok == "xii") return "12";
+    if (tok == "xiii") return "13";
+    if (tok == "xiv") return "14";
+    if (tok == "xv") return "15";
+    if (tok == "xvi") return "16";
+    return tok;
+}
+
+int scoreCatalogEntryForTitleIndex(const GameCatalogEntry& g) {
+    int score = static_cast<int>(g.variants.size()) * 10;
+    bool hasHevc = false;
+    bool hasIcon = false;
+    for (const auto& v : g.variants) {
+        if (v.codec == "hevc" || v.codec == "h265") hasHevc = true;
+        if (v.hasIcon || !v.iconUrl.empty()) hasIcon = true;
+    }
+    if (hasHevc) score += 8;
+    if (hasIcon) score += 8;
+    if (!Config::isVirtualPlatformTitleId(g.titleId)) score += 2;
+    return score;
+}
+
 // Безопасные геттеры JSON: значение null или неверный тип поля никогда не уронят весь каталог
 std::string safeStr(const json& obj, const char* key, const std::string& def = "") {
     auto it = obj.find(key);
@@ -60,6 +165,8 @@ CatalogManager::CatalogManager() = default;
 void CatalogManager::clear() {
     m_games.clear();
     m_titleIdIndex.clear();
+    m_exactNormTitleIndex.clear();
+    m_coreNormTitleIndex.clear();
     m_updatedAt.clear();
     m_totalVariantsCount = 0;
     m_hevcVariantsCount = 0;
@@ -223,8 +330,65 @@ bool CatalogManager::loadFromJsonString(const std::string& jsonStr, std::string&
             outError = "Каталог не содержит валидных записей игр";
             return false;
         }
+
+        // Строим быстрые O(1) индексы нормализованных названий для авто-матчинга портов и региональных версий
+        std::unordered_map<std::string, size_t> exactNormIdx;
+        std::unordered_map<std::string, size_t> coreNormIdx;
+        exactNormIdx.reserve(parsedGames.size() * 2);
+        coreNormIdx.reserve(parsedGames.size() * 2);
+
+        auto registerTitleKey = [&](const std::string& candidateTitle, size_t gameIdx) {
+            if (candidateTitle.empty()) return;
+            int candScore = scoreCatalogEntryForTitleIndex(parsedGames[gameIdx]);
+
+            std::string exactKey = normalizeTitleForMatch(candidateTitle, false);
+            if (exactKey.size() >= 3) {
+                auto it = exactNormIdx.find(exactKey);
+                if (it == exactNormIdx.end() ||
+                    candScore > scoreCatalogEntryForTitleIndex(parsedGames[it->second])) {
+                    exactNormIdx[exactKey] = gameIdx;
+                }
+            }
+
+            std::string coreKey = normalizeTitleForMatch(candidateTitle, true);
+            if (coreKey.size() >= 3) {
+                auto it = coreNormIdx.find(coreKey);
+                if (it == coreNormIdx.end() ||
+                    candScore > scoreCatalogEntryForTitleIndex(parsedGames[it->second])) {
+                    coreNormIdx[coreKey] = gameIdx;
+                }
+            }
+        };
+
+        for (size_t i = 0; i < parsedGames.size(); ++i) {
+            const std::string& title = parsedGames[i].title;
+            registerTitleKey(title, i);
+
+            // Поддержка двуязычных названий через " / " (например "Ведьмак 3 / The Witcher 3")
+            size_t slashPos = title.find(" / ");
+            if (slashPos != std::string::npos) {
+                registerTitleKey(title.substr(0, slashPos), i);
+                registerTitleKey(title.substr(slashPos + 3), i);
+            }
+
+            // Поддержка локализованного названия в скобках (например "Hogwarts Legacy (Хогвартс. Наследие)")
+            size_t lp = title.find('(');
+            size_t rp = (lp != std::string::npos) ? title.find(')', lp + 1) : std::string::npos;
+            if (lp != std::string::npos && rp != std::string::npos && rp > lp + 4) {
+                std::string inside = title.substr(lp + 1, rp - lp - 1);
+                if (!isFourDigitYear(inside)) {
+                    std::string insideNorm = normalizeTitleForMatch(inside, false);
+                    if (insideNorm.size() >= 4) {
+                        registerTitleKey(inside, i);
+                    }
+                }
+            }
+        }
+
         m_games = std::move(parsedGames);
         m_titleIdIndex = std::move(parsedIndex);
+        m_exactNormTitleIndex = std::move(exactNormIdx);
+        m_coreNormTitleIndex = std::move(coreNormIdx);
         m_totalVariantsCount = totalVars;
         m_hevcVariantsCount = hevcVars;
         return true;
@@ -286,6 +450,212 @@ const GameCatalogEntry* CatalogManager::findByTitleId(const std::string& titleId
     return nullptr;
 }
 
+std::string CatalogManager::normalizeTitleForMatch(const std::string& rawTitle, bool stripEditionWords) {
+    if (rawTitle.empty()) return "";
+
+    // 1. Обрезаем хвост после " + " (DLC / бонусы в описаниях)
+    std::string work = rawTitle;
+    size_t plusPos = work.find(" + ");
+    if (plusPos != std::string::npos && plusPos >= 3) {
+        work = work.substr(0, plusPos);
+    }
+
+    // 2. Вычищаем UTF-8 знаки товарных марок, типографские тире и апострофы
+    std::string cleaned;
+    cleaned.reserve(work.size());
+    for (size_t i = 0; i < work.size(); ) {
+        unsigned char c = static_cast<unsigned char>(work[i]);
+        // ™ (E2 84 A2)
+        if (c == 0xE2 && i + 2 < work.size() &&
+            static_cast<unsigned char>(work[i + 1]) == 0x84 &&
+            static_cast<unsigned char>(work[i + 2]) == 0xA2) {
+            i += 3;
+            continue;
+        }
+        // — (E2 80 94), – (E2 80 93) -> пробел
+        if (c == 0xE2 && i + 2 < work.size() &&
+            static_cast<unsigned char>(work[i + 1]) == 0x80 &&
+            (static_cast<unsigned char>(work[i + 2]) == 0x93 || static_cast<unsigned char>(work[i + 2]) == 0x94)) {
+            cleaned.push_back(' ');
+            i += 3;
+            continue;
+        }
+        // ’ (E2 80 99), ‘ (E2 80 98) -> склеиваем (Assassin’s -> Assassins)
+        if (c == 0xE2 && i + 2 < work.size() &&
+            static_cast<unsigned char>(work[i + 1]) == 0x80 &&
+            (static_cast<unsigned char>(work[i + 2]) == 0x98 || static_cast<unsigned char>(work[i + 2]) == 0x99)) {
+            i += 3;
+            continue;
+        }
+        // ® (C2 AE), © (C2 A9)
+        if (c == 0xC2 && i + 1 < work.size() &&
+            (static_cast<unsigned char>(work[i + 1]) == 0xAE || static_cast<unsigned char>(work[i + 1]) == 0xA9)) {
+            i += 2;
+            continue;
+        }
+        if (c == '\'') {
+            i += 1;
+            continue;
+        }
+        if (c == '&') {
+            cleaned.append(" and ");
+            i += 1;
+            continue;
+        }
+        cleaned.push_back(work[i]);
+        i += 1;
+    }
+
+    // 3. Вырезаем теги в квадратных [...] и круглых (...) скобках (сохраняя 4-значный год релиза)
+    std::string noBrackets;
+    noBrackets.reserve(cleaned.size());
+    for (size_t i = 0; i < cleaned.size(); ) {
+        if (cleaned[i] == '[') {
+            size_t end = cleaned.find(']', i + 1);
+            if (end != std::string::npos) {
+                noBrackets.push_back(' ');
+                i = end + 1;
+                continue;
+            }
+        } else if (cleaned[i] == '(') {
+            size_t end = cleaned.find(')', i + 1);
+            if (end != std::string::npos) {
+                std::string inside = cleaned.substr(i + 1, end - i - 1);
+                // Обрезаем пробелы внутри скобок
+                size_t a = 0;
+                while (a < inside.size() && std::isspace(static_cast<unsigned char>(inside[a]))) ++a;
+                size_t b = inside.size();
+                while (b > a && std::isspace(static_cast<unsigned char>(inside[b - 1]))) --b;
+                std::string trimmed = inside.substr(a, b - a);
+                if (isFourDigitYear(trimmed)) {
+                    noBrackets.push_back(' ');
+                    noBrackets.append(trimmed);
+                    noBrackets.push_back(' ');
+                } else {
+                    noBrackets.push_back(' ');
+                }
+                i = end + 1;
+                continue;
+            }
+        }
+        noBrackets.push_back(cleaned[i]);
+        i += 1;
+    }
+
+    // 4. Lowercase (ASCII + кириллица) и токенизация
+    std::string lowered = toLowerUtf8Basic(noBrackets);
+    std::vector<std::string> rawTokens;
+    std::string cur;
+    for (size_t i = 0; i < lowered.size(); ++i) {
+        unsigned char c = static_cast<unsigned char>(lowered[i]);
+        if (c >= 0x80 || std::isalnum(c)) {
+            cur.push_back(lowered[i]);
+        } else if (!cur.empty()) {
+            rawTokens.push_back(std::move(cur));
+            cur.clear();
+        }
+    }
+    if (!cur.empty()) {
+        rawTokens.push_back(std::move(cur));
+    }
+
+    // 5. Фильтрация тегов форвардеров/платформ + раскрытие аббревиатур + римские цифры
+    std::vector<std::string> finalTokens;
+    finalTokens.reserve(rawTokens.size() + 3);
+    for (size_t i = 0; i < rawTokens.size(); ++i) {
+        const std::string& tok = rawTokens[i];
+        // Парные названия платформ (ps vita, xbox 360, nintendo switch)
+        if (i + 1 < rawTokens.size()) {
+            const std::string& nxt = rawTokens[i + 1];
+            if ((tok == "ps" && nxt == "vita") ||
+                (tok == "xbox" && nxt == "360") ||
+                (tok == "nintendo" && nxt == "switch")) {
+                ++i;
+                continue;
+            }
+        }
+        if (isForwarderNoiseToken(tok)) {
+            continue;
+        }
+        if (stripEditionWords && isEditionSuffixToken(tok)) {
+            continue;
+        }
+        if (tok == "gta") {
+            finalTokens.push_back("grand");
+            finalTokens.push_back("theft");
+            finalTokens.push_back("auto");
+            continue;
+        }
+        if (tok == "mgs") {
+            finalTokens.push_back("metal");
+            finalTokens.push_back("gear");
+            finalTokens.push_back("solid");
+            continue;
+        }
+        if (tok == "gow") {
+            finalTokens.push_back("god");
+            finalTokens.push_back("of");
+            finalTokens.push_back("war");
+            continue;
+        }
+        if (tok == "nfs") {
+            finalTokens.push_back("need");
+            finalTokens.push_back("for");
+            finalTokens.push_back("speed");
+            continue;
+        }
+        finalTokens.push_back(mapRomanToken(tok));
+    }
+
+    std::string result;
+    for (size_t i = 0; i < finalTokens.size(); ++i) {
+        if (i > 0) result.push_back(' ');
+        result.append(finalTokens[i]);
+    }
+    return result;
+}
+
+const GameCatalogEntry* CatalogManager::findByTitleName(const std::string& rawTitle) const {
+    if (rawTitle.empty() || rawTitle == "Unknown Game") {
+        return nullptr;
+    }
+
+    auto lookupSingle = [&](const std::string& titlePart) -> const GameCatalogEntry* {
+        std::string exactKey = normalizeTitleForMatch(titlePart, false);
+        if (exactKey.size() >= 3) {
+            auto it = m_exactNormTitleIndex.find(exactKey);
+            if (it != m_exactNormTitleIndex.end()) {
+                return &m_games[it->second];
+            }
+        }
+        std::string coreKey = normalizeTitleForMatch(titlePart, true);
+        if (coreKey.size() >= 3) {
+            auto it = m_coreNormTitleIndex.find(coreKey);
+            if (it != m_coreNormTitleIndex.end()) {
+                return &m_games[it->second];
+            }
+        }
+        return nullptr;
+    };
+
+    if (const auto* hit = lookupSingle(rawTitle)) {
+        return hit;
+    }
+
+    // Если в NACP двуязычное название через " / ", пробуем обе части
+    size_t slashPos = rawTitle.find(" / ");
+    if (slashPos != std::string::npos) {
+        if (const auto* hit = lookupSingle(rawTitle.substr(0, slashPos))) {
+            return hit;
+        }
+        if (const auto* hit = lookupSingle(rawTitle.substr(slashPos + 3))) {
+            return hit;
+        }
+    }
+
+    return nullptr;
+}
+
 std::vector<GameCatalogEntry> CatalogManager::searchByTitle(const std::string& keyword) const {
     std::vector<GameCatalogEntry> results;
     if (keyword.empty()) {
@@ -326,7 +696,19 @@ std::vector<GameCatalogEntry> CatalogManager::filterByStyle(CoverStyle style) co
 
 void CatalogManager::matchInstalledTitles(std::vector<InstalledTitle>& installedTitles) const {
     for (auto& installed : installedTitles) {
+        installed.matchedByTitle = false;
         const auto* match = findByTitleId(installed.titleId);
+
+        // Если строгого совпадения по Title ID нет (форвардеры PS Vita / PSP / Xbox 360,
+        // репаки или другой регион Switch) либо запись пустая — ищем автоматически по названию NACP
+        if (!match || match->variants.empty()) {
+            const auto* nameMatch = findByTitleName(installed.name);
+            if (nameMatch && !nameMatch->variants.empty()) {
+                match = nameMatch;
+                installed.matchedByTitle = true;
+            }
+        }
+
         if (match) {
             installed.hasCatalogMatch = true;
             installed.catalogEntry = *match;
