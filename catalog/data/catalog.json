@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T21:09:51Z",
+  "updatedAt": "2026-12-21T21:18:52Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -45868,6 +45868,30 @@
       "publisher": "PM Studios",
       "variants": [
         {
+          "id": "sgdb_2364c84824",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_8507c56ff2bae092.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_8507c56ff2bae092.jpg",
+          "sizeBytes": 1418443,
+          "sha256": "8507C56FF2BAE0924F926CE3D52BF14E57F962CF4157DC7CA3E3C5DF4F69623D",
+          "durationSec": 8.33,
+          "author": "SGDB/yor42",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (42617КБ -> 1385КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_82a45fcf46f45ec2.mp4",
+          "iconSizeBytes": 178482,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
           "id": "var-1VinLjt7",
           "name": "Musynx + 3",
           "style": "Animated Art",
@@ -45933,7 +45957,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100D9901DD98000_Spark_the_Electric_Jester_3.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100D9901DD98000_Spark_the_Electric_Jester_3.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_e8ca3a39367aa67c.mp4",
+          "iconSizeBytes": 38828,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -45967,6 +45997,24 @@
       "title": "Smushi Come Home [NSZ][ENG]",
       "publisher": "Mooneye Studios",
       "variants": [
+        {
+          "id": "sgdb_a081a3aeb5",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_85f514b0db67e708.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_85f514b0db67e708.jpg",
+          "sizeBytes": 1528333,
+          "sha256": "85F514B0DB67E7086379B84EA5A5F2230520C1B6504E44B311B4C1256CB8EDC9",
+          "durationSec": 4.53,
+          "author": "SGDB/tinybunykupo",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (4337КБ -> 1492КБ)"
+        },
         {
           "id": "var-1XXZiGZ5",
           "name": "Smushi Come Home",
@@ -46008,7 +46056,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100549008C9C000_Mages_of_Mystralia.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100549008C9C000_Mages_of_Mystralia.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_bd3925638cb16320.mp4",
+          "iconSizeBytes": 168908,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -46017,6 +46071,42 @@
       "title": "Kamiko [NSP][ENG]",
       "publisher": "Unknown",
       "variants": [
+        {
+          "id": "sgdb_992789b6d2",
+          "name": "SteamGridDB Hero #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_7fe1bc4a92ab497d.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_7fe1bc4a92ab497d.jpg",
+          "sizeBytes": 55281,
+          "sha256": "7FE1BC4A92AB497DE4596697C51A602FDFA7CF52A7F65A934501E04A1B835AE1",
+          "durationSec": 1.8,
+          "author": "SGDB/Pixelguin",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (27КБ -> 53КБ)"
+        },
+        {
+          "id": "sgdb_e02905695b",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_38a13694febd9af4.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_38a13694febd9af4.jpg",
+          "sizeBytes": 57210,
+          "sha256": "38A13694FEBD9AF4406BA8D87B4BB61ECD99403B0A4815091143B08185F31934",
+          "durationSec": 1.8,
+          "author": "SGDB/Pixelguin",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (27КБ -> 55КБ)"
+        },
         {
           "id": "var-1SOVWjEI",
           "name": "Kamiko",
@@ -46058,7 +46148,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100E44019620000_Spooky_s_Jump_Scare_Mansion_HD_Renovatio.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100E44019620000_Spooky_s_Jump_Scare_Mansion_HD_Renovatio.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_4daa73ef56af2768.mp4",
+          "iconSizeBytes": 37139,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -46092,6 +46188,30 @@
       "title": "You Suck at Parking [NSZ][RUS/Multi12]",
       "publisher": "Fireshine Games",
       "variants": [
+        {
+          "id": "sgdb_92d6fa8085",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_b8ca2a82e010a226.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_b8ca2a82e010a226.jpg",
+          "sizeBytes": 445615,
+          "sha256": "B8CA2A82E010A22691A14DE67880EEBDAFDA896497057CF2E9AB59C90BA145DC",
+          "durationSec": 3.0,
+          "author": "SGDB/cosminnicu",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (2566КБ -> 435КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_a917bf10cd413cf0.mp4",
+          "iconSizeBytes": 68253,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1AW65O1h",
           "name": "You Suck at Parking",
@@ -46158,7 +46278,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100B5200BB7C000_ToeJam_and_Earl_Back_in_the_Groove.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100B5200BB7C000_ToeJam_and_Earl_Back_in_the_Groove.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_4cfb22bfc8815368.mp4",
+          "iconSizeBytes": 69290,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -46183,7 +46309,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100158022CC0000_Lorn_s_Lure.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100158022CC0000_Lorn_s_Lure.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_14250b20585b766d.mp4",
+          "iconSizeBytes": 23874,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -46208,7 +46340,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100F4100AF16000_Back_to_Bed.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100F4100AF16000_Back_to_Bed.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_976f3b7c4c746c53.mp4",
+          "iconSizeBytes": 56522,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -46217,6 +46355,30 @@
       "title": "Milkmaid of the Milky Way [NSP][ENG]",
       "publisher": "Machineboy",
       "variants": [
+        {
+          "id": "sgdb_1709c21ff4",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_5d5455926bf83257.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_5d5455926bf83257.jpg",
+          "sizeBytes": 137469,
+          "sha256": "5D5455926BF83257D4BEABFDF1ED6D4585C75D986A2D777DC88DA49F900BB405",
+          "durationSec": 1.0,
+          "author": "SGDB/ABH20",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (1104КБ -> 134КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_65e0cbb727dac6da.mp4",
+          "iconSizeBytes": 16649,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1DFmS_xw",
           "name": "Milkmaid of the Milky Way",
@@ -46242,6 +46404,30 @@
       "title": "Ponpu [NSZ][RUS/Multi9]",
       "publisher": "Zordix",
       "variants": [
+        {
+          "id": "sgdb_c24ef53734",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_5e1ed33a6162e996.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_5e1ed33a6162e996.jpg",
+          "sizeBytes": 376593,
+          "sha256": "5E1ED33A6162E996673F22A66113DB209E49720314D3B675D7C08F55B1B142B9",
+          "durationSec": 2.7,
+          "author": "SGDB/lofijedi",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (232КБ -> 367КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_9827036258e5beb9.mp4",
+          "iconSizeBytes": 130254,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1sl76XxP",
           "name": "Ponpu",
@@ -46283,7 +46469,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100945012168000_Iris_Fall.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100945012168000_Iris_Fall.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_b8dbbe01e2aa0c1c.mp4",
+          "iconSizeBytes": 23981,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -46308,7 +46500,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100D2700DE7C000_Rivals_of_Aether.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100D2700DE7C000_Rivals_of_Aether.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_832dfe8b8e9b8c61.mp4",
+          "iconSizeBytes": 57049,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -46317,6 +46515,48 @@
       "title": "Evan's Remains [NSP][RUS/Multi8]",
       "publisher": "Whitethorn Digital",
       "variants": [
+        {
+          "id": "sgdb_73a2369a76",
+          "name": "SteamGridDB Hero #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_14e008e7c93f8d06.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_14e008e7c93f8d06.jpg",
+          "sizeBytes": 150739,
+          "sha256": "14E008E7C93F8D06EB22CBDC3C3E87E7631B338B0109C2FAE81CF551CBBD5C29",
+          "durationSec": 2.0,
+          "author": "SGDB/Rosebonbon",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (189КБ -> 147КБ)"
+        },
+        {
+          "id": "sgdb_b566bb3c7a",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_115b8f42d4171101.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_115b8f42d4171101.jpg",
+          "sizeBytes": 302394,
+          "sha256": "115B8F42D41711017FBF137F265FA77C88F231BA713EE9C0FF440C8680F4D361",
+          "durationSec": 4.0,
+          "author": "SGDB/Rosebonbon",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (3345КБ -> 295КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_1d27397ead95b262.mp4",
+          "iconSizeBytes": 152433,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1gEMyQFE",
           "name": "Evan's Remains",
@@ -46393,6 +46633,48 @@
       "publisher": "CFK",
       "variants": [
         {
+          "id": "sgdb_3fccae2204",
+          "name": "SteamGridDB Hero #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_efadb51fc6b60bcb.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_efadb51fc6b60bcb.jpg",
+          "sizeBytes": 386873,
+          "sha256": "EFADB51FC6B60BCBBBB2F6D519F9B52D1BA28D6A7A2AE11AB3991A04851B329B",
+          "durationSec": 3.0,
+          "author": "SGDB/Lyt99",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (22797КБ -> 377КБ)"
+        },
+        {
+          "id": "sgdb_d41e29e730",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_6379a2916f97fc1e.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_6379a2916f97fc1e.jpg",
+          "sizeBytes": 650557,
+          "sha256": "6379A2916F97FC1E1EF2DF1B965DA02B656B062645FE259B5D3DD2205C4DEBCC",
+          "durationSec": 6.03,
+          "author": "SGDB/yor42",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (43970КБ -> 635КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_587c91b60d7dc1a6.mp4",
+          "iconSizeBytes": 123799,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
           "id": "var-11QOWsiB",
           "name": "Sixtar Gate Startrail + 7",
           "style": "Animated Art",
@@ -46433,7 +46715,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 010003C00B868000_Ninjin_Clash_of_Carrots.mp4"
+          "notes": "SteamGridDB Animated Grid: 010003C00B868000_Ninjin_Clash_of_Carrots.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_fcfc2df6bc3a8cc8.mp4",
+          "iconSizeBytes": 179972,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -46442,6 +46730,48 @@
       "title": "They Bleed Pixels [NSZ][ENG]",
       "publisher": "Spooky Squid Games Incorporated",
       "variants": [
+        {
+          "id": "sgdb_893634cc01",
+          "name": "SteamGridDB Hero #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_2a8727a258111d4a.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_2a8727a258111d4a.jpg",
+          "sizeBytes": 268750,
+          "sha256": "2A8727A258111D4A49A63A6FC41DFBBE6829B7B0A053D714C25DDD0C23D27736",
+          "durationSec": 3.5,
+          "author": "SGDB/Riplodok",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (1477КБ -> 262КБ)"
+        },
+        {
+          "id": "sgdb_698e432529",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_5e9bc90aef9c3f49.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_5e9bc90aef9c3f49.jpg",
+          "sizeBytes": 548760,
+          "sha256": "5E9BC90AEF9C3F493CD812FD298791C96EFD2FAF205A120D1C48CE7F62133BEA",
+          "durationSec": 3.5,
+          "author": "SGDB/Riplodok",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (5285КБ -> 535КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_d3d15d1c865f5592.mp4",
+          "iconSizeBytes": 50477,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-15MNI1El",
           "name": "They Bleed Pixels",
@@ -46533,7 +46863,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100F090122D2000_Ring_of_Pain.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100F090122D2000_Ring_of_Pain.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_cf88d5af5bcd91ca.mp4",
+          "iconSizeBytes": 39348,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -46542,6 +46878,42 @@
       "title": "Space Roguelike Adventure [NSZ][ENG]",
       "publisher": "ChiliDog Interactive",
       "variants": [
+        {
+          "id": "sgdb_2ae4b9207e",
+          "name": "SteamGridDB WideGrid #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_48ceac41beb56f2c.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_48ceac41beb56f2c.jpg",
+          "sizeBytes": 181724,
+          "sha256": "48CEAC41BEB56F2CDCE0DD3A5B021709A76C42C167D7397E590CEB92D4B255AD",
+          "durationSec": 1.7,
+          "author": "SGDB/Deck•Ninja™",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (158КБ -> 177КБ)"
+        },
+        {
+          "id": "sgdb_896eae61a0",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_c98de8d693a92fd3.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_c98de8d693a92fd3.jpg",
+          "sizeBytes": 2384983,
+          "sha256": "C98DE8D693A92FD3FC49ABAB007325862C12C71D826D99D34DAEE12A91889627",
+          "durationSec": 20.0,
+          "author": "SGDB/Deck•Ninja™",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (25067КБ -> 2329КБ)"
+        },
         {
           "id": "var-1G9qm2gC",
           "name": "Space Roguelike Adventure",
@@ -190446,6 +190818,6 @@
     }
   ],
   "totalGames": 5423,
-  "totalVariants": 7699,
-  "lastUpdated": "2026-12-21T21:09:51Z"
+  "totalVariants": 7714,
+  "lastUpdated": "2026-12-21T21:18:52Z"
 }
