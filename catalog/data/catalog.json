@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T16:42:15Z",
+  "updatedAt": "2026-12-21T16:55:27Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -6667,6 +6667,42 @@
       "publisher": "Unknown",
       "variants": [
         {
+          "id": "sgdb_54da635397",
+          "name": "SteamGridDB WideGrid #4",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_3c6eacf61ed01c28.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_3c6eacf61ed01c28.jpg",
+          "sizeBytes": 2586474,
+          "sha256": "3C6EACF61ED01C284FE427BBB3AFC74A440D1C06604B3958C2A2B94D26E86EBC",
+          "durationSec": 8.0,
+          "author": "SGDB/ChewyPudding",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (6857КБ -> 2525КБ)"
+        },
+        {
+          "id": "sgdb_b24759f3e7",
+          "name": "SteamGridDB Hero #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_21b2a22f0ba12de6.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_21b2a22f0ba12de6.jpg",
+          "sizeBytes": 1912619,
+          "sha256": "21B2A22F0BA12DE6223555C14A9BD18958413FACFF01F2CF8F11A86A60B361A5",
+          "durationSec": 8.0,
+          "author": "SGDB/ChewyPudding",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (11176КБ -> 1867КБ)"
+        },
+        {
           "id": "vampire-survivors",
           "name": "Vampire Survivors",
           "style": "Animated Art",
@@ -7617,6 +7653,42 @@
       "title": "Hogwarts Legacy (Хогвартс. Наследие) [RePack][NSP][RUS (Voice Mod.)]",
       "publisher": "Unknown",
       "variants": [
+        {
+          "id": "sgdb_b74403a833",
+          "name": "SteamGridDB Hero #7",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_ebee4f178dee1f29.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_ebee4f178dee1f29.jpg",
+          "sizeBytes": 754167,
+          "sha256": "EBEE4F178DEE1F29472C2718ABD7EA2CFC9BD6622A0136C91A119414626163B5",
+          "durationSec": 8.0,
+          "author": "SGDB/BlueRaven",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (11649КБ -> 736КБ)"
+        },
+        {
+          "id": "sgdb_b48e66116f",
+          "name": "SteamGridDB Hero #6",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_7a6eb67fcca09fc5.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_7a6eb67fcca09fc5.jpg",
+          "sizeBytes": 3563382,
+          "sha256": "7A6EB67FCCA09FC554A4167770FBE5E8512A6D3F56D9AE820D6272BC7BE74877",
+          "durationSec": 20.0,
+          "author": "SGDB/BaturaET",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (47379КБ -> 3479КБ)"
+        },
         {
           "id": "hogwarts-legacy",
           "name": "Hogwarts Legacy",
@@ -13474,6 +13546,30 @@
       "title": "Little Nightmares [NSP][RUS/Multi7]",
       "publisher": "Unknown",
       "variants": [
+        {
+          "id": "sgdb_5c930a2708",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_49193b0b3b0e5c21.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_49193b0b3b0e5c21.jpg",
+          "sizeBytes": 3722046,
+          "sha256": "49193B0B3B0E5C21E6B0C48CA29DBDDC451958E06233A42B95A4D46BAFF11F72",
+          "durationSec": 20.0,
+          "author": "SGDB/Holake",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (26101КБ -> 3634КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_df0068c51580d8be.mp4",
+          "iconSizeBytes": 106637,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "little-nightmares",
           "name": "Little Nightmares",
@@ -19442,7 +19538,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "Google Drive: 0100A3501946E000_Octopath_Traveler_II.mp4"
+          "notes": "Google Drive: 0100A3501946E000_Octopath_Traveler_II.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_79c4f976577fae48.mp4",
+          "iconSizeBytes": 99218,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -19597,6 +19699,24 @@
       "title": "Little Nightmares II (2) [NSZ][RUS/Multi10]",
       "publisher": "Unknown",
       "variants": [
+        {
+          "id": "sgdb_3bba4cf463",
+          "name": "SteamGridDB Hero #4",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_44e842182655b1bd.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_44e842182655b1bd.jpg",
+          "sizeBytes": 655326,
+          "sha256": "44E842182655B1BD1A3FFE228D67A01B6CD6E367D348F35F7AC9B91250529A0D",
+          "durationSec": 5.0,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (10650КБ -> 639КБ)"
+        },
         {
           "id": "var-1AI9ik42",
           "name": "Little Nightmares II",
@@ -21304,7 +21424,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "Google Drive: 010026300BA4A000_Slay_the_Spire.mp4"
+          "notes": "Google Drive: 010026300BA4A000_Slay_the_Spire.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_2885ec3fd9a59231.mp4",
+          "iconSizeBytes": 22995,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -21649,6 +21775,42 @@
       "publisher": "Unknown",
       "variants": [
         {
+          "id": "sgdb_5fc934ef41",
+          "name": "SteamGridDB Hero #7",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_7b98790503b65269.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_7b98790503b65269.jpg",
+          "sizeBytes": 2477762,
+          "sha256": "7B98790503B652693DB4C49B9DB5EA9221002A506D5763F6E60448920F28A011",
+          "durationSec": 7.53,
+          "author": "SGDB/Lmaclittle",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (9926КБ -> 2419КБ)"
+        },
+        {
+          "id": "sgdb_df52bfbed7",
+          "name": "SteamGridDB Hero #6",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_5f6f2b5676706feb.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_5f6f2b5676706feb.jpg",
+          "sizeBytes": 2286307,
+          "sha256": "5F6F2B5676706FEB9CD11EC0D8FE15239BE39B4E52A3C35AC80125DAA6D00F10",
+          "durationSec": 9.17,
+          "author": "SGDB/Lmaclittle",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (5990КБ -> 2232КБ)"
+        },
+        {
           "id": "var-1AgHJ-3q",
           "name": "Terraria",
           "style": "Animated Art",
@@ -21943,7 +22105,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "Google Drive: 010086B00B41E000_Resident_Evil_4.mp4"
+          "notes": "Google Drive: 010086B00B41E000_Resident_Evil_4.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_e7a7313582d6525f.mp4",
+          "iconSizeBytes": 272226,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         },
         {
           "id": "var-1KvODPVi",
@@ -22256,7 +22424,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "Google Drive: 010092A0172E4000_It_Takes_Two.mp4"
+          "notes": "Google Drive: 010092A0172E4000_It_Takes_Two.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_6159b10fda7587e3.mp4",
+          "iconSizeBytes": 30783,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -62337,6 +62511,42 @@
       "iconUrl": "https://raw.githubusercontent.com/Langegen/switch-game-collection/main/covers/0100D03008362000.jpg",
       "variants": [
         {
+          "id": "sgdb_0948cbaf78",
+          "name": "SteamGridDB Hero #7",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_0da0fbc1cc4ef0cb.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_0da0fbc1cc4ef0cb.jpg",
+          "sizeBytes": 2526500,
+          "sha256": "0DA0FBC1CC4EF0CB02BBBE6DD8269A0817D4E8F646B31357D63FEA3B296C51F0",
+          "durationSec": 10.07,
+          "author": "SGDB/Gleppy",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (41120КБ -> 2467КБ)"
+        },
+        {
+          "id": "sgdb_dab14bcda0",
+          "name": "SteamGridDB Hero #6",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_5a2b990712b1b5f3.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_5a2b990712b1b5f3.jpg",
+          "sizeBytes": 2604077,
+          "sha256": "5A2B990712B1B5F3D0C42E34CCC622FE6627D983A36B3314F783D22782C4E7FA",
+          "durationSec": 19.07,
+          "author": "SGDB/ChewyPudding",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (16002КБ -> 2543КБ)"
+        },
+        {
           "id": "v_7e86899f",
           "name": "Minecraft Sakura Pond",
           "style": "Cinematic",
@@ -74274,6 +74484,48 @@
       "publisher": "Nintendo Switch",
       "iconUrl": "https://raw.githubusercontent.com/Langegen/switch-game-collection/main/covers/01004060153FA000.jpg",
       "variants": [
+        {
+          "id": "sgdb_ce389e74f4",
+          "name": "SteamGridDB WideGrid #6",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_f9d7bddc127b36da.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_f9d7bddc127b36da.jpg",
+          "sizeBytes": 1098299,
+          "sha256": "F9D7BDDC127B36DAB47F9A73CB5CEFD099DC9F57920CBB37C61FD17D44662725",
+          "durationSec": 14.4,
+          "author": "SGDB/superrrrrrrrrrr",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (19514КБ -> 1072КБ)"
+        },
+        {
+          "id": "sgdb_ecdb37bb6f",
+          "name": "SteamGridDB Hero #5",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_ba23adc24dec0408.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_ba23adc24dec0408.jpg",
+          "sizeBytes": 676024,
+          "sha256": "BA23ADC24DEC0408E95BD4BE98E8D448DDDF0F7FEAA2E6FA66CADC006D31C834",
+          "durationSec": 4.3,
+          "author": "SGDB/Wingzzzzy",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (38266КБ -> 660КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_0391059ee59d9878.mp4",
+          "iconSizeBytes": 148045,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "v_6a913646",
           "name": "Sonic Frontiers Starfall",
@@ -181530,6 +181782,6 @@
     }
   ],
   "totalGames": 5423,
-  "totalVariants": 7323,
-  "lastUpdated": "2026-12-21T16:42:15Z"
+  "totalVariants": 7335,
+  "lastUpdated": "2026-12-21T16:55:27Z"
 }
