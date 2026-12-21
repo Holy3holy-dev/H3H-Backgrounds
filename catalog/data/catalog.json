@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T18:04:01Z",
+  "updatedAt": "2026-12-21T18:07:29Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -5229,6 +5229,42 @@
       "publisher": "Unknown",
       "variants": [
         {
+          "id": "sgdb_5b8af12577",
+          "name": "SteamGridDB Hero #6",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_b64a844952ecf1ce.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_b64a844952ecf1ce.jpg",
+          "sizeBytes": 986406,
+          "sha256": "B64A844952ECF1CE20D9256AA7A21720998F214B1515179D4B2DDF120DA7DF6F",
+          "durationSec": 20.0,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (44180КБ -> 963КБ)"
+        },
+        {
+          "id": "sgdb_7ca2b516d4",
+          "name": "SteamGridDB Hero #5",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_2fec26008612039f.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_2fec26008612039f.jpg",
+          "sizeBytes": 2594088,
+          "sha256": "2FEC26008612039F3545C5EE902504622DF039E3A697A9D17A46B9D2E01AEB51",
+          "durationSec": 15.03,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (46417КБ -> 2533КБ)"
+        },
+        {
           "id": "gta-5-los-santos",
           "name": "GTA 5 Los Santos",
           "style": "Animated Art",
@@ -5448,6 +5484,42 @@
       "title": "Hades II (2) [RePack][NSZ][RUS (Voice Mod.)]",
       "publisher": "Unknown",
       "variants": [
+        {
+          "id": "sgdb_b71cfbef66",
+          "name": "SteamGridDB WideGrid #6",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_e4c3d4a37b64d54d.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_e4c3d4a37b64d54d.jpg",
+          "sizeBytes": 220133,
+          "sha256": "E4C3D4A37B64D54D3D750F129113B35B6D7583693867ADD8C402F48067925478",
+          "durationSec": 4.5,
+          "author": "SGDB/terminal frost",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (12541КБ -> 214КБ)"
+        },
+        {
+          "id": "sgdb_9e9e732c4d",
+          "name": "SteamGridDB Hero #5",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_5f545b49e22f60af.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_5f545b49e22f60af.jpg",
+          "sizeBytes": 922947,
+          "sha256": "5F545B49E22F60AF21428D4373B26E14DFB0CAFA75922982FCD689BD8B83551C",
+          "durationSec": 2.5,
+          "author": "SGDB/ECHOSUD",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (6734КБ -> 901КБ)"
+        },
         {
           "id": "hades-2-princess",
           "name": "Hades 2 Princess",
@@ -28744,6 +28816,42 @@
       "publisher": "D3fau4",
       "variants": [
         {
+          "id": "sgdb_4e9a82782c",
+          "name": "SteamGridDB Hero #6",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_7a80bd79106d70e2.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_7a80bd79106d70e2.jpg",
+          "sizeBytes": 773992,
+          "sha256": "7A80BD79106D70E2AED7340465AAF8A8DA027EB700EFF5CDE2513556BE59AA0C",
+          "durationSec": 2.27,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (8520КБ -> 755КБ)"
+        },
+        {
+          "id": "sgdb_6317a91b12",
+          "name": "SteamGridDB Hero #5",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_b1219e1c5266a917.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_b1219e1c5266a917.jpg",
+          "sizeBytes": 70666,
+          "sha256": "B1219E1C5266A9179903537A10AACFFCD07D33A9BC3E91ACDA08B822530F2F03",
+          "durationSec": 0.87,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (975КБ -> 69КБ)"
+        },
+        {
           "id": "var-1UACFsxZ",
           "name": "Helltaker",
           "style": "Animated Art",
@@ -51498,6 +51606,24 @@
       "publisher": "Nintendo Switch",
       "iconUrl": "https://raw.githubusercontent.com/Langegen/switch-game-collection/main/covers/01007C200FC64000.jpg",
       "variants": [
+        {
+          "id": "sgdb_a35be3094a",
+          "name": "SteamGridDB WideGrid #6",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_4076c8a3f5fd45a3.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_4076c8a3f5fd45a3.jpg",
+          "sizeBytes": 646406,
+          "sha256": "4076C8A3F5FD45A38B17D90B8AB5FB9AA2B22F487F84797E85C63619ECC5341C",
+          "durationSec": 4.23,
+          "author": "SGDB/ABH20",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (1841КБ -> 631КБ)"
+        },
         {
           "id": "v_3b37ed2a",
           "name": "Kid Buu Vanishing Ball Dragon Ball Z",
@@ -183246,6 +183372,6 @@
     }
   ],
   "totalGames": 5423,
-  "totalVariants": 7413,
-  "lastUpdated": "2026-12-21T18:04:01Z"
+  "totalVariants": 7420,
+  "lastUpdated": "2026-12-21T18:07:29Z"
 }
