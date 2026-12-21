@@ -15,7 +15,6 @@
 #include <filesystem>
 #include <mutex>
 #include <zlib.h>
-#include "core/json.hpp"
 
 namespace h3h {
 
@@ -67,8 +66,20 @@ size_t curlStringWriteCallback(char* ptr, size_t size, size_t nmemb, void* userd
     if (!userdata || !ptr) return 0;
     auto* buf = static_cast<std::string*>(userdata);
     size_t totalBytes = size * nmemb;
+    // Защита от OOM в Applet Mode: ограничиваем ответ 24 МБ
+    if (buf->size() + totalBytes > 24 * 1024 * 1024) {
+        return 0;
+    }
     buf->append(ptr, totalBytes);
     return totalBytes;
+}
+
+int curlCancelOnlyProgressCallback(void* clientp, curl_off_t, curl_off_t, curl_off_t, curl_off_t) {
+    const auto* cancel = static_cast<const std::atomic<bool>*>(clientp);
+    if (cancel && cancel->load()) {
+        return 1;
+    }
+    return 0;
 }
 
 struct DownloadProgressContext {
@@ -283,12 +294,7 @@ public:
                         title.name = langEntry->name;
                         title.author = langEntry->author;
                     }
-
-                    // Extract icon (256x256 JPEG)
-                    if (actualSize > sizeof(controlData->nacp)) {
-                        size_t iconSize = actualSize - sizeof(controlData->nacp);
-                        title.iconBytes.assign(controlData->icon, controlData->icon + iconSize);
-                    }
+                    // Не копируем 256x256 JPEG iconBytes (10-30 МБ RAM для 200+ игр), т.к. UI использует превью каталога
                 }
 
                 // Multi-cover variant detection
@@ -408,7 +414,12 @@ public:
         return Config::DEFAULT_SWITCH_APP_DIR;
     }
 
-    bool fetchCatalog(const std::string& url, std::string& outJson, std::string& outError) override {
+    bool fetchCatalog(
+        const std::string& url,
+        std::string& outJson,
+        std::string& outError,
+        const std::atomic<bool>* cancelRequested = nullptr
+    ) override {
         if (!m_socketInitialized) {
             outError = "Сетевой сервис не инициализирован (проверьте настройки сети / Wi-Fi)";
             return false;
@@ -454,6 +465,10 @@ public:
         std::string lastFailureReason;
 
         for (size_t epIdx = 0; epIdx < endpoints.size(); ++epIdx) {
+            if (cancelRequested && cancelRequested->load()) {
+                outError = "Запрос отменён";
+                return false;
+            }
             const auto& currentUrl = endpoints[epIdx];
             std::string responseBuffer;
 
@@ -483,11 +498,23 @@ public:
             CurlWriteFn writeFn = curlStringWriteCallback;
             curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, writeFn);
             curl_easy_setopt(curl, CURLOPT_WRITEDATA, &responseBuffer);
+            if (cancelRequested) {
+                curl_easy_setopt(curl, CURLOPT_XFERINFOFUNCTION, curlCancelOnlyProgressCallback);
+                curl_easy_setopt(curl, CURLOPT_XFERINFODATA, const_cast<std::atomic<bool>*>(cancelRequested));
+                curl_easy_setopt(curl, CURLOPT_NOPROGRESS, 0L);
+            }
 
             CURLcode res = curl_easy_perform(curl);
             long httpCode = 0;
             curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &httpCode);
             curl_easy_setopt(curl, CURLOPT_WRITEDATA, nullptr);
+            curl_easy_setopt(curl, CURLOPT_XFERINFODATA, nullptr);
+            curl_easy_setopt(curl, CURLOPT_NOPROGRESS, 1L);
+
+            if (cancelRequested && cancelRequested->load()) {
+                outError = "Запрос отменён";
+                return false;
+            }
 
             if (res != CURLE_OK) {
                 lastFailureReason = describeCurlError(res);
@@ -513,20 +540,25 @@ public:
                     zs.next_in = reinterpret_cast<Bytef*>(responseBuffer.data());
                     zs.avail_in = static_cast<uInt>(responseBuffer.size());
                     std::string decompressed;
-                    decompressed.reserve(responseBuffer.size() * 4);
-                    char chunk[65536];
+                    decompressed.reserve(std::min<size_t>(responseBuffer.size() * 6, 12 * 1024 * 1024));
+                    std::vector<char> chunk(65536);
                     int zret = Z_OK;
+                    bool overflowed = false;
                     while (zret == Z_OK) {
-                        zs.next_out = reinterpret_cast<Bytef*>(chunk);
-                        zs.avail_out = sizeof(chunk);
+                        zs.next_out = reinterpret_cast<Bytef*>(chunk.data());
+                        zs.avail_out = static_cast<uInt>(chunk.size());
                         zret = inflate(&zs, 0);
-                        size_t have = sizeof(chunk) - zs.avail_out;
+                        size_t have = chunk.size() - zs.avail_out;
                         if (have > 0) {
-                            decompressed.append(chunk, have);
+                            if (decompressed.size() + have > 24 * 1024 * 1024) {
+                                overflowed = true;
+                                break;
+                            }
+                            decompressed.append(chunk.data(), have);
                         }
                     }
                     inflateEnd(&zs);
-                    if (zret == Z_STREAM_END && !decompressed.empty()) {
+                    if (!overflowed && zret == Z_STREAM_END && !decompressed.empty()) {
                         responseBuffer = std::move(decompressed);
                     } else {
                         lastFailureReason = "Ошибка распаковки сжатого индекса (.gz)";
@@ -573,19 +605,8 @@ public:
                 continue;
             }
 
-            // Shallow parse test to ensure complete and valid JSON before accepting this mirror
-            try {
-                auto testJson = nlohmann::json::parse(startPos == 0 ? responseBuffer : responseBuffer.substr(startPos));
-                if (testJson.is_discarded()) {
-                    lastFailureReason = "Поврежденная структура JSON (discarded)";
-                    continue;
-                }
-            } catch (const std::exception& ex) {
-                lastFailureReason = std::string("Синтаксическая ошибка в ответе: ") + ex.what();
-                continue;
-            }
-
-            // Successfully received and validated complete JSON buffer
+            // Не делаем избыточный повторный nlohmann::json::parse() (~65 МБ RAM в Applet Mode):
+            // валидность границ + структуры проверяется однократно в CatalogManager::loadFromJsonString.
             outJson = std::move(responseBuffer);
             return true;
         }

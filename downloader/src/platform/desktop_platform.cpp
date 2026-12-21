@@ -146,7 +146,13 @@ public:
         return "./switch/H3H-Backgrounds";
     }
 
-    bool fetchCatalog(const std::string& url, std::string& outJson, std::string& outError) override {
+    bool fetchCatalog(
+        const std::string& url,
+        std::string& outJson,
+        std::string& outError,
+        const std::atomic<bool>* cancelRequested = nullptr
+    ) override {
+        (void)cancelRequested;
         // If local file path passed (fixture)
         if (url.rfind("file://", 0) == 0 || fs::exists(url)) {
             std::string path = url;
@@ -194,18 +200,18 @@ public:
                 return false;
             }
 
-            char buf[65536];
+            std::vector<char> buf(65536);
             uint64_t total = fs::file_size(src);
             uint64_t downloaded = 0;
 
-            while (in.read(buf, sizeof(buf)) || in.gcount() > 0) {
+            while (in.read(buf.data(), static_cast<std::streamsize>(buf.size())) || in.gcount() > 0) {
                 if (cancelRequested.load()) {
                     out.close();
                     fs::remove(destPath);
                     outError = "Download cancelled";
                     return false;
                 }
-                out.write(buf, in.gcount());
+                out.write(buf.data(), in.gcount());
                 downloaded += in.gcount();
                 if (progress) progress(downloaded, total, 5000000.0);
             }

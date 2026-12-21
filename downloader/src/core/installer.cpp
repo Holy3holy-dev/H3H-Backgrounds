@@ -43,8 +43,8 @@ std::vector<InstalledCoverVariant> Installer::findInstalledCoverVariants(
     std::string normTitleId = Config::normalizeTitleId(titleId);
     std::string lowerTitleId = toLowerString(normTitleId);
 
-    for (const auto& entry : fs::directory_iterator(coversDir, ec)) {
-        if (ec) break;
+    for (auto it = fs::directory_iterator(coversDir, ec); !ec && it != fs::directory_iterator(); it.increment(ec)) {
+        const auto& entry = *it;
         if (!entry.is_regular_file(ec)) continue;
 
         std::string filename = entry.path().filename().string();
@@ -235,8 +235,8 @@ bool Installer::findExistingCover(
 
     std::string targetTargetName = Config::getTargetCoverFileName(titleId);
 
-    for (const auto& entry : fs::directory_iterator(coversDir, ec)) {
-        if (ec) break;
+    for (auto it = fs::directory_iterator(coversDir, ec); !ec && it != fs::directory_iterator(); it.increment(ec)) {
+        const auto& entry = *it;
         if (!entry.is_regular_file(ec)) continue;
 
         std::string filename = entry.path().filename().string();
@@ -265,8 +265,8 @@ bool Installer::findExistingBackup(
 
     std::string targetBackupName = Config::getBackupCoverFileName(titleId);
 
-    for (const auto& entry : fs::directory_iterator(coversDir, ec)) {
-        if (ec) break;
+    for (auto it = fs::directory_iterator(coversDir, ec); !ec && it != fs::directory_iterator(); it.increment(ec)) {
+        const auto& entry = *it;
         if (!entry.is_regular_file(ec)) continue;
 
         std::string filename = entry.path().filename().string();
@@ -295,8 +295,8 @@ bool Installer::findExistingIcon(
 
     std::string targetTargetName = Config::getTargetIconFileName(titleId);
 
-    for (const auto& entry : fs::directory_iterator(iconsDir, ec)) {
-        if (ec) break;
+    for (auto it = fs::directory_iterator(iconsDir, ec); !ec && it != fs::directory_iterator(); it.increment(ec)) {
+        const auto& entry = *it;
         if (!entry.is_regular_file(ec)) continue;
 
         std::string filename = entry.path().filename().string();
@@ -356,11 +356,20 @@ InstallResult Installer::installIcon(
         result.backupPath = backupPath.string();
     }
 
-    // Replace target with temp file
+    // На Switch FatFs rename поверх существующего файла даёт EEXIST -> сначала удаляем цель
+    fs::remove(targetPath, ec);
+    ec.clear();
     fs::rename(tempFilePath, targetPath, ec);
     if (ec) {
+        ec.clear();
         fs::copy_file(tempFilePath, targetPath, fs::copy_options::overwrite_existing, ec);
-        fs::remove(tempFilePath, ec);
+        if (ec) {
+            result.success = false;
+            result.message = "Ошибка записи видеоиконки на SD: " + ec.message();
+            return result;
+        }
+        std::error_code rmEc;
+        fs::remove(tempFilePath, rmEc);
     }
 
     result.success = true;
@@ -478,11 +487,19 @@ uint64_t actualSize = fs::file_size(tempFilePath, ec);
         fs::path altPath = fs::path(coversDir) / Config::getCoverVariantFileName(normTitleId, nextIndex);
 
         if (!makeActive) {
-            // Save directly into additional slot #nextIndex, keeping current active TITLEID.mp4 untouched
+            fs::remove(altPath, ec);
+            ec.clear();
             fs::rename(tempFilePath, altPath, ec);
             if (ec) {
+                ec.clear();
                 fs::copy_file(tempFilePath, altPath, fs::copy_options::overwrite_existing, ec);
-                fs::remove(tempFilePath, ec);
+                if (ec) {
+                    result.success = false;
+                    result.message = "Ошибка записи доп. слота на SD: " + ec.message();
+                    return result;
+                }
+                std::error_code rmEc;
+                fs::remove(tempFilePath, rmEc);
             }
             result.success = true;
             result.installedPath = altPath.string();
@@ -491,17 +508,32 @@ uint64_t actualSize = fs::file_size(tempFilePath, ec);
         }
 
         // Move existing active cover to TITLEID_N.mp4
+        fs::remove(altPath, ec);
+        ec.clear();
         fs::rename(existingCoverPath, altPath, ec);
         if (ec) {
+            ec.clear();
             fs::copy_file(existingCoverPath, altPath, fs::copy_options::overwrite_existing, ec);
-            fs::remove(existingCoverPath, ec);
+            if (!ec) {
+                std::error_code rmEc;
+                fs::remove(existingCoverPath, rmEc);
+            }
         }
 
         // Install downloaded file as active TITLEID.mp4
+        fs::remove(targetPath, ec);
+        ec.clear();
         fs::rename(tempFilePath, targetPath, ec);
         if (ec) {
+            ec.clear();
             fs::copy_file(tempFilePath, targetPath, fs::copy_options::overwrite_existing, ec);
-            fs::remove(tempFilePath, ec);
+            if (ec) {
+                result.success = false;
+                result.message = "Ошибка записи видеофона на SD: " + ec.message();
+                return result;
+            }
+            std::error_code rmEc;
+            fs::remove(tempFilePath, rmEc);
         }
 
         result.success = true;
@@ -511,10 +543,19 @@ uint64_t actualSize = fs::file_size(tempFilePath, ec);
     }
 
     // Direct installation for first cover
+    fs::remove(targetPath, ec);
+    ec.clear();
     fs::rename(tempFilePath, targetPath, ec);
     if (ec) {
+        ec.clear();
         fs::copy_file(tempFilePath, targetPath, fs::copy_options::overwrite_existing, ec);
-        fs::remove(tempFilePath, ec);
+        if (ec) {
+            result.success = false;
+            result.message = "Ошибка записи видеофона на SD: " + ec.message();
+            return result;
+        }
+        std::error_code rmEc;
+        fs::remove(tempFilePath, rmEc);
     }
 
     result.success = true;
@@ -670,8 +711,8 @@ IntegrityReport Installer::validateAllInstalledCovers(const std::string& coversD
         return report;
     }
 
-    for (const auto& entry : fs::directory_iterator(coversDir, ec)) {
-        if (ec) break;
+    for (auto it = fs::directory_iterator(coversDir, ec); !ec && it != fs::directory_iterator(); it.increment(ec)) {
+        const auto& entry = *it;
         if (!entry.is_regular_file(ec)) continue;
 
         std::string filename = entry.path().filename().string();
@@ -736,8 +777,10 @@ std::vector<LocalRecording> Installer::listLocalRecordings(const std::string& re
     };
     std::vector<EntryWithTime> entries;
 
-    for (const auto& entry : fs::recursive_directory_iterator(recordingsDir, fs::directory_options::skip_permission_denied, ec)) {
-        if (ec) break;
+    for (auto it = fs::recursive_directory_iterator(recordingsDir, fs::directory_options::skip_permission_denied, ec);
+         !ec && it != fs::recursive_directory_iterator();
+         it.increment(ec)) {
+        const auto& entry = *it;
         if (!entry.is_regular_file(ec)) continue;
 
         std::string p = entry.path().string();

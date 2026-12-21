@@ -3,9 +3,10 @@
 #include "core/json.hpp"
 
 #include <fstream>
-#include <sstream>
+#include <filesystem>
 #include <algorithm>
 #include <cctype>
+#include <cstdio>
 
 using json = nlohmann::json;
 
@@ -21,16 +22,64 @@ std::string toLowerString(const std::string& str) {
     return lower;
 }
 
+// Безопасные геттеры JSON: значение null или неверный тип поля никогда не уронят весь каталог
+std::string safeStr(const json& obj, const char* key, const std::string& def = "") {
+    auto it = obj.find(key);
+    if (it != obj.end() && it->is_string()) return it->get<std::string>();
+    return def;
+}
+int safeInt(const json& obj, const char* key, int def = 0) {
+    auto it = obj.find(key);
+    if (it != obj.end() && it->is_number()) return it->get<int>();
+    return def;
+}
+uint64_t safeU64(const json& obj, const char* key, uint64_t def = 0) {
+    auto it = obj.find(key);
+    if (it != obj.end() && it->is_number_unsigned()) return it->get<uint64_t>();
+    if (it != obj.end() && it->is_number_integer()) {
+        int64_t v = it->get<int64_t>();
+        return v > 0 ? static_cast<uint64_t>(v) : def;
+    }
+    return def;
+}
+double safeDouble(const json& obj, const char* key, double def = 0.0) {
+    auto it = obj.find(key);
+    if (it != obj.end() && it->is_number()) return it->get<double>();
+    return def;
+}
+bool safeBool(const json& obj, const char* key, bool def = false) {
+    auto it = obj.find(key);
+    if (it != obj.end() && it->is_boolean()) return it->get<bool>();
+    return def;
+}
+
 } // namespace
 
 CatalogManager::CatalogManager() = default;
 
-size_t CatalogManager::getTotalVariantsCount() const {
-    size_t count = 0;
-    for (const auto& g : m_games) {
-        count += g.variants.size();
-    }
-    return count;
+void CatalogManager::clear() {
+    m_games.clear();
+    m_titleIdIndex.clear();
+    m_updatedAt.clear();
+    m_totalVariantsCount = 0;
+    m_hevcVariantsCount = 0;
+}
+
+std::string CatalogManager::peekUpdatedAt(const std::string& filePath) {
+    std::ifstream f(filePath, std::ios::binary);
+    if (!f.is_open()) return "";
+    char head[512];
+    f.read(head, sizeof(head));
+    std::string s(head, static_cast<size_t>(f.gcount()));
+    size_t pos = s.find("\"updatedAt\"");
+    if (pos == std::string::npos) return "";
+    size_t colon = s.find(':', pos + 11);
+    if (colon == std::string::npos) return "";
+    size_t q1 = s.find('"', colon + 1);
+    if (q1 == std::string::npos) return "";
+    size_t q2 = s.find('"', q1 + 1);
+    if (q2 == std::string::npos || q2 <= q1 + 1) return "";
+    return s.substr(q1 + 1, q2 - q1 - 1);
 }
 
 bool CatalogManager::loadFromJsonString(const std::string& jsonStr, std::string& outError) {
@@ -83,7 +132,7 @@ bool CatalogManager::loadFromJsonString(const std::string& jsonStr, std::string&
         }
 
         m_schemaVersion = schemaVer;
-        m_updatedAt = root.value("updatedAt", "");
+        m_updatedAt = safeStr(root, "updatedAt", "");
 
         if (!root.contains("games") || !root["games"].is_array()) {
             outError = "'games' array missing in catalog";
@@ -91,71 +140,77 @@ bool CatalogManager::loadFromJsonString(const std::string& jsonStr, std::string&
         }
 
         std::vector<GameCatalogEntry> parsedGames;
+        parsedGames.reserve(root["games"].size());
         std::unordered_map<std::string, size_t> parsedIndex;
+        parsedIndex.reserve(root["games"].size());
+        size_t totalVars = 0;
+        size_t hevcVars = 0;
 
         for (const auto& jGame : root["games"]) {
             if (!jGame.is_object()) continue;
 
-            std::string rawTitleId = jGame.value("titleId", "");
+            std::string rawTitleId = safeStr(jGame, "titleId", "");
             if (!Config::isValidTitleId(rawTitleId)) {
-                // Gracefully skip single invalid record rather than breaking entire 1900+ game catalog
                 continue;
             }
 
             std::string normTitleId = Config::normalizeTitleId(rawTitleId);
             if (parsedIndex.find(normTitleId) != parsedIndex.end()) {
-                // Skip duplicate Title ID gracefully
                 continue;
             }
 
             GameCatalogEntry entry;
             entry.titleId = normTitleId;
-            entry.title = jGame.value("title", "Unknown Title");
-            entry.publisher = jGame.value("publisher", "");
-            entry.iconUrl = jGame.value("iconUrl", "");
+            entry.title = safeStr(jGame, "title", "Unknown Title");
+            entry.publisher = safeStr(jGame, "publisher", "");
+            entry.iconUrl = safeStr(jGame, "iconUrl", "");
 
             if (jGame.contains("variants") && jGame["variants"].is_array()) {
+                entry.variants.reserve(jGame["variants"].size());
                 for (const auto& jVar : jGame["variants"]) {
                     if (!jVar.is_object()) continue;
 
                     Variant v;
-                    v.id = jVar.value("id", "");
-                    v.name = jVar.value("name", "Standard");
-                    v.style = stringToStyle(jVar.value("style", ""));
-                    v.version = jVar.value("version", "1.0");
-                    v.url = jVar.value("url", "");
-                    v.previewUrl = jVar.value("previewUrl", "");
-                    v.sizeBytes = jVar.value("sizeBytes", static_cast<uint64_t>(0));
-                    v.sha256 = jVar.value("sha256", "");
-                    v.durationSec = jVar.value("durationSec", 0.0);
-                    v.author = jVar.value("author", "Community");
-                    v.codec = jVar.value("codec", "h264");
-                    v.width = jVar.value("width", 1280);
-                    v.height = jVar.value("height", 720);
-                    v.fps = jVar.value("fps", 30.0);
-                    v.hasAudio = jVar.value("hasAudio", false);
-                    v.notes = jVar.value("notes", "");
+                    v.id = safeStr(jVar, "id", "");
+                    v.name = safeStr(jVar, "name", "Standard");
+                    v.style = stringToStyle(safeStr(jVar, "style", ""));
+                    v.version = safeStr(jVar, "version", "1.0");
+                    v.url = safeStr(jVar, "url", "");
+                    v.previewUrl = safeStr(jVar, "previewUrl", "");
+                    v.sizeBytes = safeU64(jVar, "sizeBytes", 0);
+                    v.sha256 = safeStr(jVar, "sha256", "");
+                    v.durationSec = safeDouble(jVar, "durationSec", 0.0);
+                    v.author = safeStr(jVar, "author", "Community");
+                    v.codec = safeStr(jVar, "codec", "h264");
+                    v.width = safeInt(jVar, "width", 1280);
+                    v.height = safeInt(jVar, "height", 720);
+                    v.fps = safeDouble(jVar, "fps", 30.0);
+                    v.hasAudio = safeBool(jVar, "hasAudio", false);
+                    v.notes = safeStr(jVar, "notes", "");
 
-                    v.hasIcon = jVar.value("hasIcon", false);
-                    v.iconUrl = jVar.value("iconUrl", "");
-                    v.iconSizeBytes = jVar.value("iconSizeBytes", static_cast<uint64_t>(0));
-                    v.iconCodec = jVar.value("iconCodec", "hevc");
-                    v.iconWidth = jVar.value("iconWidth", 256);
-                    v.iconHeight = jVar.value("iconHeight", 256);
+                    v.hasIcon = safeBool(jVar, "hasIcon", false);
+                    v.iconUrl = safeStr(jVar, "iconUrl", "");
+                    v.iconSizeBytes = safeU64(jVar, "iconSizeBytes", 0);
+                    v.iconCodec = safeStr(jVar, "iconCodec", "hevc");
+                    v.iconWidth = safeInt(jVar, "iconWidth", 256);
+                    v.iconHeight = safeInt(jVar, "iconHeight", 256);
                     if (!v.iconUrl.empty()) {
                         v.hasIcon = true;
                     }
 
-                    // Security check on download URLs
+                    // Пропускаем отдельный битый/небезопасный вариант, а не роняем весь каталог
                     if (!v.url.empty() && v.url.rfind("https://", 0) != 0) {
-                        outError = "Insecure or invalid variant URL: " + v.url;
-                        return false;
+                        continue;
                     }
                     if (!v.iconUrl.empty() && v.iconUrl.rfind("https://", 0) != 0) {
-                        outError = "Insecure or invalid icon URL: " + v.iconUrl;
-                        return false;
+                        v.iconUrl.clear();
+                        v.hasIcon = false;
                     }
 
+                    if (v.codec == "hevc" || v.codec == "h265") {
+                        hevcVars++;
+                    }
+                    totalVars++;
                     entry.variants.push_back(std::move(v));
                 }
             }
@@ -170,7 +225,8 @@ bool CatalogManager::loadFromJsonString(const std::string& jsonStr, std::string&
         }
         m_games = std::move(parsedGames);
         m_titleIdIndex = std::move(parsedIndex);
-        m_rawJson = jsonStr;
+        m_totalVariantsCount = totalVars;
+        m_hevcVariantsCount = hevcVars;
         return true;
     } catch (const std::exception& ex) {
         std::string snippet = jsonStr.substr(0, std::min<size_t>(jsonStr.size(), 80));
@@ -180,24 +236,44 @@ bool CatalogManager::loadFromJsonString(const std::string& jsonStr, std::string&
 }
 
 bool CatalogManager::loadFromFile(const std::string& filePath, std::string& outError) {
-    std::ifstream file(filePath);
+    std::ifstream file(filePath, std::ios::binary | std::ios::ate);
     if (!file.is_open()) {
         outError = "Could not open catalog file: " + filePath;
         return false;
     }
 
-    std::stringstream buffer;
-    buffer << file.rdbuf();
-    return loadFromJsonString(buffer.str(), outError);
+    std::streamsize sz = file.tellg();
+    if (sz <= 0 || sz > 32 * 1024 * 1024) {
+        outError = "Invalid catalog file size: " + filePath;
+        return false;
+    }
+    file.seekg(0, std::ios::beg);
+    std::string content(static_cast<size_t>(sz), '\0');
+    if (!file.read(content.data(), sz)) {
+        outError = "Failed reading catalog file: " + filePath;
+        return false;
+    }
+    file.close();
+    return loadFromJsonString(content, outError);
 }
 
-bool CatalogManager::saveToCacheFile(const std::string& cacheFilePath) const {
-    if (m_rawJson.empty()) return false;
+bool CatalogManager::saveRawJsonToCacheFile(const std::string& cacheFilePath, const std::string& rawJson) {
+    if (rawJson.empty()) return false;
     std::error_code ec;
     std::filesystem::create_directories(std::filesystem::path(cacheFilePath).parent_path(), ec);
-    std::ofstream file(cacheFilePath, std::ios::trunc);
-    if (!file.is_open()) return false;
-    file << m_rawJson;
+    std::string tmpPath = cacheFilePath + ".tmp";
+    {
+        std::ofstream file(tmpPath, std::ios::binary | std::ios::trunc);
+        if (!file.is_open()) return false;
+        file.write(rawJson.data(), static_cast<std::streamsize>(rawJson.size()));
+        if (!file.good()) return false;
+    }
+    // На Switch FatFs rename поверх существующего файла даёт EEXIST — удаляем цель сначала
+    std::remove(cacheFilePath.c_str());
+    if (std::rename(tmpPath.c_str(), cacheFilePath.c_str()) != 0) {
+        std::remove(tmpPath.c_str());
+        return false;
+    }
     return true;
 }
 

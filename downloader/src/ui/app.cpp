@@ -200,11 +200,11 @@ void App::sanitizeThumbCache() {
     if (!std::filesystem::exists(thumbDir, ec)) return;
 
     int purgedCount = 0;
-    for (const auto& entry : std::filesystem::directory_iterator(thumbDir, ec)) {
+    for (auto it = std::filesystem::directory_iterator(thumbDir, ec); !ec && it != std::filesystem::directory_iterator(); it.increment(ec)) {
+        const auto& entry = *it;
         if (!entry.is_regular_file(ec)) continue;
         std::string ext = entry.path().extension().string();
         uint64_t fsz = entry.file_size(ec);
-        // Fast metadata-only check on startup (eliminates slow FAT32 fopen/fseek across hundreds of files on boot)
         if (ext == ".tmp" || fsz < 512) {
             std::filesystem::remove(entry.path(), ec);
             purgedCount++;
@@ -224,12 +224,13 @@ void App::clearRowThumbTextures() {
     m_cancelRowThumb.store(false);
     m_rowThumbBusy.store(false);
     for (auto& kv : m_rowThumbTextures) {
-        if (kv.second) {
-            SDL_DestroyTexture(kv.second);
+        if (kv.second.texture) {
+            SDL_DestroyTexture(kv.second.texture);
         }
     }
     m_rowThumbTextures.clear();
     m_failedRowThumbs.clear();
+    m_knownMissingThumbs.clear();
     {
         std::lock_guard<std::mutex> lock(m_rowThumbMutex);
         m_pendingRowThumbKey.clear();
@@ -245,45 +246,60 @@ SDL_Texture* App::getOrRequestRowThumb(const std::string& cacheKey, const std::s
 #ifdef HAS_SDL2
     if (!m_renderer || cacheKey.empty()) return nullptr;
     auto it = m_rowThumbTextures.find(cacheKey);
-    if (it != m_rowThumbTextures.end()) {
-        return it->second;
+    if (it != m_rowThumbTextures.end() && it->second.texture) {
+        it->second.lastUsedFrame = m_renderFrameIndex;
+        return it->second.texture;
     }
     if (m_failedRowThumbs.count(cacheKey) > 0) {
         return nullptr;
     }
 
-    std::string thumbDir = m_platform->getAppDirectory() + "/thumbs";
-    std::string thumbFile = thumbDir + "/" + cacheKey + ".jpg";
-    std::error_code ec;
-    // Also check legacy iconrow_ alias on disk if cacheKey starts with icon_
-    std::string altFile;
-    if (cacheKey.rfind("icon_", 0) == 0) {
-        altFile = thumbDir + "/iconrow_" + cacheKey.substr(5) + ".jpg";
-    }
-    std::string existingFile;
-    if (std::filesystem::exists(thumbFile, ec)) {
-        existingFile = thumbFile;
-    } else if (!altFile.empty() && std::filesystem::exists(altFile, ec)) {
-        existingFile = altFile;
-    }
-
-    if (!existingFile.empty()) {
-        if (validateImageFile(existingFile)) {
-            if (m_rowThumbTextures.size() >= 64) {
-                auto firstIt = m_rowThumbTextures.begin();
-                if (firstIt->second) SDL_DestroyTexture(firstIt->second);
-                m_rowThumbTextures.erase(firstIt);
-            }
-            SDL_Texture* tex = loadTextureFromFile(m_renderer, existingFile);
-            if (tex) {
-                m_rowThumbTextures[cacheKey] = tex;
-                return tex;
+    auto evictLruRowThumb = [this]() {
+        if (m_rowThumbTextures.size() < 64) return;
+        auto oldestIt = m_rowThumbTextures.end();
+        uint32_t oldestFrame = UINT32_MAX;
+        for (auto mit = m_rowThumbTextures.begin(); mit != m_rowThumbTextures.end(); ++mit) {
+            if (mit->second.lastUsedFrame < oldestFrame) {
+                oldestFrame = mit->second.lastUsedFrame;
+                oldestIt = mit;
             }
         }
-        std::filesystem::remove(existingFile, ec);
+        if (oldestIt != m_rowThumbTextures.end()) {
+            if (oldestIt->second.texture) SDL_DestroyTexture(oldestIt->second.texture);
+            m_rowThumbTextures.erase(oldestIt);
+        }
+    };
+
+    std::string thumbDir = m_platform->getAppDirectory() + "/thumbs";
+    std::string thumbFile = thumbDir + "/" + cacheKey + ".jpg";
+    if (m_knownMissingThumbs.count(cacheKey) == 0) {
+        std::error_code ec;
+        std::string altFile;
+        if (cacheKey.rfind("icon_", 0) == 0) {
+            altFile = thumbDir + "/iconrow_" + cacheKey.substr(5) + ".jpg";
+        }
+        std::string existingFile;
+        if (std::filesystem::exists(thumbFile, ec)) {
+            existingFile = thumbFile;
+        } else if (!altFile.empty() && std::filesystem::exists(altFile, ec)) {
+            existingFile = altFile;
+        }
+
+        if (!existingFile.empty()) {
+            if (validateImageFile(existingFile)) {
+                evictLruRowThumb();
+                SDL_Texture* tex = loadTextureFromFile(m_renderer, existingFile);
+                if (tex) {
+                    m_rowThumbTextures[cacheKey] = RowThumbEntry{tex, m_renderFrameIndex};
+                    return tex;
+                }
+            }
+            std::filesystem::remove(existingFile, ec);
+        }
+        if (m_knownMissingThumbs.size() > 512) m_knownMissingThumbs.clear();
+        m_knownMissingThumbs.insert(cacheKey);
     }
 
-    // Queue background download (focused row overwrites queued item so scrolling is always responsive!)
     if (!thumbUrl.empty()) {
         std::lock_guard<std::mutex> lock(m_rowThumbMutex);
         if (highPriority || m_queuedRowThumbKey.empty()) {
@@ -313,27 +329,34 @@ SDL_Texture* App::findCachedThumbTexture(const std::string& titleId, const Varia
 
     for (const auto& k : candidateKeys) {
         auto it = m_rowThumbTextures.find(k);
-        if (it != m_rowThumbTextures.end() && it->second != nullptr) {
-            return it->second;
+        if (it != m_rowThumbTextures.end() && it->second.texture != nullptr) {
+            it->second.lastUsedFrame = m_renderFrameIndex;
+            return it->second.texture;
         }
     }
 
     std::string thumbDir = m_platform->getAppDirectory() + "/thumbs";
     std::error_code ec;
     for (const auto& k : candidateKeys) {
+        if (m_knownMissingThumbs.count(k) > 0) continue;
         std::string f = thumbDir + "/" + k + ".jpg";
         if (std::filesystem::exists(f, ec) && validateImageFile(f)) {
             SDL_Texture* tex = loadTextureFromFile(m_renderer, f);
             if (tex) {
                 if (m_rowThumbTextures.size() >= 64) {
-                    auto firstIt = m_rowThumbTextures.begin();
-                    if (firstIt->second) SDL_DestroyTexture(firstIt->second);
-                    m_rowThumbTextures.erase(firstIt);
+                    auto oldestIt = m_rowThumbTextures.begin();
+                    for (auto mit = m_rowThumbTextures.begin(); mit != m_rowThumbTextures.end(); ++mit) {
+                        if (mit->second.lastUsedFrame < oldestIt->second.lastUsedFrame) oldestIt = mit;
+                    }
+                    if (oldestIt->second.texture) SDL_DestroyTexture(oldestIt->second.texture);
+                    m_rowThumbTextures.erase(oldestIt);
                 }
-                m_rowThumbTextures[k] = tex;
+                m_rowThumbTextures[k] = RowThumbEntry{tex, m_renderFrameIndex};
                 return tex;
             }
         }
+        if (m_knownMissingThumbs.size() > 512) m_knownMissingThumbs.clear();
+        m_knownMissingThumbs.insert(k);
     }
 #else
     (void)titleId; (void)variant; (void)isIcon;
@@ -343,7 +366,6 @@ SDL_Texture* App::findCachedThumbTexture(const std::string& titleId, const Varia
 
 void App::updateRowThumbPrefetcher() {
 #ifdef HAS_SDL2
-    // 1. Upload completed row thumbnail on main thread
     std::string doneKey;
     std::string donePath;
     {
@@ -358,28 +380,31 @@ void App::updateRowThumbPrefetcher() {
     if (!doneKey.empty()) {
         if (!donePath.empty() && validateImageFile(donePath) && m_renderer) {
             if (m_rowThumbTextures.size() >= 64) {
-                auto firstIt = m_rowThumbTextures.begin();
-                if (firstIt->second) SDL_DestroyTexture(firstIt->second);
-                m_rowThumbTextures.erase(firstIt);
+                auto oldestIt = m_rowThumbTextures.begin();
+                for (auto mit = m_rowThumbTextures.begin(); mit != m_rowThumbTextures.end(); ++mit) {
+                    if (mit->second.lastUsedFrame < oldestIt->second.lastUsedFrame) oldestIt = mit;
+                }
+                if (oldestIt->second.texture) SDL_DestroyTexture(oldestIt->second.texture);
+                m_rowThumbTextures.erase(oldestIt);
             }
             SDL_Texture* tex = loadTextureFromFile(m_renderer, donePath);
             if (tex) {
-                m_rowThumbTextures[doneKey] = tex;
+                m_knownMissingThumbs.erase(doneKey);
+                m_rowThumbTextures[doneKey] = RowThumbEntry{tex, m_renderFrameIndex};
             } else {
+                if (m_failedRowThumbs.size() > 256) m_failedRowThumbs.clear();
                 m_failedRowThumbs.insert(doneKey);
             }
         } else {
+            if (m_failedRowThumbs.size() > 256) m_failedRowThumbs.clear();
             m_failedRowThumbs.insert(doneKey);
         }
     }
 
-    // 2. Pause row prefetcher while Fullscreen Preview or Collection/Dock video is actively downloading
-    // so 100% of Switch Wi-Fi bandwidth goes to the user's open preview!
-    if (m_previewWorkerBusy.load() || m_collectionWorkerBusy.load() || m_isFullscreenPreview) {
+    if (m_previewWorkerBusy.load() || m_collectionWorkerBusy.load() || m_isFullscreenPreview || m_cancelAllNet.load()) {
         return;
     }
 
-    // 3. Start next queued row thumbnail download if worker is idle
     if (!m_rowThumbBusy.load()) {
         std::string nextKey, nextUrl, nextDest;
         {
@@ -402,13 +427,15 @@ void App::updateRowThumbPrefetcher() {
             m_rowThumbThread = std::thread([this, nextKey, nextUrl, nextDest]() {
                 std::error_code ec;
                 std::filesystem::create_directories(std::filesystem::path(nextDest).parent_path(), ec);
-                std::string tmpDest = nextDest + ".tmp";
+                std::string tmpDest = nextDest + ".row.tmp";
                 std::string err;
                 bool ok = m_platform->downloadFile(nextUrl, tmpDest, nullptr, m_cancelRowThumb, err);
                 std::string validPath;
                 if (ok && !m_cancelRowThumb.load() && validateImageFile(tmpDest)) {
+                    std::filesystem::remove(nextDest, ec);
+                    ec.clear();
                     std::filesystem::rename(tmpDest, nextDest, ec);
-                    validPath = nextDest;
+                    if (!ec) validPath = nextDest;
                 } else {
                     std::filesystem::remove(tmpDest, ec);
                 }
@@ -426,50 +453,52 @@ void App::updateRowThumbPrefetcher() {
 
 void App::updateAsyncPreviewWorkers() {
 #ifdef HAS_SDL2
-    // 1. Non-blocking Fullscreen Preview worker dispatcher (NEVER blocks main thread on .join()!)
+    // 1. Потокобезопасный диспетчер Fullscreen Preview (с монотонным m_previewGen — без Data Races!)
     if (!m_previewWorkerBusy.load()) {
         if (m_previewThread.joinable()) {
             m_previewThread.join();
         }
-        if (m_previewTransferQueued && m_isFullscreenPreview) {
+        if (m_previewTransferQueued && m_isFullscreenPreview && !m_cancelAllNet.load()) {
             m_previewTransferQueued = false;
             std::string thumbUrl = m_queuedPreviewThumbUrl;
             std::string videoUrl = m_queuedPreviewVideoUrl;
             std::string thumbFile = m_queuedPreviewThumbFile;
             std::string vidFile = m_queuedPreviewVidFile;
-            std::string key = m_queuedPreviewKey;
             bool isIcon = m_queuedPreviewIsIcon;
+            uint64_t myGen = m_previewGen.fetch_add(1) + 1;
 
             m_cancelPreview.store(false);
             m_previewWorkerBusy.store(true);
             m_previewDownloadBytes.store(0);
 
-            m_previewThread = std::thread([this, thumbUrl, videoUrl, thumbFile, vidFile, key, isIcon]() {
+            m_previewThread = std::thread([this, thumbUrl, videoUrl, thumbFile, vidFile, isIcon, myGen]() {
                 std::error_code ec2;
                 std::filesystem::create_directories(std::filesystem::path(thumbFile).parent_path(), ec2);
-                auto progCb = [this](uint64_t dlNow, uint64_t dlTot, double) {
+                auto progCb = [this, myGen](uint64_t dlNow, uint64_t dlTot, double) {
+                    if (m_previewGen.load() != myGen) return;
                     m_previewDownloadBytes.store(dlNow);
                     if (dlTot > 0) m_previewDownloadTotal.store(dlTot);
                 };
 
                 if (isIcon) {
-                    // For 256x256 Video Icons (88-212 KB): download the MP4 FIRST!
-                    // Direct MP4 download from drive.usercontent.google.com is faster than Google Drive's /thumbnail generator
-                    // and immediately plays 30 FPS video (and decodes frame #1 as the texture)!
                     bool videoOk = false;
                     if (!m_cancelPreview.load() && !videoUrl.empty() && !std::filesystem::exists(vidFile, ec2)) {
                         std::string err;
-                        std::string tmpVid = vidFile + ".tmp";
+                        std::string tmpVid = vidFile + ".pv.tmp";
                         bool ok = m_platform->downloadFile(videoUrl, tmpVid, progCb, m_cancelPreview, err);
-                        m_videoDownloading = false;
+                        if (m_previewGen.load() == myGen) m_videoDownloading = false;
                         if (ok && !m_cancelPreview.load() && std::filesystem::exists(tmpVid, ec2)) {
                             std::string valErr;
                             if (Installer::validateVideoFile(tmpVid, valErr)) {
+                                std::filesystem::remove(vidFile, ec2);
+                                ec2.clear();
                                 std::filesystem::rename(tmpVid, vidFile, ec2);
-                                videoOk = true;
-                                if (m_isFullscreenPreview && m_previewCurrentVariantId == key) {
-                                    std::lock_guard<std::mutex> lock(m_previewMutex);
-                                    m_pendingVideoToOpen = vidFile;
+                                if (!ec2) {
+                                    videoOk = true;
+                                    if (m_previewGen.load() == myGen) {
+                                        std::lock_guard<std::mutex> lock(m_previewMutex);
+                                        m_pendingVideoToOpen = vidFile;
+                                    }
                                 }
                             } else {
                                 std::filesystem::remove(tmpVid, ec2);
@@ -478,18 +507,19 @@ void App::updateAsyncPreviewWorkers() {
                             std::filesystem::remove(tmpVid, ec2);
                         }
                     } else {
-                        m_videoDownloading = false;
+                        if (m_previewGen.load() == myGen) m_videoDownloading = false;
                         videoOk = std::filesystem::exists(vidFile, ec2);
                     }
 
-                    // Only fetch static JPEG fallback if MP4 did not open
                     if (!videoOk && !m_cancelPreview.load() && !std::filesystem::exists(thumbFile, ec2) && !thumbUrl.empty()) {
                         std::string err;
-                        std::string tmpThumb = thumbFile + ".tmp";
+                        std::string tmpThumb = thumbFile + ".pv.tmp";
                         bool ok = m_platform->downloadFile(thumbUrl, tmpThumb, nullptr, m_cancelPreview, err);
                         if (ok && !m_cancelPreview.load() && validateImageFile(tmpThumb)) {
+                            std::filesystem::remove(thumbFile, ec2);
+                            ec2.clear();
                             std::filesystem::rename(tmpThumb, thumbFile, ec2);
-                            if (m_isFullscreenPreview && m_previewCurrentVariantId == key) {
+                            if (!ec2 && m_previewGen.load() == myGen) {
                                 std::lock_guard<std::mutex> lock(m_previewMutex);
                                 m_pendingPreviewFileToLoad = thumbFile;
                             }
@@ -497,18 +527,18 @@ void App::updateAsyncPreviewWorkers() {
                             std::filesystem::remove(tmpThumb, ec2);
                         }
                     }
-                    m_previewLoading = false;
+                    if (m_previewGen.load() == myGen) m_previewLoading = false;
                 } else {
-                    // For 16:9 HD Video Covers (3-6 MB):
-                    // Step 1: If static thumbnail is not yet cached on SD, fetch lightweight w640 JPEG first
                     if (!std::filesystem::exists(thumbFile, ec2) && !thumbUrl.empty() && m_previewLoading.load()) {
                         std::string err;
-                        std::string tmpThumb = thumbFile + ".tmp";
+                        std::string tmpThumb = thumbFile + ".pv.tmp";
                         bool ok = m_platform->downloadFile(thumbUrl, tmpThumb, nullptr, m_cancelPreview, err);
-                        m_previewLoading = false;
+                        if (m_previewGen.load() == myGen) m_previewLoading = false;
                         if (ok && !m_cancelPreview.load() && validateImageFile(tmpThumb)) {
+                            std::filesystem::remove(thumbFile, ec2);
+                            ec2.clear();
                             std::filesystem::rename(tmpThumb, thumbFile, ec2);
-                            if (m_isFullscreenPreview && m_previewCurrentVariantId == key) {
+                            if (!ec2 && m_previewGen.load() == myGen) {
                                 std::lock_guard<std::mutex> lock(m_previewMutex);
                                 m_pendingPreviewFileToLoad = thumbFile;
                             }
@@ -516,20 +546,21 @@ void App::updateAsyncPreviewWorkers() {
                             std::filesystem::remove(tmpThumb, ec2);
                         }
                     } else {
-                        m_previewLoading = false;
+                        if (m_previewGen.load() == myGen) m_previewLoading = false;
                     }
 
-                    // Step 2: Stream 16:9 MP4 video with live byte progress
                     if (!m_cancelPreview.load() && !videoUrl.empty() && !std::filesystem::exists(vidFile, ec2)) {
                         std::string err;
-                        std::string tmpVid = vidFile + ".tmp";
+                        std::string tmpVid = vidFile + ".pv.tmp";
                         bool ok = m_platform->downloadFile(videoUrl, tmpVid, progCb, m_cancelPreview, err);
-                        m_videoDownloading = false;
+                        if (m_previewGen.load() == myGen) m_videoDownloading = false;
                         if (ok && !m_cancelPreview.load() && std::filesystem::exists(tmpVid, ec2)) {
                             std::string valErr;
                             if (Installer::validateVideoFile(tmpVid, valErr)) {
+                                std::filesystem::remove(vidFile, ec2);
+                                ec2.clear();
                                 std::filesystem::rename(tmpVid, vidFile, ec2);
-                                if (m_isFullscreenPreview && m_previewCurrentVariantId == key) {
+                                if (!ec2 && m_previewGen.load() == myGen) {
                                     std::lock_guard<std::mutex> lock(m_previewMutex);
                                     m_pendingVideoToOpen = vidFile;
                                 }
@@ -540,7 +571,7 @@ void App::updateAsyncPreviewWorkers() {
                             std::filesystem::remove(tmpVid, ec2);
                         }
                     } else {
-                        m_videoDownloading = false;
+                        if (m_previewGen.load() == myGen) m_videoDownloading = false;
                     }
                 }
                 m_previewWorkerBusy.store(false);
@@ -548,50 +579,55 @@ void App::updateAsyncPreviewWorkers() {
         }
     }
 
-    // 2. Non-blocking Collection Browser & VideoIcons Dock worker dispatcher (NEVER blocks main thread on .join()!)
+    // 2. Потокобезопасный диспетчер Collection / Catalog Dock / VideoIcons Dock (с m_collectionGen!)
     if (!m_collectionWorkerBusy.load()) {
         if (m_collectionThumbThread.joinable()) {
             m_collectionThumbThread.join();
         }
-        if (m_collectionTransferQueued && (m_isCollectionBrowserOpen || m_activeTab == Tab::VideoIcons)) {
+        if (m_collectionTransferQueued && !m_cancelAllNet.load() &&
+            (m_isCollectionBrowserOpen || m_activeTab == Tab::VideoIcons || m_activeTab == Tab::Catalog)) {
             m_collectionTransferQueued = false;
             std::string thumbUrl = m_queuedCollThumbUrl;
             std::string videoUrl = m_queuedCollVideoUrl;
             std::string thumbFile = m_queuedCollThumbFile;
             std::string vidFile = m_queuedCollVidFile;
-            std::string key = m_queuedCollKey;
             bool isIcon = m_queuedCollIsIcon;
             bool forDock = m_queuedCollForDock;
+            uint64_t myGen = m_collectionGen.fetch_add(1) + 1;
 
             m_cancelCollectionThumb.store(false);
             m_collectionWorkerBusy.store(true);
             m_collectionDownloadBytes.store(0);
 
-            m_collectionThumbThread = std::thread([this, thumbUrl, videoUrl, thumbFile, vidFile, key, isIcon, forDock]() {
+            m_collectionThumbThread = std::thread([this, thumbUrl, videoUrl, thumbFile, vidFile, isIcon, forDock, myGen]() {
                 std::string err;
                 std::error_code ec2;
                 std::filesystem::create_directories(std::filesystem::path(thumbFile).parent_path(), ec2);
-                auto progCb = [this](uint64_t dlNow, uint64_t dlTot, double) {
+                auto progCb = [this, myGen](uint64_t dlNow, uint64_t dlTot, double) {
+                    if (m_collectionGen.load() != myGen) return;
                     m_collectionDownloadBytes.store(dlNow);
                     if (dlTot > 0) m_collectionDownloadTotal.store(dlTot);
                 };
 
                 if (isIcon) {
-                    // For 256x256 Video Icons: download lightweight MP4 FIRST for instant live playback!
                     bool videoOk = false;
                     if (!m_cancelCollectionThumb.load() && !videoUrl.empty() && !std::filesystem::exists(vidFile, ec2)) {
-                        std::string tmpVid = vidFile + ".tmp";
+                        std::string tmpVid = vidFile + ".col.tmp";
                         bool ok = m_platform->downloadFile(videoUrl, tmpVid, progCb, m_cancelCollectionThumb, err);
-                        m_collectionVideoDownloading = false;
+                        if (m_collectionGen.load() == myGen) m_collectionVideoDownloading = false;
                         if (ok && !m_cancelCollectionThumb.load() && std::filesystem::exists(tmpVid, ec2)) {
                             std::string valErr;
                             if (Installer::validateVideoFile(tmpVid, valErr)) {
+                                std::filesystem::remove(vidFile, ec2);
+                                ec2.clear();
                                 std::filesystem::rename(tmpVid, vidFile, ec2);
-                                videoOk = true;
-                                if (m_collectionCurrentThumbVariantId == key) {
-                                    std::lock_guard<std::mutex> lock(m_collectionThumbMutex);
-                                    if (forDock) m_pendingVideoIconDockVideo = vidFile;
-                                    else m_pendingCollectionVideoToOpen = vidFile;
+                                if (!ec2) {
+                                    videoOk = true;
+                                    if (m_collectionGen.load() == myGen) {
+                                        std::lock_guard<std::mutex> lock(m_collectionThumbMutex);
+                                        if (forDock) m_pendingVideoIconDockVideo = vidFile;
+                                        else m_pendingCollectionVideoToOpen = vidFile;
+                                    }
                                 }
                             } else {
                                 std::filesystem::remove(tmpVid, ec2);
@@ -600,16 +636,18 @@ void App::updateAsyncPreviewWorkers() {
                             std::filesystem::remove(tmpVid, ec2);
                         }
                     } else {
-                        m_collectionVideoDownloading = false;
+                        if (m_collectionGen.load() == myGen) m_collectionVideoDownloading = false;
                         videoOk = std::filesystem::exists(vidFile, ec2);
                     }
 
                     if (!videoOk && !m_cancelCollectionThumb.load() && !std::filesystem::exists(thumbFile, ec2) && !thumbUrl.empty()) {
-                        std::string tmpThumb = thumbFile + ".tmp";
+                        std::string tmpThumb = thumbFile + ".col.tmp";
                         bool ok = m_platform->downloadFile(thumbUrl, tmpThumb, nullptr, m_cancelCollectionThumb, err);
                         if (ok && !m_cancelCollectionThumb.load() && validateImageFile(tmpThumb)) {
+                            std::filesystem::remove(thumbFile, ec2);
+                            ec2.clear();
                             std::filesystem::rename(tmpThumb, thumbFile, ec2);
-                            if (m_collectionCurrentThumbVariantId == key) {
+                            if (!ec2 && m_collectionGen.load() == myGen) {
                                 std::lock_guard<std::mutex> lock(m_collectionThumbMutex);
                                 if (forDock) m_pendingVideoIconDockThumb = thumbFile;
                                 else m_pendingCollectionThumbToLoad = thumbFile;
@@ -618,16 +656,17 @@ void App::updateAsyncPreviewWorkers() {
                             std::filesystem::remove(tmpThumb, ec2);
                         }
                     }
-                    m_collectionThumbLoading = false;
+                    if (m_collectionGen.load() == myGen) m_collectionThumbLoading = false;
                 } else {
-                    // For 16:9 Cover Variants: fetch static thumbnail if not already cached, then stream MP4
                     if (!std::filesystem::exists(thumbFile, ec2) && !thumbUrl.empty() && m_collectionThumbLoading.load()) {
-                        std::string tmpThumb = thumbFile + ".tmp";
+                        std::string tmpThumb = thumbFile + ".col.tmp";
                         bool ok = m_platform->downloadFile(thumbUrl, tmpThumb, nullptr, m_cancelCollectionThumb, err);
-                        m_collectionThumbLoading = false;
+                        if (m_collectionGen.load() == myGen) m_collectionThumbLoading = false;
                         if (ok && !m_cancelCollectionThumb.load() && validateImageFile(tmpThumb)) {
+                            std::filesystem::remove(thumbFile, ec2);
+                            ec2.clear();
                             std::filesystem::rename(tmpThumb, thumbFile, ec2);
-                            if (m_collectionCurrentThumbVariantId == key) {
+                            if (!ec2 && m_collectionGen.load() == myGen) {
                                 std::lock_guard<std::mutex> lock(m_collectionThumbMutex);
                                 if (forDock) m_pendingVideoIconDockThumb = thumbFile;
                                 else m_pendingCollectionThumbToLoad = thumbFile;
@@ -636,18 +675,20 @@ void App::updateAsyncPreviewWorkers() {
                             std::filesystem::remove(tmpThumb, ec2);
                         }
                     } else {
-                        m_collectionThumbLoading = false;
+                        if (m_collectionGen.load() == myGen) m_collectionThumbLoading = false;
                     }
 
                     if (!m_cancelCollectionThumb.load() && !videoUrl.empty() && !std::filesystem::exists(vidFile, ec2)) {
-                        std::string tmpVid = vidFile + ".tmp";
+                        std::string tmpVid = vidFile + ".col.tmp";
                         bool ok = m_platform->downloadFile(videoUrl, tmpVid, progCb, m_cancelCollectionThumb, err);
-                        m_collectionVideoDownloading = false;
+                        if (m_collectionGen.load() == myGen) m_collectionVideoDownloading = false;
                         if (ok && !m_cancelCollectionThumb.load() && std::filesystem::exists(tmpVid, ec2)) {
                             std::string valErr;
                             if (Installer::validateVideoFile(tmpVid, valErr)) {
+                                std::filesystem::remove(vidFile, ec2);
+                                ec2.clear();
                                 std::filesystem::rename(tmpVid, vidFile, ec2);
-                                if (m_collectionCurrentThumbVariantId == key) {
+                                if (!ec2 && m_collectionGen.load() == myGen) {
                                     std::lock_guard<std::mutex> lock(m_collectionThumbMutex);
                                     if (forDock) m_pendingVideoIconDockVideo = vidFile;
                                     else m_pendingCollectionVideoToOpen = vidFile;
@@ -659,7 +700,7 @@ void App::updateAsyncPreviewWorkers() {
                             std::filesystem::remove(tmpVid, ec2);
                         }
                     } else {
-                        m_collectionVideoDownloading = false;
+                        if (m_collectionGen.load() == myGen) m_collectionVideoDownloading = false;
                     }
                 }
                 m_collectionWorkerBusy.store(false);
@@ -732,6 +773,16 @@ void App::loadTabIcons() {
             }
         }
     }
+    if (!m_ambientBgTexture) {
+        for (const char* pfx : prefixes) {
+            std::string bgPath = std::string(pfx) + "bg_ambient.jpg";
+            SDL_Texture* bgTex = loadTextureFromFile(m_renderer, bgPath);
+            if (bgTex) {
+                m_ambientBgTexture = bgTex;
+                break;
+            }
+        }
+    }
 #endif
 }
 
@@ -756,6 +807,10 @@ void App::freeTabIcons() {
             m_tabIconTextures[i] = nullptr;
         }
     }
+    if (m_ambientBgTexture) {
+        SDL_DestroyTexture(m_ambientBgTexture);
+        m_ambientBgTexture = nullptr;
+    }
 #endif
 }
 
@@ -777,6 +832,7 @@ bool App::init() {
         std::cerr << "[-] SDL_Init failed: " << SDL_GetError() << std::endl;
         return false;
     }
+    m_sdlInitialized = true;
 
     if (TTF_Init() != 0) {
         std::cerr << "[-] TTF_Init failed: " << TTF_GetError() << std::endl;
@@ -840,19 +896,23 @@ bool App::init() {
 
     renderBootSplash("Загрузка базы каталога видеофонов и иконок...", 50.0);
 
-    // Load initial catalog: automatically prefer newer built-in romfs:/catalog.json over stale SD cache.json!
+    // Загружаем только ОДИН каталог (сравнивая updatedAt по первым 512 байтам): экономит ~100 МБ RAM в Applet Mode!
     std::string catError;
     std::string cachePath = m_platform->getAppDirectory() + "/cache.json";
-    bool hasCache = m_catalogManager.loadFromFile(cachePath, catError);
-    CatalogManager romfsCat;
-    std::string romfsErr;
-    bool hasRomfs = romfsCat.loadFromFile("romfs:/catalog.json", romfsErr);
-    if (hasRomfs && (!hasCache ||
-                     romfsCat.getTotalVariantsCount() > m_catalogManager.getTotalVariantsCount() ||
-                     (!romfsCat.getUpdatedAt().empty() && romfsCat.getUpdatedAt() > m_catalogManager.getUpdatedAt()))) {
-        m_catalogManager = std::move(romfsCat);
-        m_catalogManager.saveToCacheFile(cachePath);
-    } else if (!hasCache && !hasRomfs) {
+    std::string cacheUpd = CatalogManager::peekUpdatedAt(cachePath);
+    std::string romfsUpd = CatalogManager::peekUpdatedAt("romfs:/catalog.json");
+    bool loaded = false;
+
+    if (!cacheUpd.empty() && (romfsUpd.empty() || cacheUpd >= romfsUpd)) {
+        loaded = m_catalogManager.loadFromFile(cachePath, catError);
+    }
+    if (!loaded) {
+        loaded = m_catalogManager.loadFromFile("romfs:/catalog.json", catError);
+    }
+    if (!loaded) {
+        loaded = m_catalogManager.loadFromFile(cachePath, catError);
+    }
+    if (!loaded) {
 #ifdef H3H_AFTER_DARK
         m_catalogManager.loadFromFile("catalog/data/catalog_after_dark.json", catError);
 #else
@@ -926,7 +986,15 @@ bool App::init() {
 void App::shutdown() {
     saveFavorites();
     saveAppSettings();
+    // Сигнализируем немедленную отмену ВСЕМ сетевым потокам до join() (исключает зависание при выходе)
+    m_cancelAllNet.store(true);
     m_cancelQueue.store(true);
+    m_cancelPreview.store(true);
+    m_cancelCollectionThumb.store(true);
+    m_cancelRowThumb.store(true);
+    m_previewGen.fetch_add(1);
+    m_collectionGen.fetch_add(1);
+
     if (m_queueThread.joinable()) {
         m_queueThread.join();
     }
@@ -943,11 +1011,9 @@ void App::shutdown() {
         m_netDiagThread.join();
     }
     m_videoPlayer.close();
-    m_cancelPreview.store(true);
     if (m_previewThread.joinable()) {
         m_previewThread.join();
     }
-    m_cancelCollectionThumb.store(true);
     if (m_collectionThumbThread.joinable()) {
         m_collectionThumbThread.join();
     }
@@ -983,9 +1049,12 @@ void App::shutdown() {
         SDL_DestroyWindow(m_window);
         m_window = nullptr;
     }
-    TTF_Quit();
-    IMG_Quit();
-    SDL_Quit();
+    if (m_sdlInitialized) {
+        TTF_Quit();
+        IMG_Quit();
+        SDL_Quit();
+        m_sdlInitialized = false;
+    }
 #endif
     if (m_platform) {
         m_platform->shutdown();
@@ -995,6 +1064,25 @@ void App::shutdown() {
 void App::refreshInstalledGames() {
     m_platform->listInstalledTitles(m_installedGames);
     m_catalogManager.matchInstalledTitles(m_installedGames);
+
+    // Один быстрый скан папки иконок в RAM (устраняет тысячи stat() по MicroSD на каждый кадр!)
+    m_installedIconTitleIds.clear();
+    {
+        std::error_code icoEc;
+        std::string icoDir = m_platform->getIconsDirectory();
+        if (std::filesystem::exists(icoDir, icoEc) && std::filesystem::is_directory(icoDir, icoEc)) {
+            for (auto it = std::filesystem::directory_iterator(icoDir, icoEc); !icoEc && it != std::filesystem::directory_iterator(); it.increment(icoEc)) {
+                const auto& e = *it;
+                if (!e.is_regular_file(icoEc)) continue;
+                if (e.path().extension() == ".mp4") {
+                    std::string stem = e.path().stem().string();
+                    if (Config::isValidTitleId(stem)) {
+                        m_installedIconTitleIds.insert(Config::normalizeTitleId(stem));
+                    }
+                }
+            }
+        }
+    }
 
     // In After Dark build, pin the After Dark Collection (0000000000000000) at top if present in catalog
     if (Config::isAfterDark()) {
@@ -1134,7 +1222,7 @@ void App::fetchRemoteCatalog() {
     m_catalogThread = std::thread([this]() {
         std::string jsonStr;
         std::string err;
-        bool ok = m_platform->fetchCatalog(Config::DEFAULT_CATALOG_URL, jsonStr, err);
+        bool ok = m_platform->fetchCatalog(Config::DEFAULT_CATALOG_URL, jsonStr, err, &m_cancelAllNet);
         {
             std::lock_guard<std::mutex> lock(m_catalogMutex);
             m_fetchedJson = std::move(jsonStr);
@@ -1165,12 +1253,13 @@ void App::updateApplicationNro() {
         m_nroUpdateThread.join();
     }
 
-    m_nroUpdateThread = std::thread([this]() {
+    Language langSnapshot = m_language;
+    m_nroUpdateThread = std::thread([this, langSnapshot]() {
         // Step 1: Check remote version without downloading NRO (with cache-buster query)
         std::string versionJsonStr;
         std::string checkErr;
         std::string checkUrl = std::string(Config::VERSION_CHECK_URL) + "?t=" + std::to_string(std::chrono::system_clock::now().time_since_epoch().count());
-        bool checkOk = m_platform->fetchCatalog(checkUrl, versionJsonStr, checkErr);
+        bool checkOk = m_platform->fetchCatalog(checkUrl, versionJsonStr, checkErr, &m_cancelAllNet);
 
         // Честная диагностика: если не удалось связаться с GitHub/CDN, сообщаем об ошибке сети,
         // а НЕ выдаём ложное "установлена актуальная версия"!
@@ -1289,18 +1378,15 @@ void App::updateApplicationNro() {
         std::string tempNro = targetNro + ".new";
         std::string bakNro  = targetNro + ".bak";
 
-        std::atomic<bool> cancel{false};
         std::string err;
-        auto progressCb = [this](uint64_t bytesDownloaded, uint64_t totalBytes, double speedBps) {
-            (void)speedBps;
-            m_nroUpdateBytesDownloaded.store(bytesDownloaded);
-            if (totalBytes > 0) m_nroUpdateTotalBytes.store(totalBytes);
+        auto progressCb = [this](uint64_t dl, uint64_t total, double) {
+            m_nroUpdateBytesDownloaded.store(dl);
+            if (total > 0) {
+                m_nroUpdateTotalBytes.store(total);
+            }
         };
 
-        // Remove any stale temp download before starting
-        std::remove(tempNro.c_str());
-
-        bool ok = m_platform->downloadFile(nroUrl, tempNro, progressCb, cancel, err);
+        bool ok = m_platform->downloadFile(nroUrl, tempNro, progressCb, m_cancelAllNet, err);
         bool success = false;
 
         if (ok) {
@@ -1325,7 +1411,7 @@ void App::updateApplicationNro() {
 
             if (!validNro) {
                 std::remove(tempNro.c_str());
-                err = (m_language == Language::Russian)
+                err = (langSnapshot == Language::Russian)
                     ? "Ошибка проверки целостности: загруженный файл поврежден или неполон"
                     : "Integrity check failed: downloaded NRO is incomplete or corrupted";
             } else {
@@ -1370,10 +1456,11 @@ void App::updateApplicationNro() {
                     }
 
                     if (!success) {
-                        // Rollback from backup! Target is guaranteed intact!
+                        // Rollback from backup & restore RomFS!
                         std::remove(targetNro.c_str());
                         std::rename(bakNro.c_str(), targetNro.c_str());
                         std::remove(tempNro.c_str());
+                        m_platform->restoreRomfs();
                         err = "Failed to swap NRO on MicroSD (original preserved)";
                     }
                 }
@@ -1618,7 +1705,11 @@ void App::update() {
         if (ok && !jsonStr.empty()) {
             std::string parseErr;
             if (m_catalogManager.loadFromJsonString(jsonStr, parseErr)) {
-                m_catalogManager.saveToCacheFile(m_platform->getAppDirectory() + "/cache.json");
+                CatalogManager::saveRawJsonToCacheFile(m_platform->getAppDirectory() + "/cache.json", jsonStr);
+                jsonStr.clear();
+                jsonStr.shrink_to_fit();
+                m_failedRowThumbs.clear();
+                m_knownMissingThumbs.clear();
                 refreshInstalledGames();
                 rebuildCatalogFilter();
 
@@ -1668,7 +1759,7 @@ void App::update() {
                 std::string versionJsonStr;
                 std::string checkErr;
                 std::string checkUrl = std::string(Config::VERSION_CHECK_URL) + "?t=" + std::to_string(std::chrono::system_clock::now().time_since_epoch().count());
-                bool checkOk = m_platform->fetchCatalog(checkUrl, versionJsonStr, checkErr);
+                bool checkOk = m_platform->fetchCatalog(checkUrl, versionJsonStr, checkErr, &m_cancelAllNet);
 
                 if (checkOk && !versionJsonStr.empty()) {
                     try {
@@ -1835,21 +1926,33 @@ void App::update() {
             m_queueThread.join();
         }
 
-        int nextPendingIdx = -1;
+        uint64_t nextPendingSeq = 0;
         {
             std::lock_guard<std::mutex> lock(m_queueMutex);
             for (size_t i = 0; i < m_downloadQueue.size(); ++i) {
                 if (m_downloadQueue[i].state == TaskState::Pending) {
-                    nextPendingIdx = static_cast<int>(i);
+                    // Актуализируем ссылки из m_catalogManager на главном потоке (устраняет UAF из рабочего потока!)
+                    if (const GameCatalogEntry* fresh = m_catalogManager.findByTitleId(m_downloadQueue[i].titleId)) {
+                        for (const auto& fv : fresh->variants) {
+                            if (!fv.id.empty() && fv.id == m_downloadQueue[i].variant.id) {
+                                m_downloadQueue[i].variant = fv;
+                                break;
+                            }
+                        }
+                    }
+                    if (m_downloadQueue[i].seqId == 0) {
+                        m_downloadQueue[i].seqId = m_nextTaskSeqId.fetch_add(1);
+                    }
+                    nextPendingSeq = m_downloadQueue[i].seqId;
                     break;
                 }
             }
         }
 
-        if (nextPendingIdx != -1) {
+        if (nextPendingSeq != 0 && !m_cancelAllNet.load()) {
             m_isProcessingQueue.store(true);
-            m_queueThread = std::thread([this, nextPendingIdx]() {
-                processSingleDownloadTask(nextPendingIdx);
+            m_queueThread = std::thread([this, nextPendingSeq]() {
+                processSingleDownloadTask(nextPendingSeq);
             });
         }
     }
@@ -1898,26 +2001,24 @@ void App::installAllMissing() {
     m_dialogFocus = 0;
 }
 
-void App::processSingleDownloadTask(int taskIdx) {
+void App::processSingleDownloadTask(uint64_t taskSeqId) {
+    auto findBySeqLocked = [this](uint64_t seq) -> DownloadTask* {
+        for (auto& t : m_downloadQueue) {
+            if (t.seqId == seq) return &t;
+        }
+        return nullptr;
+    };
+
     DownloadTask currentTask;
     {
         std::lock_guard<std::mutex> lock(m_queueMutex);
-        if (taskIdx < 0 || taskIdx >= static_cast<int>(m_downloadQueue.size())) {
+        DownloadTask* tp = findBySeqLocked(taskSeqId);
+        if (!tp) {
             m_isProcessingQueue.store(false);
             return;
         }
-        // Задача хранит копию варианта на момент постановки в очередь.
-        // Берём актуальные ссылки из текущего каталога: после смены хранилища старые ссылки мертвы.
-        if (const GameCatalogEntry* fresh = m_catalogManager.findByTitleId(m_downloadQueue[taskIdx].titleId)) {
-            for (const auto& fv : fresh->variants) {
-                if (!fv.id.empty() && fv.id == m_downloadQueue[taskIdx].variant.id) {
-                    m_downloadQueue[taskIdx].variant = fv;
-                    break;
-                }
-            }
-        }
-        m_downloadQueue[taskIdx].state = TaskState::Downloading;
-        currentTask = m_downloadQueue[taskIdx];
+        tp->state = TaskState::Downloading;
+        currentTask = *tp;
     }
 
     // Standalone Video Icon Task Handler
@@ -1927,9 +2028,9 @@ void App::processSingleDownloadTask(int taskIdx) {
         if (sysStorage.freeStorageBytes > 0 && sysStorage.freeStorageBytes < neededIconBytes) {
             {
                 std::lock_guard<std::mutex> lock(m_queueMutex);
-                if (taskIdx >= 0 && taskIdx < static_cast<int>(m_downloadQueue.size())) {
-                    m_downloadQueue[taskIdx].state = TaskState::Failed;
-                    m_downloadQueue[taskIdx].errorMessage = "Недостаточно места на MicroSD";
+                if (DownloadTask* tp = findBySeqLocked(taskSeqId)) {
+                    tp->state = TaskState::Failed;
+                    tp->errorMessage = "Недостаточно места на MicroSD";
                 }
             }
             m_queueTaskFinished.store(true);
@@ -1938,15 +2039,15 @@ void App::processSingleDownloadTask(int taskIdx) {
         }
 
         std::string err;
-        auto progressCb = [this, taskIdx](uint64_t bytesDownloaded, uint64_t totalBytes, double speedBps) {
+        auto progressCb = [this, taskSeqId, findBySeqLocked](uint64_t bytesDownloaded, uint64_t totalBytes, double speedBps) {
             std::lock_guard<std::mutex> lock(m_queueMutex);
-            if (taskIdx >= 0 && taskIdx < static_cast<int>(m_downloadQueue.size())) {
-                m_downloadQueue[taskIdx].bytesDownloaded = bytesDownloaded;
+            if (DownloadTask* tp = findBySeqLocked(taskSeqId)) {
+                tp->bytesDownloaded = bytesDownloaded;
                 if (totalBytes > 0) {
-                    m_downloadQueue[taskIdx].totalBytes = totalBytes;
-                    m_downloadQueue[taskIdx].progressPercent = (static_cast<double>(bytesDownloaded) / totalBytes) * 100.0;
+                    tp->totalBytes = totalBytes;
+                    tp->progressPercent = (static_cast<double>(bytesDownloaded) / totalBytes) * 100.0;
                 }
-                m_downloadQueue[taskIdx].downloadSpeedBps = speedBps;
+                tp->downloadSpeedBps = speedBps;
             }
         };
 
@@ -1960,9 +2061,9 @@ void App::processSingleDownloadTask(int taskIdx) {
 
         if (!ok) {
             std::lock_guard<std::mutex> lock(m_queueMutex);
-            if (taskIdx >= 0 && taskIdx < static_cast<int>(m_downloadQueue.size())) {
-                m_downloadQueue[taskIdx].state = TaskState::Failed;
-                m_downloadQueue[taskIdx].errorMessage = err;
+            if (DownloadTask* tp = findBySeqLocked(taskSeqId)) {
+                tp->state = TaskState::Failed;
+                tp->errorMessage = err;
             }
             m_queueTaskFinished.store(true);
             m_isProcessingQueue.store(false);
@@ -1971,8 +2072,8 @@ void App::processSingleDownloadTask(int taskIdx) {
 
         {
             std::lock_guard<std::mutex> lock(m_queueMutex);
-            if (taskIdx >= 0 && taskIdx < static_cast<int>(m_downloadQueue.size())) {
-                m_downloadQueue[taskIdx].state = TaskState::Verifying;
+            if (DownloadTask* tp = findBySeqLocked(taskSeqId)) {
+                tp->state = TaskState::Verifying;
             }
         }
 
@@ -1986,13 +2087,13 @@ void App::processSingleDownloadTask(int taskIdx) {
 
         {
             std::lock_guard<std::mutex> lock(m_queueMutex);
-            if (taskIdx >= 0 && taskIdx < static_cast<int>(m_downloadQueue.size())) {
+            if (DownloadTask* tp = findBySeqLocked(taskSeqId)) {
                 if (res.success) {
-                    m_downloadQueue[taskIdx].state = TaskState::Completed;
-                    m_downloadQueue[taskIdx].progressPercent = 100.0;
+                    tp->state = TaskState::Completed;
+                    tp->progressPercent = 100.0;
                 } else {
-                    m_downloadQueue[taskIdx].state = TaskState::Failed;
-                    m_downloadQueue[taskIdx].errorMessage = res.message;
+                    tp->state = TaskState::Failed;
+                    tp->errorMessage = res.message;
                 }
             }
         }
@@ -2002,15 +2103,14 @@ void App::processSingleDownloadTask(int taskIdx) {
         return;
     }
 
-    // Safety check: ensure MicroSD has sufficient free storage space + safety buffer
     SystemInfo sysStorage = m_platform->getSystemInfo();
     if (sysStorage.freeStorageBytes > 0 && currentTask.variant.sizeBytes > 0) {
         if (sysStorage.freeStorageBytes < currentTask.variant.sizeBytes + Config::STORAGE_SAFETY_BUFFER_BYTES) {
             {
                 std::lock_guard<std::mutex> lock(m_queueMutex);
-                if (taskIdx >= 0 && taskIdx < static_cast<int>(m_downloadQueue.size())) {
-                    m_downloadQueue[taskIdx].state = TaskState::Failed;
-                    m_downloadQueue[taskIdx].errorMessage = "Недостаточно места на MicroSD (резерв 20 MB)";
+                if (DownloadTask* tp = findBySeqLocked(taskSeqId)) {
+                    tp->state = TaskState::Failed;
+                    tp->errorMessage = "Недостаточно места на MicroSD (резерв 20 MB)";
                 }
             }
             m_queueTaskFinished.store(true);
@@ -2020,15 +2120,15 @@ void App::processSingleDownloadTask(int taskIdx) {
     }
 
     std::string err;
-    auto progressCb = [this, taskIdx](uint64_t bytesDownloaded, uint64_t totalBytes, double speedBps) {
+    auto progressCb = [this, taskSeqId, findBySeqLocked](uint64_t bytesDownloaded, uint64_t totalBytes, double speedBps) {
         std::lock_guard<std::mutex> lock(m_queueMutex);
-        if (taskIdx >= 0 && taskIdx < static_cast<int>(m_downloadQueue.size())) {
-            m_downloadQueue[taskIdx].bytesDownloaded = bytesDownloaded;
+        if (DownloadTask* tp = findBySeqLocked(taskSeqId)) {
+            tp->bytesDownloaded = bytesDownloaded;
             if (totalBytes > 0) {
-                m_downloadQueue[taskIdx].totalBytes = totalBytes;
-                m_downloadQueue[taskIdx].progressPercent = (static_cast<double>(bytesDownloaded) / totalBytes) * 100.0;
+                tp->totalBytes = totalBytes;
+                tp->progressPercent = (static_cast<double>(bytesDownloaded) / totalBytes) * 100.0;
             }
-            m_downloadQueue[taskIdx].downloadSpeedBps = speedBps;
+            tp->downloadSpeedBps = speedBps;
         }
     };
 
@@ -2042,9 +2142,9 @@ void App::processSingleDownloadTask(int taskIdx) {
 
     if (!ok) {
         std::lock_guard<std::mutex> lock(m_queueMutex);
-        if (taskIdx >= 0 && taskIdx < static_cast<int>(m_downloadQueue.size())) {
-            m_downloadQueue[taskIdx].state = TaskState::Failed;
-            m_downloadQueue[taskIdx].errorMessage = err;
+        if (DownloadTask* tp = findBySeqLocked(taskSeqId)) {
+            tp->state = TaskState::Failed;
+            tp->errorMessage = err;
         }
         m_queueTaskFinished.store(true);
         m_isProcessingQueue.store(false);
@@ -2053,8 +2153,8 @@ void App::processSingleDownloadTask(int taskIdx) {
 
     {
         std::lock_guard<std::mutex> lock(m_queueMutex);
-        if (taskIdx >= 0 && taskIdx < static_cast<int>(m_downloadQueue.size())) {
-            m_downloadQueue[taskIdx].state = TaskState::Verifying;
+        if (DownloadTask* tp = findBySeqLocked(taskSeqId)) {
+            tp->state = TaskState::Verifying;
         }
     }
 
@@ -2068,7 +2168,6 @@ void App::processSingleDownloadTask(int taskIdx) {
         !currentTask.appendAsNewSlot
     );
 
-    // If variant includes a 4IFIR video icon (and coverOnly is false), download and install it as well
     if (res.success && !currentTask.coverOnly && currentTask.variant.hasIcon && !currentTask.variant.iconUrl.empty()) {
         std::string tempIconPath = m_platform->getIconsDirectory() + "/" + Config::getTempIconFileName(currentTask.titleId);
         std::string iconErr;
@@ -2092,7 +2191,7 @@ void App::processSingleDownloadTask(int taskIdx) {
 
     {
         std::lock_guard<std::mutex> lock(m_queueMutex);
-        if (taskIdx >= 0 && taskIdx < static_cast<int>(m_downloadQueue.size())) {
+        if (DownloadTask* tp = findBySeqLocked(taskSeqId)) {
             if (res.success) {
                 if (!currentTask.appendAsNewSlot) {
                     InstalledRegistry::instance().setVariantId(
@@ -2101,11 +2200,11 @@ void App::processSingleDownloadTask(int taskIdx) {
                         currentTask.variant.id
                     );
                 }
-                m_downloadQueue[taskIdx].state = TaskState::Completed;
-                m_downloadQueue[taskIdx].progressPercent = 100.0;
+                tp->state = TaskState::Completed;
+                tp->progressPercent = 100.0;
             } else {
-                m_downloadQueue[taskIdx].state = TaskState::Failed;
-                m_downloadQueue[taskIdx].errorMessage = res.message;
+                tp->state = TaskState::Failed;
+                tp->errorMessage = res.message;
             }
         }
     }
@@ -3528,15 +3627,15 @@ void App::onButtonPress(int button) {
             return;
         }
 
-        // [-] (MINUS) - Всегда переключение чип-фильтра (Все / С фоном / Без фона / Новинки ★)
+        // [-] (MINUS) - Всегда переключение чип-фильтра (Все / С фоном / Без фона / Новинки *)
         if (button == 4 /* MINUS (-) */) {
             m_myGamesFilterMode = (m_myGamesFilterMode + 1) % 4;
             if (m_myGamesFilterMode == 3 && m_newlyDetectedTitleIds.empty()) {
                 m_myGamesFilterMode = 0;
             }
             rebuildMyGamesFilter();
-            const char* fNamesRu[4] = {"Все игры", "С видеофоном", "Без видеофона", "Новинки на консоли ★"};
-            const char* fNamesEn[4] = {"All Games", "With Cover", "Missing Cover", "New on Console ★"};
+            const char* fNamesRu[4] = {"Все игры", "С видеофоном", "Без видеофона", "Новинки на консоли *"};
+            const char* fNamesEn[4] = {"All Games", "With Cover", "Missing Cover", "New on Console *"};
             m_statusNotification = std::string(tr("Фильтр игр: ", "Games Filter: ")) +
                 (m_language == Language::English ? fNamesEn[m_myGamesFilterMode] : fNamesRu[m_myGamesFilterMode]);
             m_notificationFramesRemaining = 90;
@@ -3899,12 +3998,20 @@ void App::onButtonPress(int button) {
                     m_statusNotification = tr("Кэш превью и видео очищен", "Preview & video cache cleared");
                     m_notificationFramesRemaining = 120;
                     break;
-                case 5: // Clear Local Catalog Cache (cache.json)
-                    m_catalogManager.loadFromJsonString("{\"schemaVersion\":1,\"updatedAt\":\"\",\"games\":[]}", m_statusNotification);
+                case 5: // Clear Local Catalog Cache (cache.json) & reload embedded romfs
+                {
+                    std::string cacheFile = m_platform->getAppDirectory() + "/cache.json";
+                    std::remove(cacheFile.c_str());
+                    m_catalogManager.clear();
+                    std::string reloadErr;
+                    m_catalogManager.loadFromFile("romfs:/catalog.json", reloadErr);
                     refreshInstalledGames();
+                    rebuildCatalogFilter();
+                    rebuildVideoIconsFilter();
                     m_statusNotification = getStrings(m_language).cacheClearedMsg;
                     m_notificationFramesRemaining = 120;
                     break;
+                }
                 case 6: // Integrity check
                     runIntegrityCheck();
                     break;
@@ -3935,9 +4042,13 @@ void App::render() {
         return;
     }
 
-    // Clear background with hardware buffer clear
+    // Clear background with hardware buffer clear + Nano Banana OLED ambient glow
     SDL_SetRenderDrawColor(m_renderer, Theme::COLOR_BG_BASE.r, Theme::COLOR_BG_BASE.g, Theme::COLOR_BG_BASE.b, 255);
     SDL_RenderClear(m_renderer);
+    if (m_ambientBgTexture) {
+        SDL_Rect bgRect{0, 0, Theme::SCREEN_WIDTH, Theme::SCREEN_HEIGHT};
+        SDL_RenderCopy(m_renderer, m_ambientBgTexture, nullptr, &bgRect);
+    }
 
     renderHeader();
 
@@ -3977,7 +4088,7 @@ void App::render() {
         drawRoundedRect(ax, ay, aw, ah, 28, {0x09, 0x11, 0x1E, 0xEE});
         drawNeonRoundedOutline(ax, ay, aw, ah, 28, 3);
         drawTextCentered(m_alphaJumpText, Theme::SCREEN_WIDTH / 2, ay + 34, Theme::COLOR_FOCUS_CYAN, 48);
-        drawTextCentered(tr("АЛФАВИТ R↕", "A–Z JUMP R↕"), Theme::SCREEN_WIDTH / 2, ay + 112, Theme::COLOR_TEXT_MUTED, 11);
+        drawTextCentered(tr("АЛФАВИТ R+/-", "A–Z JUMP R+/-"), Theme::SCREEN_WIDTH / 2, ay + 112, Theme::COLOR_TEXT_MUTED, 11);
         m_alphaJumpFrames--;
     }
 
@@ -4085,7 +4196,7 @@ void App::renderHeader() {
         }
         drawText(dlBuf, pillX + 26, pillY + 5, Theme::COLOR_FOCUS_CYAN, 11, pillW - 32);
     } else if (!m_newlyDetectedTitleIds.empty()) {
-        std::string newBadge = tr("★ Новинки на консоли: ", "★ New on Console: ") + std::to_string(m_newlyDetectedTitleIds.size());
+        std::string newBadge = tr("* Новинки на консоли: ", "* New on Console: ") + std::to_string(m_newlyDetectedTitleIds.size());
         drawTextRight(newBadge, 1244, 13, Theme::COLOR_WARNING, 12);
     } else {
         size_t catGames = m_catalogManager.getGamesCount();
@@ -4159,7 +4270,7 @@ void App::renderFooter() {
         drawPrompt("A", tr("Открыть", "Open"), Theme::COLOR_FOCUS_CYAN);
         drawPrompt("Y", tr("Поиск", "Search"), Theme::COLOR_FOCUS_PINK);
         std::string minusFooterLbl = !m_newlyDetectedTitleIds.empty()
-            ? tr("Новинки ★", "Install New ★")
+            ? tr("Новинки *", "Install New *")
             : tr("Поставить всем", "Install Missing");
         drawPrompt("-", minusFooterLbl, Theme::COLOR_WARNING);
         drawPrompt("X", tr("Обновить базу", "Refresh DB"), Theme::COLOR_FOCUS_CYAN);
@@ -4238,7 +4349,7 @@ void App::renderTabHome() {
         pillTag = tr("AFTER DARK 18+ • HEVC + HD", "AFTER DARK 18+ • HEVC + HD");
         heroTitle = tr("Каталог видеофонов After Dark", "After Dark Video Backgrounds");
 #else
-        pillTag = tr("КАТАЛОГ • LATITUDE HEVC ⚡", "CATALOG • LATITUDE HEVC ⚡");
+        pillTag = tr("КАТАЛОГ • LATITUDE HEVC", "CATALOG • LATITUDE HEVC");
         heroTitle = tr("Каталог видеофонов", "Video Backgrounds Catalog");
 #endif
         heroSub1 = std::to_string(totalGames) + tr(" игр  •  ", " games  •  ") +
@@ -4289,7 +4400,7 @@ void App::renderTabHome() {
     drawTextCentered(pillTag, lx + pTagW / 2, ly + 5, accentCol, 11);
 
     if (!m_newlyDetectedTitleIds.empty()) {
-        std::string newStr = tr("★ Новинки: ", "★ New: ") + std::to_string(m_newlyDetectedTitleIds.size());
+        std::string newStr = tr("* Новинки: ", "* New: ") + std::to_string(m_newlyDetectedTitleIds.size());
         int nw = measureTextWidth(newStr, 11) + 18;
         int nx = lx + pTagW + 10;
         drawRoundedRect(nx, ly, nw, 24, 6, {0xF5, 0x9E, 0x0B, 0x30});
@@ -4342,7 +4453,7 @@ void App::renderTabHome() {
     if (m_homeFocusedTile == 1) {
         minusBtnTxt = (missingIconsForConsole > 0)
             ? (tr("[-] Поставить HQ-иконки (", "[-] Install HQ Icons (") + std::to_string(missingIconsForConsole) + ")")
-            : tr("[-] Все HQ-иконки стоят ✓", "[-] All HQ Icons Set ✓");
+            : tr("[-] Все HQ-иконки стоят OK", "[-] All HQ Icons Set OK");
         minusCol = (missingIconsForConsole > 0) ? Theme::COLOR_FOCUS_PINK : Theme::COLOR_SUCCESS;
     } else if (m_homeFocusedTile == 4) {
         minusBtnTxt = m_autoRotateCoversOnBoot
@@ -4378,7 +4489,7 @@ void App::renderTabHome() {
         int unstyledReady = getMissingCoversCount();
         std::string rightHdr = (unstyledReady > 0)
             ? (tr("Ждут фон: ", "Missing: ") + std::to_string(unstyledReady))
-            : tr("Все с фонами ✓", "All styled ✓");
+            : tr("Все с фонами OK", "All styled OK");
         drawTextRight(rightHdr, mockX + mockW - 16, mockY + 13,
                       unstyledReady > 0 ? Theme::COLOR_WARNING : Theme::COLOR_SUCCESS, 11);
         drawRect(mockX + 16, mockY + 34, mockW - 32, 1, Theme::COLOR_BORDER);
@@ -4456,11 +4567,11 @@ void App::renderTabHome() {
                 } else if (!g.hasCatalogMatch) {
                     drawRoundedRect(bx, ry + 11, 112, 26, 6, {0xF5, 0x9E, 0x0B, 0x26});
                     drawRoundedOutline(bx, ry + 11, 112, 26, 6, Theme::COLOR_WARNING, Theme::COLOR_WARNING, 1);
-                    drawTextCentered(tr("Привязать ➔", "Bind Port ➔"), bx + 56, ry + 17, Theme::COLOR_WARNING, 10);
+                    drawTextCentered(tr("Привязать ->", "Bind Port ->"), bx + 56, ry + 17, Theme::COLOR_WARNING, 10);
                 } else {
                     std::string actLbl = (g.installedCoversCount > 1)
                         ? (tr("Слотов: ", "Slots: ") + std::to_string(g.installedCoversCount))
-                        : tr("Оформлено ✓", "Active ✓");
+                        : tr("Оформлено OK", "Active OK");
                     drawRoundedRect(bx, ry + 11, 112, 26, 6, {0x10, 0xB9, 0x81, 0x24});
                     drawRoundedOutline(bx, ry + 11, 112, 26, 6, Theme::COLOR_SUCCESS, Theme::COLOR_SUCCESS, 1);
                     drawTextCentered(actLbl, bx + 56, ry + 17, Theme::COLOR_SUCCESS, 10);
@@ -4539,7 +4650,7 @@ void App::renderTabHome() {
             if (r.installed) {
                 drawRoundedRect(bx, ry + 11, 112, 26, 6, {0x10, 0xB9, 0x81, 0x28});
                 drawRoundedOutline(bx, ry + 11, 112, 26, 6, Theme::COLOR_SUCCESS, Theme::COLOR_SUCCESS, 1);
-                drawTextCentered(tr("АКТИВНА ✓", "ACTIVE ✓"), bx + 56, ry + 17, Theme::COLOR_SUCCESS, 10);
+                drawTextCentered(tr("АКТИВНА OK", "ACTIVE OK"), bx + 56, ry + 17, Theme::COLOR_SUCCESS, 10);
             } else {
                 drawRoundedRect(bx, ry + 11, 112, 26, 6, {0xEC, 0x48, 0x99, 0x28});
                 drawRoundedOutline(bx, ry + 11, 112, 26, 6, Theme::COLOR_FOCUS_PINK, Theme::COLOR_FOCUS_PINK, 1);
@@ -4580,7 +4691,7 @@ void App::renderTabHome() {
                     drawCapsuleProgressBar(mockX + 26, ry + 29, 320, 10, t.progressPercent);
                     drawTextRight(std::to_string(static_cast<int>(t.progressPercent)) + "%", mockX + mockW - 24, ry + 16, Theme::COLOR_FOCUS_CYAN, 12);
                 } else if (t.state == TaskState::Completed) {
-                    drawText(tr("Успешно активировано ✓", "Installed & active ✓"), mockX + 26, ry + 26, Theme::COLOR_SUCCESS, 11);
+                    drawText(tr("Успешно активировано OK", "Installed & active OK"), mockX + 26, ry + 26, Theme::COLOR_SUCCESS, 11);
                 } else if (t.state == TaskState::Failed) {
                     drawText(tr("Ошибка — нажмите [A] в Загрузках", "Failed — retry in Queue"), mockX + 26, ry + 26, Theme::COLOR_DANGER, 11);
                 } else {
@@ -4629,7 +4740,7 @@ void App::renderTabHome() {
             {tr("Установленные HQ-иконки 256x256", "Installed 256x256 HQ Icons"), r2, Theme::COLOR_FOCUS_PINK},
             {tr("Кэш миниатюр и видеоплеера", "Thumbnails & Video Preview Cache"), r3, Theme::COLOR_FOCUS_CYAN},
             {tr("Авто-ротация слотов при запуске [-]", "Auto-Rotate Cover Slots on Boot [-]"),
-             m_autoRotateCoversOnBoot ? tr("ВКЛЮЧЕНО ✓", "ENABLED ✓") : tr("ВЫКЛЮЧЕНО", "DISABLED"),
+             m_autoRotateCoversOnBoot ? tr("ВКЛЮЧЕНО OK", "ENABLED OK") : tr("ВЫКЛЮЧЕНО", "DISABLED"),
              m_autoRotateCoversOnBoot ? Theme::COLOR_SUCCESS : Theme::COLOR_WARNING}
         };
 
@@ -4694,8 +4805,8 @@ void App::renderTabMyGames() {
         : tr("[Y] Поиск моих игр...", "[Y] Search my games...");
     drawText(mgSearchTxt, 48, 93, hasMgSearch ? Theme::COLOR_FOCUS_CYAN : Theme::COLOR_TEXT_MUTED, 11, 206);
 
-    const char* mgFiltShortRu[4] = {"[-] Все", "[-] С фоном", "[-] Без фона", "[-] Новинки ★"};
-    const char* mgFiltShortEn[4] = {"[-] All", "[-] Covered", "[-] Missing", "[-] New ★"};
+    const char* mgFiltShortRu[4] = {"[-] Все", "[-] С фоном", "[-] Без фона", "[-] Новинки *"};
+    const char* mgFiltShortEn[4] = {"[-] All", "[-] Covered", "[-] Missing", "[-] New *"};
     std::string mgFiltStr = (m_language == Language::English) ? mgFiltShortEn[m_myGamesFilterMode % 4] : mgFiltShortRu[m_myGamesFilterMode % 4];
     Color mgFiltCol = (m_myGamesFilterMode == 3) ? Theme::COLOR_WARNING : (m_myGamesFilterMode > 0 ? Theme::COLOR_FOCUS_CYAN : Theme::COLOR_TEXT_PRIMARY);
     drawRoundedRect(270, 86, 132, 28, 7, (m_myGamesFilterMode > 0) ? Theme::COLOR_FOCUS_FILL : Color{0x12, 0x19, 0x28, 0xEE});
@@ -4734,7 +4845,7 @@ void App::renderTabMyGames() {
         bool isFocused = (m_myGamesActivePane == MyGamesPane::GamesList && isSelected);
         drawGlassCard(35, startY, 440, 60, isFocused, isSelected);
 
-        std::string dispName = isNewGame ? ("★ " + game.name) : game.name;
+        std::string dispName = isNewGame ? ("* " + game.name) : game.name;
         drawText(dispName, 48, startY + 10, isSelected ? Theme::COLOR_FOCUS_CYAN : (isNewGame ? Theme::COLOR_WARNING : Theme::COLOR_TEXT_PRIMARY), 14, 268);
         std::string subLine;
         if (game.installedCoversCount > 1) {
@@ -4743,7 +4854,7 @@ void App::renderTabMyGames() {
             int vc = static_cast<int>(game.catalogEntry.variants.size());
             subLine = std::to_string(vc) + tr(" вар. в базе", " in catalog");
             for (const auto& cv : game.catalogEntry.variants) {
-                if (cv.codec == "hevc" || cv.codec == "h265") { subLine += " • HEVC ⚡"; break; }
+                if (cv.codec == "hevc" || cv.codec == "h265") { subLine += " • HEVC"; break; }
             }
         } else {
             subLine = tr("Нестандартный ID • Привязать", "Custom ID • Link");
@@ -4795,7 +4906,7 @@ void App::renderTabMyGames() {
         // Unified [X] Action Sheet Button at Top-Right of Right Pane (x = 1055, y = 102, w = 170, h = 42)
         drawRoundedRect(1055, 102, 170, 42, 10, Color{0xEC, 0x48, 0x99, 0x26});
         drawRoundedOutline(1055, 102, 170, 42, 10, Theme::COLOR_FOCUS_PINK, Theme::COLOR_FOCUS_PINK, 2);
-        drawTextCentered(tr("[X] Действия ▾", "[X] Actions ▾"), 1055 + 85, 115, Theme::COLOR_FOCUS_PINK, 13);
+        drawTextCentered(tr("[X] Действия", "[X] Actions"), 1055 + 85, 115, Theme::COLOR_FOCUS_PINK, 13);
 
         // Status details
         std::string coverInfo;
@@ -4821,7 +4932,7 @@ void App::renderTabMyGames() {
                 const auto& scv = selGame.installedCoverVariants[sIdx];
                 bool activeSlot = scv.isActive;
                 std::string sLabel = activeSlot
-                    ? (tr("★ Слот #1: Активен", "★ Slot #1: Active"))
+                    ? (tr("* Слот #1: Активен", "* Slot #1: Active"))
                     : (tr("Слот #", "Slot #") + std::to_string(scv.index + 1));
                 int sw = measureTextWidth(sLabel, 11) + 22;
                 drawRoundedRect(slotX, slotY, sw, 32, 8, activeSlot ? Color{0x10, 0xB9, 0x81, 0x33} : Color{0x14, 0x1D, 0x2E, 0xEE});
@@ -4860,6 +4971,7 @@ void App::renderTabMyGames() {
 
         if (totalVariants > 0) {
             const int visibleVariants = 4;
+            m_selectedVariantIndex = std::clamp(m_selectedVariantIndex, 0, totalVariants - 1);
             if (m_variantScrollOffset < 0) m_variantScrollOffset = 0;
             if (m_selectedVariantIndex < m_variantScrollOffset) {
                 m_variantScrollOffset = m_selectedVariantIndex;
@@ -4897,7 +5009,7 @@ void App::renderTabMyGames() {
                 if (v.codec == "hevc" || v.codec == "h265") {
                     drawRoundedRect(vBadgeX, vY + 39, 62, 22, 4, {0x10, 0xB9, 0x81, 0x28});
                     drawRoundedOutline(vBadgeX, vY + 39, 62, 22, 4, Theme::COLOR_SUCCESS, Theme::COLOR_SUCCESS, 1);
-                    drawTextCentered("HEVC ⚡", vBadgeX + 31, vY + 44, Theme::COLOR_SUCCESS, 10);
+                    drawTextCentered("HEVC", vBadgeX + 31, vY + 44, Theme::COLOR_SUCCESS, 10);
                     vBadgeX += 68;
                 }
                 if (v.hasAudio) {
@@ -4935,7 +5047,7 @@ void App::renderTabMyGames() {
             }
 
             if (endVIdx < totalVariants) {
-                std::string belowStr = tr("▼ Еще вариантов: ", "▼ More variants: ") + std::to_string(totalVariants - endVIdx);
+                std::string belowStr = tr("v Еще вариантов: ", "v More variants: ") + std::to_string(totalVariants - endVIdx);
                 drawTextCentered(belowStr, 875, vY + 2, Theme::COLOR_FOCUS_PINK, 12);
             }
         } else {
@@ -5017,7 +5129,7 @@ void App::renderTabVideoIcons() {
         m_videoIconsScrollOffset = std::max(0, totalCount - visibleRows);
     }
 
-    // LEFT PANE (x=45, w=760): Interactive Video Icon List with 70x70 Auto-Thumbnails & < ◄/► Variant > Selector
+    // LEFT PANE (x=45, w=760): Interactive Video Icon List with 70x70 Auto-Thumbnails & < </> Variant > Selector
     int listX = 45;
     int listW = 760;
     int y = 136;
@@ -5075,13 +5187,13 @@ void App::renderTabVideoIcons() {
         drawRectOutline(infoX, y + 42, 152, 22, Theme::COLOR_BORDER, 1);
         drawText(entry.titleId, infoX + 7, y + 45, Theme::COLOR_TEXT_MUTED, 11);
 
-        // Multi-variant selector pill (< ◄ Вариант X/Y ► >) — Audit Finding #3
+        // Multi-variant selector pill (< < Вариант X/Y > >) — Audit Finding #3
         int pillX = infoX + 160;
         int pillW = 166;
         if (varCount > 1) {
-            std::string varStr = std::string(isFocused ? "◄ " : "") + tr("Вар. ", "Var ") +
+            std::string varStr = std::string(isFocused ? "< " : "") + tr("Вар. ", "Var ") +
                                  std::to_string(selVarIdx + 1) + "/" + std::to_string(varCount) +
-                                 (isFocused ? " ►" : "");
+                                 (isFocused ? " >" : "");
             drawRoundedRect(pillX, y + 42, pillW, 22, 5, isFocused ? Color{0xEC, 0x48, 0x99, 0x33} : Theme::COLOR_FOCUS_FILL);
             drawRoundedOutline(pillX, y + 42, pillW, 22, 5, isFocused ? Theme::COLOR_FOCUS_PINK : Theme::COLOR_FOCUS_CYAN, isFocused ? Theme::COLOR_FOCUS_PINK : Theme::COLOR_FOCUS_CYAN, 1);
             drawTextCentered(varStr, pillX + pillW / 2, y + 45, isFocused ? Theme::COLOR_FOCUS_PINK : Theme::COLOR_FOCUS_CYAN, 11);
@@ -5195,18 +5307,18 @@ void App::renderTabVideoIcons() {
     if (selEntry.variants.size() > 1) {
         drawRoundedRect(dockX + 52, tileY + 318, dockW - 104, 28, 7, {0xEC, 0x48, 0x99, 0x22});
         drawRoundedOutline(dockX + 52, tileY + 318, dockW - 104, 28, 7, Theme::COLOR_FOCUS_PINK, Theme::COLOR_FOCUS_PINK, 1);
-        drawTextCentered(tr("◄ [Влево / Вправо] Сменить вариант ►", "◄ [Left / Right] Change Variant ►"),
+        drawTextCentered(tr("< [Влево / Вправо] Сменить вариант >", "< [Left / Right] Change Variant >"),
                          dockX + dockW / 2, tileY + 324, Theme::COLOR_FOCUS_PINK, 11);
     } else {
         drawTextCentered(tr("Формат: 4IFIR HEVC 256x256 • Бесшовный цикл", "Format: 4IFIR HEVC 256x256 • Seamless Loop"),
                          dockX + dockW / 2, tileY + 324, Theme::COLOR_TEXT_MUTED, 11);
     }
 
-    // Dock Action Buttons: [X] Действия ▾ and [A] Установить
+    // Dock Action Buttons: [X] Действия and [A] Установить
     int bY = dockY + dockH - 52;
     drawRoundedRect(dockX + 18, bY, 182, 38, 8, {0xEC, 0x48, 0x99, 0x24});
     drawRoundedOutline(dockX + 18, bY, 182, 38, 8, Theme::COLOR_FOCUS_PINK, Theme::COLOR_FOCUS_PINK, 1);
-    drawTextCentered(tr("[X] Действия ▾", "[X] Actions ▾"), dockX + 18 + 91, bY + 11, Theme::COLOR_FOCUS_PINK, 12);
+    drawTextCentered(tr("[X] Действия", "[X] Actions"), dockX + 18 + 91, bY + 11, Theme::COLOR_FOCUS_PINK, 12);
 
     drawRoundedRect(dockX + 214, bY, 182, 38, 8, Theme::COLOR_FOCUS_FILL);
     drawNeonRoundedOutline(dockX + 214, bY, 182, 38, 8, 2);
@@ -5229,9 +5341,9 @@ void App::renderTabCatalog() {
         {CatalogSortMode::Default,       "Все",         "All"},
         {CatalogSortMode::InstalledOnly, "На консоли",  "Installed"},
         {CatalogSortMode::IconsOnly,     "256x256",     "256x256"},
-        {CatalogSortMode::AudioOnly,     "Звук ♪",      "Audio ♪"},
-        {CatalogSortMode::HevcOnly,      "HEVC ⚡",     "HEVC ⚡"},
-        {CatalogSortMode::FavoritesOnly, "Избр. ★",     "Fav ★"},
+        {CatalogSortMode::AudioOnly,     "Звук",      "Audio"},
+        {CatalogSortMode::HevcOnly,      "HEVC",     "HEVC"},
+        {CatalogSortMode::FavoritesOnly, "Избр. *",     "Fav *"},
         {CatalogSortMode::Alphabetical,  "А–Я",         "A–Z"}
     };
 
@@ -5272,7 +5384,7 @@ void App::renderTabCatalog() {
     if (isLinkingForwarder) {
         drawRoundedRect(46, 123, 1188, 28, 7, {0xF5, 0x9E, 0x0B, 0x2C});
         drawRoundedOutline(46, 123, 1188, 28, 7, Theme::COLOR_WARNING, Theme::COLOR_WARNING, 1);
-        std::string bindMsg = tr("⚡ ПРИВЯЗКА К ИГРЕ: ", "⚡ BINDING TO: ") + m_linkingTargetGameName +
+        std::string bindMsg = tr("ПРИВЯЗКА К ИГРЕ: ", "BINDING TO: ") + m_linkingTargetGameName +
                               " [" + m_linkingTargetTitleId + "]  —  " +
                               tr("выберите любую игру ниже ([A] или [X])  •  [B] Отмена",
                                  "pick any catalog game below ([A] or [X])  •  [B] Cancel");
@@ -5284,9 +5396,9 @@ void App::renderTabCatalog() {
         if (isFavTab) {
             drawRoundedRect(490, 200, 300, 240, 24, {0x14, 0x1A, 0x28, 0xFF});
             drawRoundedOutline(490, 200, 300, 240, 24, Theme::COLOR_FOCUS_PINK, Theme::COLOR_FOCUS_PINK, 2);
-            drawTextCentered("★", 640, 245, Theme::COLOR_FOCUS_PINK, 36);
+            drawTextCentered("*", 640, 245, Theme::COLOR_FOCUS_PINK, 36);
             drawTextCentered(tr("Избранное пусто", "Favorites is Empty"), 640, 295, Theme::COLOR_TEXT_PRIMARY, 18);
-            drawTextCentered(tr("Нажмите [X] -> В избранное ★ на любой игре,", "Press [X] -> Favorite ★ on any game"), 640, 330, Theme::COLOR_TEXT_MUTED, 13);
+            drawTextCentered(tr("Нажмите [X] -> В избранное * на любой игре,", "Press [X] -> Favorite * on any game"), 640, 330, Theme::COLOR_TEXT_MUTED, 13);
             drawTextCentered(tr("чтобы добавить её в быстрый доступ", "to add it to your quick favorites"), 640, 350, Theme::COLOR_TEXT_MUTED, 13);
             drawPillButton(540, 380, 200, 36, tr("[-] Сбросить фильтр", "[-] Reset Filter"), true, Theme::COLOR_FOCUS_CYAN);
         } else {
@@ -5363,7 +5475,7 @@ void App::renderTabCatalog() {
 
         // Инфо о тайтле
         int infoX = boxX + 82;
-        std::string dispTitle = (isFav ? "★ " : "") + game.title;
+        std::string dispTitle = (isFav ? "* " : "") + game.title;
         drawText(dispTitle, infoX, y + 12, isFocused ? (isFav ? Theme::COLOR_FOCUS_PINK : Theme::COLOR_FOCUS_CYAN) : Theme::COLOR_TEXT_PRIMARY, 16, 495);
 
         std::string pubText = game.publisher.empty() ? "Nintendo Switch" : game.publisher;
@@ -5384,11 +5496,12 @@ void App::renderTabCatalog() {
             if (cv.codec == "hevc" || cv.codec == "h265") { anyHevc = true; break; }
         }
         if (anyHevc) {
-            std::string hevcStr = "HEVC ⚡";
-            int hevcW = measureTextWidth(hevcStr, 10) + 14;
+            std::string hevcStr = "HEVC";
+            int hevcW = measureTextWidth(hevcStr, 10) + 24;
             drawRoundedRect(curBadgeX, y + 56, hevcW, 20, 5, {0x10, 0xB9, 0x81, 0x26});
             drawRoundedOutline(curBadgeX, y + 56, hevcW, 20, 5, Theme::COLOR_SUCCESS, Theme::COLOR_SUCCESS, 1);
-            drawTextCentered(hevcStr, curBadgeX + hevcW / 2, y + 59, Theme::COLOR_SUCCESS, 10);
+            drawMiniIcon(curBadgeX + 10, y + 66, "bolt", Theme::COLOR_SUCCESS);
+            drawText(hevcStr, curBadgeX + 18, y + 59, Theme::COLOR_SUCCESS, 10);
             curBadgeX += hevcW + 6;
         }
 
@@ -5407,7 +5520,7 @@ void App::renderTabCatalog() {
             if (cv.hasAudio) { anyAudio = true; break; }
         }
         if (anyAudio) {
-            std::string audStr = tr("Звук ♪", "Audio ♪");
+            std::string audStr = tr("Звук", "Audio");
             int audW = measureTextWidth(audStr, 10) + 14;
             drawRoundedRect(curBadgeX, y + 56, audW, 20, 5, {0x10, 0xB9, 0x81, 0x26});
             drawRoundedOutline(curBadgeX, y + 56, audW, 20, 5, Theme::COLOR_SUCCESS, Theme::COLOR_SUCCESS, 1);
@@ -5419,7 +5532,7 @@ void App::renderTabCatalog() {
         if (hasActiveCoverOnConsole) {
             drawRoundedRect(listX + listW - 118, y + 14, 104, 22, 6, {0x10, 0xB9, 0x81, 0x30});
             drawRoundedOutline(listX + listW - 118, y + 14, 104, 22, 6, Theme::COLOR_SUCCESS, Theme::COLOR_SUCCESS, 1);
-            drawTextCentered(tr("АКТИВЕН ✓", "ACTIVE ✓"), listX + listW - 66, y + 18, Theme::COLOR_SUCCESS, 10);
+            drawTextCentered(tr("АКТИВЕН OK", "ACTIVE OK"), listX + listW - 66, y + 18, Theme::COLOR_SUCCESS, 10);
         } else if (isOnConsole) {
             drawRoundedRect(listX + listW - 118, y + 14, 104, 22, 6, {0x00, 0xF0, 0xFF, 0x1E});
             drawRoundedOutline(listX + listW - 118, y + 14, 104, 22, 6, Theme::COLOR_FOCUS_CYAN, Theme::COLOR_FOCUS_CYAN, 1);
@@ -5545,15 +5658,15 @@ void App::renderTabCatalog() {
 
         bool isHevcVar = (activeCover->codec == "hevc" || activeCover->codec == "h265");
         std::string specStr = activeCover->name + "  •  " + std::string(sizePart) +
-                              (isHevcVar ? "  •  HEVC ⚡" : (activeCover->hasAudio ? tr("  •  Звук ♪", "  •  Audio ♪") : "  •  H.264"));
+                              (isHevcVar ? "  •  HEVC" : (activeCover->hasAudio ? tr("  •  Звук", "  •  Audio") : "  •  H.264"));
         drawText(specStr, stX + 18, metaY + 24, isHevcVar ? Theme::COLOR_SUCCESS : Theme::COLOR_FOCUS_CYAN, 11, stW - 36);
     }
 
-    // Переключатель вариантов [◄ / ►] прямо на правом стенде
+    // Переключатель вариантов [< / >] прямо на правом стенде
     int swY = metaY + 48;
     if (selCovers.size() > 1) {
-        std::string swTxt = tr("◄ [Влево / Вправо] Вариант ", "◄ [Left / Right] Variant ") +
-                            std::to_string(selVarIdx + 1) + " / " + std::to_string(selCovers.size()) + " ►";
+        std::string swTxt = tr("< [Влево / Вправо] Вариант ", "< [Left / Right] Variant ") +
+                            std::to_string(selVarIdx + 1) + " / " + std::to_string(selCovers.size()) + " >";
         drawRoundedRect(stX + 18, swY, stW - 36, 28, 7, {0x00, 0xF0, 0xFF, 0x1A});
         drawRoundedOutline(stX + 18, swY, stW - 36, 28, 7, Theme::COLOR_FOCUS_CYAN, Theme::COLOR_FOCUS_CYAN, 1);
         drawTextCentered(swTxt, stX + stW / 2, swY + 6, Theme::COLOR_FOCUS_CYAN, 11);
@@ -5566,11 +5679,11 @@ void App::renderTabCatalog() {
         drawTextCentered(singleTxt, stX + stW / 2, swY + 7, activeIcon ? Theme::COLOR_FOCUS_PINK : Theme::COLOR_TEXT_MUTED, 10, stW - 48);
     }
 
-    // Нижние кнопки действий правого стенда: [X] Действия ▾ и [A] Коллекция / Привязать
+    // Нижние кнопки действий правого стенда: [X] Действия и [A] Коллекция / Привязать
     int btnY = stY + stH - 52;
     drawRoundedRect(stX + 18, btnY, 192, 40, 9, {0xEC, 0x48, 0x99, 0x26});
     drawRoundedOutline(stX + 18, btnY, 192, 40, 9, Theme::COLOR_FOCUS_PINK, Theme::COLOR_FOCUS_PINK, 2);
-    drawTextCentered(tr("[X] Действия / Комбо ▾", "[X] Actions / Combo ▾"), stX + 18 + 96, btnY + 12, Theme::COLOR_FOCUS_PINK, 11);
+    drawTextCentered(tr("[X] Действия / Комбо", "[X] Actions / Combo"), stX + 18 + 96, btnY + 12, Theme::COLOR_FOCUS_PINK, 11);
 
     drawRoundedRect(stX + 224, btnY, 194, 40, 9, isLinkingForwarder ? Color{0xF5, 0x9E, 0x0B, 0x2C} : Theme::COLOR_FOCUS_FILL);
     drawNeonRoundedOutline(stX + 224, btnY, 194, 40, 9, 2);
@@ -6135,28 +6248,100 @@ void App::drawRoundedOutline(int x, int y, int w, int h, int radius, Color topCo
     if (!m_renderer || w <= 0 || h <= 0 || thickness <= 0) return;
     int outerR = std::min({radius, w / 2, h / 2});
     int innerR = std::max(0, outerR - thickness);
-    for (int py = 0; py < h; ++py) {
+    const bool isSolid = (topColor.r == bottomColor.r && topColor.g == bottomColor.g &&
+                          topColor.b == bottomColor.b && topColor.a == bottomColor.a);
+
+    if (isSolid) {
+        // Быстрый путь: 1 смена цвета + 4 FillRect на прямые стороны + только углы (в 20x меньше draw calls!)
+        SDL_SetRenderDrawColor(m_renderer, topColor.r, topColor.g, topColor.b, topColor.a);
+        if (w > 2 * outerR) {
+            SDL_Rect topBar{x + outerR, y, w - 2 * outerR, thickness};
+            SDL_Rect botBar{x + outerR, y + h - thickness, w - 2 * outerR, thickness};
+            SDL_RenderFillRect(m_renderer, &topBar);
+            SDL_RenderFillRect(m_renderer, &botBar);
+        }
+        if (h > 2 * outerR) {
+            SDL_Rect leftBar{x, y + outerR, thickness, h - 2 * outerR};
+            SDL_Rect rightBar{x + w - thickness, y + outerR, thickness, h - 2 * outerR};
+            SDL_RenderFillRect(m_renderer, &leftBar);
+            SDL_RenderFillRect(m_renderer, &rightBar);
+        }
+        for (int distEdge = 0; distEdge < outerR; ++distEdge) {
+            float dy = static_cast<float>(outerR) - 0.5f - static_cast<float>(distEdge);
+            int dx = static_cast<int>(std::round(std::sqrt(std::max(0.0f, static_cast<float>(outerR * outerR) - dy * dy))));
+            int insetOut = std::max(0, outerR - dx);
+            int yTop = y + distEdge;
+            int yBot = y + h - 1 - distEdge;
+
+            if (distEdge < thickness) {
+                int lx1 = x + insetOut;
+                int lx2 = x + outerR - 1;
+                int rx1 = x + w - outerR;
+                int rx2 = x + w - 1 - insetOut;
+                if (lx2 >= lx1) {
+                    SDL_RenderDrawLine(m_renderer, lx1, yTop, lx2, yTop);
+                    SDL_RenderDrawLine(m_renderer, lx1, yBot, lx2, yBot);
+                }
+                if (rx2 >= rx1) {
+                    SDL_RenderDrawLine(m_renderer, rx1, yTop, rx2, yTop);
+                    SDL_RenderDrawLine(m_renderer, rx1, yBot, rx2, yBot);
+                }
+            } else {
+                int innerDist = distEdge - thickness;
+                int insetIn = thickness;
+                if (innerDist < innerR) {
+                    float dyIn = static_cast<float>(innerR) - 0.5f - static_cast<float>(innerDist);
+                    int dxIn = static_cast<int>(std::round(std::sqrt(std::max(0.0f, static_cast<float>(innerR * innerR) - dyIn * dyIn))));
+                    insetIn = thickness + std::max(0, innerR - dxIn);
+                }
+                int lx1 = x + insetOut;
+                int lx2 = x + std::max(insetOut, insetIn - 1);
+                int rx1 = x + w - 1 - std::max(insetOut, insetIn - 1);
+                int rx2 = x + w - 1 - insetOut;
+                if (lx2 >= lx1) {
+                    SDL_RenderDrawLine(m_renderer, lx1, yTop, lx2, yTop);
+                    SDL_RenderDrawLine(m_renderer, lx1, yBot, lx2, yBot);
+                }
+                if (rx2 >= rx1) {
+                    SDL_RenderDrawLine(m_renderer, rx1, yTop, rx2, yTop);
+                    SDL_RenderDrawLine(m_renderer, rx1, yBot, rx2, yBot);
+                }
+            }
+        }
+        return;
+    }
+
+    // Градиентная неоновая рамка: углы попиксельно, а боковые вертикальные грани — блоками по 4 px (в 4x быстрее!)
+    auto setGradColor = [&](int py) {
         float factor = static_cast<float>(py) / static_cast<float>(std::max(1, h - 1));
         uint8_t cr = static_cast<uint8_t>(topColor.r + factor * (bottomColor.r - topColor.r));
         uint8_t cg = static_cast<uint8_t>(topColor.g + factor * (bottomColor.g - topColor.g));
         uint8_t cb = static_cast<uint8_t>(topColor.b + factor * (bottomColor.b - topColor.b));
         uint8_t ca = static_cast<uint8_t>(topColor.a + factor * (bottomColor.a - topColor.a));
         SDL_SetRenderDrawColor(m_renderer, cr, cg, cb, ca);
+    };
 
+    for (int py = 0; py < h; ) {
         int distEdge = std::min(py, h - 1 - py);
-        int insetOut = 0;
-        if (distEdge < outerR) {
-            float dy = static_cast<float>(outerR) - 0.5f - static_cast<float>(distEdge);
-            int dx = static_cast<int>(std::round(std::sqrt(std::max(0.0f, static_cast<float>(outerR * outerR) - dy * dy))));
-            insetOut = std::max(0, outerR - dx);
+        if (distEdge >= outerR && (h - 1 - py) >= outerR) {
+            int segH = std::min(4, (h - outerR) - py);
+            if (segH < 1) segH = 1;
+            setGradColor(py);
+            SDL_Rect lSeg{x, y + py, thickness, segH};
+            SDL_Rect rSeg{x + w - thickness, y + py, thickness, segH};
+            SDL_RenderFillRect(m_renderer, &lSeg);
+            SDL_RenderFillRect(m_renderer, &rSeg);
+            py += segH;
+            continue;
         }
-
+        setGradColor(py);
+        float dy = static_cast<float>(outerR) - 0.5f - static_cast<float>(distEdge);
+        int dx = static_cast<int>(std::round(std::sqrt(std::max(0.0f, static_cast<float>(outerR * outerR) - dy * dy))));
+        int insetOut = std::max(0, outerR - dx);
         if (distEdge < thickness) {
             int x1 = x + insetOut;
             int x2 = x + w - 1 - insetOut;
-            if (x2 >= x1) {
-                SDL_RenderDrawLine(m_renderer, x1, y + py, x2, y + py);
-            }
+            if (x2 >= x1) SDL_RenderDrawLine(m_renderer, x1, y + py, x2, y + py);
         } else {
             int innerDist = distEdge - thickness;
             int insetIn = thickness;
@@ -6172,6 +6357,7 @@ void App::drawRoundedOutline(int x, int y, int w, int h, int radius, Color topCo
             if (lx2 >= lx1) SDL_RenderDrawLine(m_renderer, lx1, y + py, lx2, y + py);
             if (rx2 >= rx1) SDL_RenderDrawLine(m_renderer, rx1, y + py, rx2, y + py);
         }
+        ++py;
     }
 #else
     (void)x; (void)y; (void)w; (void)h; (void)radius; (void)topColor; (void)bottomColor; (void)thickness;
@@ -6239,14 +6425,53 @@ void App::drawSearchIcon(int cx, int cy, Color col) {
 #endif
 }
 
+void App::drawMiniIcon(int cx, int cy, const std::string& kind, Color col) {
+#ifdef HAS_SDL2
+    if (!m_renderer) return;
+    SDL_SetRenderDrawColor(m_renderer, col.r, col.g, col.b, col.a);
+    if (kind == "bolt") {
+        // Компактная молния для HEVC (чёткие линии без битых юникод-глифов)
+        SDL_RenderDrawLine(m_renderer, cx + 1, cy - 5, cx - 3, cy);
+        SDL_RenderDrawLine(m_renderer, cx + 2, cy - 5, cx - 2, cy);
+        SDL_RenderDrawLine(m_renderer, cx - 3, cy, cx + 2, cy);
+        SDL_RenderDrawLine(m_renderer, cx + 2, cy, cx - 2, cy + 5);
+        SDL_RenderDrawLine(m_renderer, cx + 1, cy, cx - 3, cy + 5);
+    } else if (kind == "check") {
+        SDL_RenderDrawLine(m_renderer, cx - 4, cy, cx - 1, cy + 3);
+        SDL_RenderDrawLine(m_renderer, cx - 4, cy + 1, cx - 1, cy + 4);
+        SDL_RenderDrawLine(m_renderer, cx - 1, cy + 3, cx + 4, cy - 3);
+        SDL_RenderDrawLine(m_renderer, cx - 1, cy + 4, cx + 4, cy - 2);
+    } else if (kind == "star") {
+        drawRect(cx - 1, cy - 4, 3, 9, col);
+        drawRect(cx - 4, cy - 1, 9, 3, col);
+        SDL_RenderDrawLine(m_renderer, cx - 3, cy - 3, cx + 3, cy + 3);
+        SDL_RenderDrawLine(m_renderer, cx + 3, cy - 3, cx - 3, cy + 3);
+    }
+#else
+    (void)cx; (void)cy; (void)kind; (void)col;
+#endif
+}
+
 void App::drawGlassCard(int x, int y, int w, int h, bool isFocused, bool isElevated) {
 #ifdef HAS_SDL2
     if (!m_renderer) return;
+    // Мягкая тень под парящей стеклянной карточкой (добавляет реальную 3D-глубину)
+    if (isElevated || isFocused) {
+        drawRoundedRect(x + 2, y + 4, w, h, 16, {0x02, 0x04, 0x0A, 0x70});
+    }
     Color bg = isElevated ? Theme::COLOR_BG_ELEVATED : Theme::COLOR_BG_SURFACE;
     drawRoundedRect(x, y, w, h, 16, bg);
 
+    // Верхний тонкий стеклянный блик (VisionOS specular highlight)
+    if (w > 40) {
+        drawRoundedRect(x + 18, y + 1, w - 36, 2, 1, isFocused ? Color{0xFF, 0xFF, 0xFF, 0x30} : Color{0xFF, 0xFF, 0xFF, 0x16});
+    }
+
     if (isFocused) {
         drawRoundedRect(x, y, w, h, 16, Theme::COLOR_FOCUS_FILL);
+        // Мягкое внешнее свечение (halo) + чёткая неоновая обводка
+        drawRoundedOutline(x - 1, y - 1, w + 2, h + 2, 17, {Theme::COLOR_FOCUS_CYAN.r, Theme::COLOR_FOCUS_CYAN.g, Theme::COLOR_FOCUS_CYAN.b, 0x45},
+                           {Theme::COLOR_FOCUS_PINK.r, Theme::COLOR_FOCUS_PINK.g, Theme::COLOR_FOCUS_PINK.b, 0x45}, 1);
         drawNeonRoundedOutline(x, y, w, h, 16, 2);
     } else {
         drawRoundedOutline(x, y, w, h, 16, Theme::COLOR_BORDER, Theme::COLOR_BORDER, 1);
@@ -6387,17 +6612,23 @@ void App::drawText(const std::string& text, int x, int y, Color color, int sizeP
                 int h = surf->h;
                 m_textCache[key] = TextCacheEntry{tex, w, h, m_renderFrameIndex};
 
-                // Periodically prune stale entries if cache exceeds capacity
-                if (m_textCache.size() > 600) {
+                // Жёсткий cap кэша текста (384 текстуры): сначала старые >180 кадров, затем LRU до 256
+                if (m_textCache.size() > 384) {
                     for (auto cit = m_textCache.begin(); cit != m_textCache.end(); ) {
                         if (m_renderFrameIndex > cit->second.lastUsedFrame + 180) {
-                            if (cit->second.texture) {
-                                SDL_DestroyTexture(cit->second.texture);
-                            }
+                            if (cit->second.texture) SDL_DestroyTexture(cit->second.texture);
                             cit = m_textCache.erase(cit);
                         } else {
                             ++cit;
                         }
+                    }
+                    while (m_textCache.size() > 256) {
+                        auto oldest = m_textCache.begin();
+                        for (auto cit = m_textCache.begin(); cit != m_textCache.end(); ++cit) {
+                            if (cit->second.lastUsedFrame < oldest->second.lastUsedFrame) oldest = cit;
+                        }
+                        if (oldest->second.texture) SDL_DestroyTexture(oldest->second.texture);
+                        m_textCache.erase(oldest);
                     }
                 }
 
@@ -6440,8 +6671,6 @@ void App::drawBitmapTextFallback(const std::string& text, int x, int y, Color co
 }
 
 void App::run() {
-    const uint32_t targetFrameTimeMs = 16; // 60 FPS pacing budget
-
     while (m_running) {
 #ifdef HAS_SDL2
         uint32_t frameStart = SDL_GetTicks();
@@ -6450,11 +6679,11 @@ void App::run() {
         update();
         render();
 #ifdef HAS_SDL2
+        // При включённом SDL_RENDERER_PRESENTVSYNC не вызываем лишний SDL_Delay(1) на 16+ мс,
+        // иначе пропускается VBlank и частота падает с 60 до 30 FPS!
         uint32_t frameElapsed = SDL_GetTicks() - frameStart;
-        if (frameElapsed < targetFrameTimeMs) {
-            SDL_Delay(targetFrameTimeMs - frameElapsed);
-        } else {
-            SDL_Delay(1);
+        if (frameElapsed < 14) {
+            SDL_Delay(14 - frameElapsed);
         }
 #else
         break; // In non-SDL test mode, run one cycle
@@ -6523,8 +6752,8 @@ void App::renderFullscreenPreview() {
         drawRect(30, 20, 340, 32, {0x0F, 0x17, 0x2A, 0xDD});
         drawRectOutline(30, 20, 340, 32, Theme::COLOR_SUCCESS, 1);
         std::string badgeTxt = m_previewIsIconSquare
-            ? (tr("ЖИВАЯ ВИДЕОИКОНКА (256x256 • #", "LIVE VIDEO ICON (256x256 • #") + std::to_string(m_videoPlayer.getDecodedFrames()) + ")")
-            : (tr("ЖИВОЙ ВИДЕОФОН (30 FPS • #", "LIVE VIDEO COVER (30 FPS • #") + std::to_string(m_videoPlayer.getDecodedFrames()) + ")");
+            ? tr("ЖИВАЯ ВИДЕОИКОНКА (256x256)", "LIVE VIDEO ICON (256x256)")
+            : tr("ЖИВОЙ ВИДЕОФОН (720p HEVC/HD)", "LIVE VIDEO COVER (720p HEVC/HD)");
         drawText(badgeTxt, 45, 28, Theme::COLOR_SUCCESS, 13);
     } else if (activePreviewTex) {
         SDL_RenderCopy(m_renderer, activePreviewTex, nullptr, &targetRect);
@@ -6765,7 +6994,7 @@ void App::renderFullscreenPreview() {
         } else if (isVariantFavorite(m_previewTitleId, v.id)) {
             drawRect(hudX + 725, hudY + 14, 165, 38, {0xFF, 0xD7, 0x00, 0x33});
             drawRectOutline(hudX + 725, hudY + 14, 165, 38, {0xFF, 0xD7, 0x00, 0xFF}, 1);
-            drawTextCentered(tr("★ ИЗБРАННОЕ", "★ FAVORITE"), hudX + 725 + 82, hudY + 25, {0xFF, 0xD7, 0x00, 0xFF}, 12);
+            drawTextCentered(tr("* ИЗБРАННОЕ", "* FAVORITE"), hudX + 725 + 82, hudY + 25, {0xFF, 0xD7, 0x00, 0xFF}, 12);
         }
 
         if (!m_previewIsIconSquare) {
@@ -6773,7 +7002,7 @@ void App::renderFullscreenPreview() {
             drawText(tr("[Y] На другую игру", "[Y] Other Game"), hudX + 810, hudY + 71, Theme::COLOR_FOCUS_CYAN, 13);
         }
         if (totalV > 1) {
-            drawText(tr("[◄/►] Вариант", "[◄/►] Variant"), hudX + 975, hudY + 71, Theme::COLOR_FOCUS_PINK, 13);
+            drawText(tr("[</>] Вариант", "[</>] Variant"), hudX + 975, hudY + 71, Theme::COLOR_FOCUS_PINK, 13);
         }
         drawText(tr("[B] Назад", "[B] Back"), hudX + 1105, hudY + 71, Theme::COLOR_TEXT_MUTED, 13);
     }
@@ -7298,6 +7527,7 @@ void App::closeCollectionBrowser() {
     m_collectionPreviewDirty = false;
     m_collectionTransferQueued = false;
     m_videoPlayer.close();
+    m_collectionGen.fetch_add(1);
     m_cancelCollectionThumb.store(true);
     m_collectionThumbLoading = false;
     m_collectionVideoDownloading = false;
@@ -7305,20 +7535,24 @@ void App::closeCollectionBrowser() {
         SDL_DestroyTexture(m_collectionThumbTexture);
         m_collectionThumbTexture = nullptr;
     }
-    m_collectionCurrentThumbVariantId.clear();
-    m_pendingCollectionThumbToLoad.clear();
-    m_pendingCollectionVideoToOpen.clear();
+    {
+        std::lock_guard<std::mutex> lock(m_collectionThumbMutex);
+        m_collectionCurrentThumbVariantId.clear();
+        m_pendingCollectionThumbToLoad.clear();
+        m_pendingCollectionVideoToOpen.clear();
+    }
     m_collectionVariants.clear();
 
 #ifdef HAS_SDL2
+    uint32_t nowTicks = SDL_GetTicks();
     if (m_activeTab == Tab::Catalog) {
         m_catalogDockDirty = true;
         m_catalogDockCurrentKey.clear();
-        m_lastCatalogMoveTime = SDL_GetTicks() - 120;
+        m_lastCatalogMoveTime = (nowTicks > 120) ? (nowTicks - 120) : 0;
     } else if (m_activeTab == Tab::VideoIcons) {
         m_videoIconDockDirty = true;
         m_videoIconDockCurrentKey.clear();
-        m_lastVideoIconMoveTime = SDL_GetTicks() - 100;
+        m_lastVideoIconMoveTime = (nowTicks > 100) ? (nowTicks - 100) : 0;
     }
 #endif
 }
@@ -7563,7 +7797,7 @@ void App::renderCollectionBrowser() {
 
         // Title line
         bool isFav = isVariantFavorite(m_collectionTitleId, v.id);
-        std::string titleStr = (isFav ? "[★] " : "") + std::to_string(i + 1) + ". " + v.name;
+        std::string titleStr = (isFav ? "[*] " : "") + std::to_string(i + 1) + ". " + v.name;
         drawText(titleStr, lx + 16, cardY + 14, isFav ? Color{0xFF, 0xD7, 0x00, 0xFF} : (isSelected ? Theme::COLOR_FOCUS_CYAN : Theme::COLOR_TEXT_PRIMARY), 16, lw - 70);
 
         // Metadata badges
@@ -7773,11 +8007,11 @@ void App::renderCollectionBrowser() {
         if (isSelFav) {
             drawRect(b4x, b3y, 232, b3h, {0xFF, 0xD7, 0x00, 0x33});
             drawRectOutline(b4x, b3y, 232, b3h, {0xFF, 0xD7, 0x00, 0xFF}, 1);
-            drawTextCentered(tr("[L] ★ В ИЗБРАННОМ", "[L] ★ FAVORITE"), b4x + 116, b3y + 10, {0xFF, 0xD7, 0x00, 0xFF}, 12);
+            drawTextCentered(tr("[L] * В ИЗБРАННОМ", "[L] * FAVORITE"), b4x + 116, b3y + 10, {0xFF, 0xD7, 0x00, 0xFF}, 12);
         } else {
             drawRect(b4x, b3y, 232, b3h, {0x16, 0x20, 0x32, 0xAA});
             drawRectOutline(b4x, b3y, 232, b3h, Theme::COLOR_BORDER, 1);
-            drawTextCentered(tr("[L] В избранное ★", "[L] Add Fav ★"), b4x + 116, b3y + 10, Theme::COLOR_TEXT_MUTED, 12);
+            drawTextCentered(tr("[L] В избранное *", "[L] Add Fav *"), b4x + 116, b3y + 10, Theme::COLOR_TEXT_MUTED, 12);
         }
 
         drawText(tr("[A] Установить на эту игру • [Y] Назначить на любую другую игру",
@@ -7912,9 +8146,9 @@ void App::cycleCatalogSortMode() {
         case CatalogSortMode::Default: modeDesc = tr("Фильтр: Все игры", "Filter: All Games"); break;
         case CatalogSortMode::InstalledOnly: modeDesc = tr("Фильтр: Установленные на консоли", "Filter: Installed on Console"); break;
         case CatalogSortMode::IconsOnly: modeDesc = tr("Фильтр: С HQ-иконками 256x256", "Filter: With 256x256 HQ Icons"); break;
-        case CatalogSortMode::AudioOnly: modeDesc = tr("Фильтр: Только со звуком ♪", "Filter: With Audio ♪"); break;
-        case CatalogSortMode::HevcOnly: modeDesc = tr("Фильтр: Компактные HEVC ⚡ (Latitude)", "Filter: Compact HEVC ⚡ (Latitude)"); break;
-        case CatalogSortMode::FavoritesOnly: modeDesc = tr("Фильтр: ★ Избранное", "Filter: ★ Favorites"); break;
+        case CatalogSortMode::AudioOnly: modeDesc = tr("Фильтр: Только со звуком", "Filter: With Audio"); break;
+        case CatalogSortMode::HevcOnly: modeDesc = tr("Фильтр: Компактные HEVC (Latitude)", "Filter: Compact HEVC (Latitude)"); break;
+        case CatalogSortMode::FavoritesOnly: modeDesc = tr("Фильтр: * Избранное", "Filter: * Favorites"); break;
         case CatalogSortMode::Alphabetical: modeDesc = tr("Сортировка: По алфавиту (А–Я)", "Sort: Alphabetical (A–Z)"); break;
         case CatalogSortMode::VariantsCount: modeDesc = tr("Сортировка: По кол-ву вариантов", "Sort: By Variants Count"); break;
     }
@@ -8010,14 +8244,17 @@ void App::saveFavorites() {
 
     std::error_code ec;
     std::filesystem::create_directories(appDir, ec);
-
-    std::ofstream ofs(tmpFile);
-    if (ofs.is_open()) {
-        ofs << j.dump(2);
-        ofs.flush();
-        ofs.close();
-        std::filesystem::rename(tmpFile, targetFile, ec);
-    }
+    try {
+        std::ofstream ofs(tmpFile);
+        if (ofs.is_open()) {
+            ofs << j.dump(2);
+            ofs.flush();
+            ofs.close();
+            std::filesystem::remove(targetFile, ec);
+            ec.clear();
+            std::filesystem::rename(tmpFile, targetFile, ec);
+        }
+    } catch (...) {}
 }
 
 bool App::isVariantFavorite(const std::string& titleId, const std::string& variantId) const {
@@ -8081,7 +8318,8 @@ void App::refreshStorageStats() {
     m_storageStats.coversBytes = 0;
     std::error_code ec;
     if (std::filesystem::exists(covDir, ec)) {
-        for (const auto& entry : std::filesystem::directory_iterator(covDir, ec)) {
+        for (auto it = std::filesystem::directory_iterator(covDir, ec); !ec && it != std::filesystem::directory_iterator(); it.increment(ec)) {
+            const auto& entry = *it;
             if (entry.is_regular_file(ec) && entry.path().extension() == ".mp4") {
                 m_storageStats.coversCount++;
                 m_storageStats.coversBytes += entry.file_size(ec);
@@ -8093,8 +8331,10 @@ void App::refreshStorageStats() {
     std::string icoDir = m_platform->getIconsDirectory();
     m_storageStats.iconsCount = 0;
     m_storageStats.iconsBytes = 0;
+    ec.clear();
     if (std::filesystem::exists(icoDir, ec)) {
-        for (const auto& entry : std::filesystem::directory_iterator(icoDir, ec)) {
+        for (auto it = std::filesystem::directory_iterator(icoDir, ec); !ec && it != std::filesystem::directory_iterator(); it.increment(ec)) {
+            const auto& entry = *it;
             if (entry.is_regular_file(ec) && entry.path().extension() == ".mp4") {
                 m_storageStats.iconsCount++;
                 m_storageStats.iconsBytes += entry.file_size(ec);
@@ -8108,8 +8348,10 @@ void App::refreshStorageStats() {
     m_storageStats.thumbsBytes = 0;
     m_storageStats.vidCacheCount = 0;
     m_storageStats.vidCacheBytes = 0;
+    ec.clear();
     if (std::filesystem::exists(thumbDir, ec)) {
-        for (const auto& entry : std::filesystem::directory_iterator(thumbDir, ec)) {
+        for (auto it = std::filesystem::directory_iterator(thumbDir, ec); !ec && it != std::filesystem::directory_iterator(); it.increment(ec)) {
+            const auto& entry = *it;
             if (entry.is_regular_file(ec)) {
                 auto ext = entry.path().extension();
                 if (ext == ".jpg" || ext == ".png") {
@@ -8137,7 +8379,8 @@ void App::clearThumbnailCache() {
     int deleted = 0;
     uint64_t freed = 0;
     if (std::filesystem::exists(thumbDir, ec)) {
-        for (const auto& entry : std::filesystem::directory_iterator(thumbDir, ec)) {
+        for (auto it = std::filesystem::directory_iterator(thumbDir, ec); !ec && it != std::filesystem::directory_iterator(); it.increment(ec)) {
+            const auto& entry = *it;
             if (entry.is_regular_file(ec)) {
                 auto ext = entry.path().extension();
                 if (ext == ".jpg" || ext == ".png") {
@@ -8162,7 +8405,8 @@ void App::clearVideoPreviewCache() {
     int deleted = 0;
     uint64_t freed = 0;
     if (std::filesystem::exists(thumbDir, ec)) {
-        for (const auto& entry : std::filesystem::directory_iterator(thumbDir, ec)) {
+        for (auto it = std::filesystem::directory_iterator(thumbDir, ec); !ec && it != std::filesystem::directory_iterator(); it.increment(ec)) {
+            const auto& entry = *it;
             if (entry.is_regular_file(ec)) {
                 auto ext = entry.path().extension();
                 if (ext == ".mp4" || ext == ".tmp") {
@@ -8606,7 +8850,7 @@ void App::handleTouchTap(int mx, int my) {
                     m_videoIconsSelectedIndex = clickedIdx;
                     m_videoIconDockDirty = true;
                     m_lastVideoIconMoveTime = SDL_GetTicks() - 200;
-                    // Tap on < ◄ Вар. X/Y ► > pill (x in [295, 470]) -> cycle variant
+                    // Tap on < < Вар. X/Y > > pill (x in [295, 470]) -> cycle variant
                     if (mx >= 295 && mx <= 470 && m_filteredVideoIcons[clickedIdx].variants.size() > 1) {
                         onButtonPress(14 /* DPAD_RIGHT - Next icon variant */);
                     }
@@ -8636,7 +8880,7 @@ void App::handleTouchTap(int mx, int my) {
                     if (mx < dockX + dockW / 2) onButtonPress(13 /* DPAD_LEFT */);
                     else onButtonPress(14 /* DPAD_RIGHT */);
                 }
-                // Tap on [X] Действия ▾ button in dock
+                // Tap on [X] Действия button in dock
                 else if (my >= bY && my <= bY + 40 && mx >= dockX + 18 && mx <= dockX + 200) {
                     onButtonPress(2 /* X - Action Sheet */);
                 }
@@ -8661,9 +8905,9 @@ void App::handleTouchTap(int mx, int my) {
                             {CatalogSortMode::Default,       "Все",         "All"},
                             {CatalogSortMode::InstalledOnly, "На консоли",  "Installed"},
                             {CatalogSortMode::IconsOnly,     "256x256",     "256x256"},
-                            {CatalogSortMode::AudioOnly,     "Звук ♪",      "Audio ♪"},
-                            {CatalogSortMode::HevcOnly,      "HEVC ⚡",     "HEVC ⚡"},
-                            {CatalogSortMode::FavoritesOnly, "Избр. ★",     "Fav ★"},
+                            {CatalogSortMode::AudioOnly,     "Звук",      "Audio"},
+                            {CatalogSortMode::HevcOnly,      "HEVC",     "HEVC"},
+                            {CatalogSortMode::FavoritesOnly, "Избр. *",     "Fav *"},
                             {CatalogSortMode::Alphabetical,  "А–Я",         "A–Z"}
                         };
                         int chipX = 80;
@@ -8737,12 +8981,12 @@ void App::handleTouchTap(int mx, int my) {
                         else if (my >= pvY && my <= pvY + 225) {
                             openFullscreenPreviewForCatalogGame(selG, getSelectedCatalogVariantIndex(selG));
                         }
-                        // Tap on Variant Switcher Pill < ◄ [Влево / Вправо] ► >
+                        // Tap on Variant Switcher Pill < < [Влево / Вправо] > >
                         else if (my >= swY - 4 && my <= swY + 32) {
                             if (mx < stX + stW / 2) onButtonPress(13 /* DPAD_LEFT */);
                             else onButtonPress(14 /* DPAD_RIGHT */);
                         }
-                        // Tap on [X] Действия / Комбо ▾ button
+                        // Tap on [X] Действия / Комбо button
                         else if (my >= btnY && my <= btnY + 42 && mx >= stX + 16 && mx <= stX + 212) {
                             onButtonPress(2 /* X - Open Action Sheet */);
                         }
@@ -8778,7 +9022,7 @@ void App::handleTouchTap(int mx, int my) {
                         }
                     }
                 }
-                // Right Column Top-Right: [X] Действия ▾ Button (x in [1050, 1230], y in [98, 148])
+                // Right Column Top-Right: [X] Действия Button (x in [1050, 1230], y in [98, 148])
                 else if (mx >= 1050 && mx <= 1230 && my >= 98 && my <= 148) {
                     openActionSheetForCurrentContext();
                 }
@@ -8797,7 +9041,7 @@ void App::handleTouchTap(int mx, int my) {
                             for (int sIdx = 0; sIdx < maxDrawSlots; ++sIdx) {
                                 const auto& scv = selGame.installedCoverVariants[sIdx];
                                 std::string sLabel = scv.isActive
-                                    ? (tr("★ Слот #1: Активен", "★ Slot #1: Active"))
+                                    ? (tr("* Слот #1: Активен", "* Slot #1: Active"))
                                     : (tr("Слот #", "Slot #") + std::to_string(scv.index + 1));
                                 int sw = measureTextWidth(sLabel, 11) + 22;
                                 if (mx >= slotX && mx <= slotX + sw) {
@@ -9074,20 +9318,37 @@ void App::drawCircle(int cx, int cy, int r, Color col, bool fill) {
 void App::drawButtonBadge(int x, int y, const std::string& key, const std::string& label, Color badgeCol) {
 #ifdef HAS_SDL2
     if (!m_renderer) return;
-    int r = 11;
-    int circleCx = x + 11;
-    int circleCy = y + 11;
+    // Тактильная 3D-кнопка геймпада Nintendo Switch с мягкой тенью, глянцевым бликом и точным центрированием
+    int keyLen = static_cast<int>(key.size());
+    if (keyLen <= 1) {
+        int r = 11;
+        int cx = x + 11;
+        int cy = y + 11;
+        // Тень кнопки
+        drawCircle(cx, cy + 2, r, {0x02, 0x05, 0x0C, 0xAA}, true);
+        // Корпус кнопки с мягким тинтом цвета акцента
+        drawCircle(cx, cy, r, {0x14, 0x1D, 0x2F, 0xFF}, true);
+        drawCircle(cx, cy, r - 1, {badgeCol.r, badgeCol.g, badgeCol.b, 0x36}, true);
+        // Верхний глянцевый блик
+        drawRoundedRect(cx - 5, cy - 8, 10, 2, 1, {0xFF, 0xFF, 0xFF, 0x48});
+        // Чёткое неоновое кольцо
+        drawCircle(cx, cy, r, badgeCol, false);
 
-    // Dark circular badge plate
-    drawCircle(circleCx, circleCy, r, {0x18, 0x22, 0x34, 0xFF}, true);
-    drawCircle(circleCx, circleCy, r, badgeCol, false);
-
-    // Centered button letter
-    int kw = measureTextWidth(key, 12);
-    drawText(key, circleCx - kw / 2, circleCy - 7, badgeCol, 12);
-
-    // Label text
-    drawText(label, circleCx + r + 8, y + 2, Theme::COLOR_TEXT_PRIMARY, 13);
+        int kw = measureTextWidth(key, 11);
+        drawText(key, cx - kw / 2, cy - 6, badgeCol, 11);
+        drawText(label, cx + r + 7, y + 4, Theme::COLOR_TEXT_PRIMARY, 12);
+    } else {
+        // Капсульная кнопка-бампер (L/R, L3)
+        int kw = measureTextWidth(key, 10);
+        int bw = std::max(26, kw + 12);
+        drawRoundedRect(x, y + 2, bw, 22, 7, {0x02, 0x05, 0x0C, 0xAA});
+        drawRoundedRect(x, y, bw, 22, 7, {0x14, 0x1D, 0x2F, 0xFF});
+        drawRoundedRect(x + 1, y + 1, bw - 2, 20, 6, {badgeCol.r, badgeCol.g, badgeCol.b, 0x2E});
+        drawRoundedRect(x + 5, y + 2, bw - 10, 2, 1, {0xFF, 0xFF, 0xFF, 0x40});
+        drawRoundedOutline(x, y, bw, 22, 7, badgeCol, badgeCol, 1);
+        drawTextCentered(key, x + bw / 2, y + 5, badgeCol, 10);
+        drawText(label, x + bw + 7, y + 4, Theme::COLOR_TEXT_PRIMARY, 12);
+    }
 #else
     (void)x; (void)y; (void)key; (void)label; (void)badgeCol;
 #endif
@@ -9097,11 +9358,11 @@ void App::drawTileIconVector(int cx, int cy, int tileIdx, bool isFocused) {
 #ifdef HAS_SDL2
     if (!m_renderer) return;
 
-    // 1. If high-res pre-rendered 4IFIR Cyber-Glass icon texture is loaded, render it with smooth 60 FPS scale!
+    // 1. Новые 3D-иконки Nano Banana 3 — крупнее и выразительнее с плавным 60 FPS зумом при фокусе!
     if (tileIdx >= 0 && tileIdx < 5 && m_tabIconTextures[tileIdx]) {
         float scale = m_tileAnimScale[tileIdx];
-        int iconSize = static_cast<int>(std::round(88.0f * (1.0f + (scale - 1.0f) * 1.65f)));
-        SDL_Rect dst{cx - iconSize / 2, cy - iconSize / 2 - 2, iconSize, iconSize};
+        int iconSize = static_cast<int>(std::round(104.0f * (1.0f + (scale - 1.0f) * 1.65f)));
+        SDL_Rect dst{cx - iconSize / 2, cy - iconSize / 2 - 4, iconSize, iconSize};
         SDL_RenderCopy(m_renderer, m_tabIconTextures[tileIdx], nullptr, &dst);
         return;
     }
@@ -9306,6 +9567,9 @@ void App::drawDashboardTile(int x, int y, int w, int h, int tileIdx, const std::
     int drawX = x - (drawW - w) / 2;
     int drawY = y - (drawH - h) / 2;
 
+    // Мягкая парящая тень под 3D-плиткой
+    drawRoundedRect(drawX + 3, drawY + 6, drawW, drawH, 22, {0x02, 0x04, 0x0A, 0x88});
+
     Color bg = isFocused ? Theme::COLOR_BG_ELEVATED : Theme::COLOR_BG_TILE;
     drawRoundedRect(drawX, drawY, drawW, drawH, 22, bg);
 
@@ -9314,15 +9578,17 @@ void App::drawDashboardTile(int x, int y, int w, int h, int tileIdx, const std::
         uint8_t alpha = static_cast<uint8_t>(std::clamp(m_glowPulse * 255.0f, 160.0f, 255.0f));
         Color cGlow = Theme::COLOR_FOCUS_CYAN; cGlow.a = alpha;
         Color pGlow = Theme::COLOR_FOCUS_PINK; pGlow.a = alpha;
+        drawRoundedOutline(drawX - 1, drawY - 1, drawW + 2, drawH + 2, 23,
+                           {cGlow.r, cGlow.g, cGlow.b, 0x45}, {pGlow.r, pGlow.g, pGlow.b, 0x45}, 1);
         drawRoundedOutline(drawX, drawY, drawW, drawH, 22, cGlow, pGlow, 3);
     } else {
         drawRoundedOutline(drawX, drawY, drawW, drawH, 22, Theme::COLOR_BORDER, Theme::COLOR_BORDER, 1);
     }
 
-    drawRoundedRect(drawX + 18, drawY + 2, drawW - 36, 2, 1, {0xFF, 0xFF, 0xFF, 0x1A});
+    drawRoundedRect(drawX + 20, drawY + 2, drawW - 40, 2, 1, isFocused ? Color{0xFF, 0xFF, 0xFF, 0x36} : Color{0xFF, 0xFF, 0xFF, 0x1E});
 
     int iconCx = drawX + drawW / 2;
-    int iconCy = drawY + (sub.empty() ? 70 : 76);
+    int iconCy = drawY + (sub.empty() ? 76 : 82);
     drawTileIconVector(iconCx, iconCy, tileIdx, isFocused);
 
     if (sub.empty()) {
@@ -9414,24 +9680,27 @@ void App::drawCategoryCard(int x, int y, int w, int h, const std::string& iconTy
 void App::drawPillButton(int x, int y, int w, int h, const std::string& text, bool isFocused, Color textCol) {
 #ifdef HAS_SDL2
     if (!m_renderer) return;
+    // Объёмная глянцевая стеклянная кнопка-капсула с тенью, верхним бликом и защитой от вылезания текста
+    drawRoundedRect(x + 1, y + 3, w, h, 11, {0x02, 0x05, 0x0C, 0x78});
     Color bg = isFocused ? Theme::COLOR_FOCUS_FILL : Theme::COLOR_PILL_BG;
-    drawRoundedRect(x, y, w, h, 10, bg);
-    if (isFocused) {
-        drawNeonRoundedOutline(x, y, w, h, 10, 2);
-    } else {
-        drawRoundedOutline(x, y, w, h, 10, Theme::COLOR_BORDER, Theme::COLOR_BORDER, 1);
+    drawRoundedRect(x, y, w, h, 11, bg);
+    if (w > 24) {
+        drawRoundedRect(x + 12, y + 2, w - 24, 2, 1, isFocused ? Color{0xFF, 0xFF, 0xFF, 0x38} : Color{0xFF, 0xFF, 0xFF, 0x1C});
     }
-    drawText(text, x + 12, y + (h - 14) / 2, textCol, 13);
+    if (isFocused) {
+        drawNeonRoundedOutline(x, y, w, h, 11, 2);
+    } else {
+        drawRoundedOutline(x, y, w, h, 11, Theme::COLOR_BORDER, Theme::COLOR_BORDER, 1);
+    }
+    drawTextCentered(text, x + w / 2, y + (h - 15) / 2, textCol, 13, w - 16);
 #else
     (void)x; (void)y; (void)w; (void)h; (void)text; (void)isFocused; (void)textCol;
 #endif
 }
 
 bool App::isIconInstalled(const std::string& titleId) const {
-    if (!m_platform) return false;
-    std::string iconPath = m_platform->getIconsDirectory() + "/" + Config::getTargetIconFileName(titleId);
-    std::error_code ec;
-    return std::filesystem::exists(iconPath, ec);
+    if (titleId.empty()) return false;
+    return m_installedIconTitleIds.count(Config::normalizeTitleId(titleId)) > 0;
 }
 
 void App::rebuildVideoIconsFilter() {
@@ -9460,6 +9729,7 @@ void App::rebuildVideoIconsFilter() {
     if (m_videoIconsSelectedIndex >= static_cast<int>(m_filteredVideoIcons.size())) {
         m_videoIconsSelectedIndex = std::max(0, static_cast<int>(m_filteredVideoIcons.size()) - 1);
     }
+    m_videoIconsScrollOffset = std::clamp(m_videoIconsScrollOffset, 0, std::max(0, static_cast<int>(m_filteredVideoIcons.size()) - 5));
 }
 
 void App::openVideoIconsKeyboard() {
@@ -9536,10 +9806,15 @@ void App::switchGlobalTab(int delta) {
     }
     if (m_activeTab == Tab::VideoIcons || m_activeTab == Tab::Catalog) {
         m_videoPlayer.close();
+        m_collectionGen.fetch_add(1);
         m_videoIconDockDirty = false;
         m_catalogDockDirty = false;
         m_collectionTransferQueued = false;
         m_cancelCollectionThumb.store(true);
+        if (m_videoIconDockTexture) {
+            SDL_DestroyTexture(m_videoIconDockTexture);
+            m_videoIconDockTexture = nullptr;
+        }
     }
 
     int cur = static_cast<int>(m_activeTab);
@@ -9593,7 +9868,7 @@ void App::jumpAlphabetical(int dir) {
             if ((c == 0xD0 || c == 0xD1) && i + 1 < rawTitle.size()) {
                 return rawTitle.substr(i, 2);
             }
-            // Skip decorative UTF-8 symbols like ★ (0xE2 0x98 0x85)
+            // Skip decorative UTF-8 symbols like * (0xE2 0x98 0x85)
             if (c >= 0xE0 && i + 2 < rawTitle.size()) {
                 i += 3;
                 continue;
@@ -9711,8 +9986,8 @@ void App::openActionSheetForCurrentContext() {
             "PICK", Theme::COLOR_WARNING});
 
         m_actionSheetItems.push_back({ActionSheetCmd::ToggleFavorite,
-            isFav ? tr("Убрать из избранного ★", "Remove from Favorites ★") : tr("Добавить в избранное ★", "Add to Favorites ★"),
-            "★", Color{0xFF, 0xD7, 0x00, 0xFF}});
+            isFav ? tr("Убрать из избранного *", "Remove from Favorites *") : tr("Добавить в избранное *", "Add to Favorites *"),
+            "*", Color{0xFF, 0xD7, 0x00, 0xFF}});
     } else if (m_activeTab == Tab::VideoIcons) {
         if (m_filteredVideoIcons.empty()) return;
         int idx = std::clamp(m_videoIconsSelectedIndex, 0, static_cast<int>(m_filteredVideoIcons.size()) - 1);
@@ -9736,8 +10011,8 @@ void App::openActionSheetForCurrentContext() {
             "PICK", Theme::COLOR_WARNING});
 
         m_actionSheetItems.push_back({ActionSheetCmd::ToggleFavorite,
-            isFav ? tr("Убрать из избранного ★", "Remove from Favorites ★") : tr("Добавить в избранное ★", "Add to Favorites ★"),
-            "★", Color{0xFF, 0xD7, 0x00, 0xFF}});
+            isFav ? tr("Убрать из избранного *", "Remove from Favorites *") : tr("Добавить в избранное *", "Add to Favorites *"),
+            "*", Color{0xFF, 0xD7, 0x00, 0xFF}});
 
         if (inst) {
             m_actionSheetItems.push_back({ActionSheetCmd::DeleteInstalled,
@@ -9789,7 +10064,7 @@ void App::openActionSheetForCurrentContext() {
         if (!m_newlyDetectedTitleIds.empty()) {
             m_actionSheetItems.push_back({ActionSheetCmd::InstallNewGamesPack,
                 tr("Оформить все новинки консоли", "Auto-Combo All New Console Games"),
-                "★ " + std::to_string(m_newlyDetectedTitleIds.size()), Theme::COLOR_WARNING});
+                "* " + std::to_string(m_newlyDetectedTitleIds.size()), Theme::COLOR_WARNING});
         }
 
         if (selGame.hasInstalledCover || selGame.hasInstalledIcon) {
@@ -10035,8 +10310,8 @@ void App::renderActionSheet() {
     // Footer hint inside Action Sheet
     int fy = sy + sh - 42;
     drawRect(sx + 20, fy - 8, sw - 40, 1, Theme::COLOR_BORDER);
-    drawTextCentered(tr("[▲/▼] Выбор   •   [A] Выполнить   •   [B / X] Закрыть",
-                        "[▲/▼] Select   •   [A] Execute   •   [B / X] Close"),
+    drawTextCentered(tr("[^/v] Выбор   •   [A] Выполнить   •   [B / X] Закрыть",
+                        "[^/v] Select   •   [A] Execute   •   [B / X] Close"),
                      sx + sw / 2, fy + 4, Theme::COLOR_TEXT_MUTED, 11, sw - 30);
 #endif
 }
@@ -10220,13 +10495,17 @@ void App::saveAppSettings() {
 
     std::string path = appDir + "/settings.json";
     std::string tmp = path + ".tmp";
-    std::ofstream ofs(tmp);
-    if (ofs.is_open()) {
-        ofs << j.dump(2);
-        ofs.flush();
-        ofs.close();
-        std::filesystem::rename(tmp, path, ec);
-    }
+    try {
+        std::ofstream ofs(tmp);
+        if (ofs.is_open()) {
+            ofs << j.dump(2);
+            ofs.flush();
+            ofs.close();
+            std::filesystem::remove(path, ec);
+            ec.clear();
+            std::filesystem::rename(tmp, path, ec);
+        }
+    } catch (...) {}
 }
 
 void App::detectNewInstalledGamesOnBoot() {
@@ -10284,16 +10563,20 @@ void App::detectNewInstalledGamesOnBoot() {
         }
     }
     std::string tmp = knownPath + ".tmp";
-    std::ofstream ofs(tmp);
-    if (ofs.is_open()) {
-        ofs << outJ.dump(2);
-        ofs.flush();
-        ofs.close();
-        std::filesystem::rename(tmp, knownPath, ec);
-    }
+    try {
+        std::ofstream ofs(tmp);
+        if (ofs.is_open()) {
+            ofs << outJ.dump(2);
+            ofs.flush();
+            ofs.close();
+            std::filesystem::remove(knownPath, ec);
+            ec.clear();
+            std::filesystem::rename(tmp, knownPath, ec);
+        }
+    } catch (...) {}
 
     if (!m_newlyDetectedTitleIds.empty()) {
-        m_statusNotification = tr("★ Обнаружены неоформленные игры на консоли: ", "★ Detected new games on console: ") +
+        m_statusNotification = tr("* Обнаружены неоформленные игры на консоли: ", "* Detected new games on console: ") +
                                std::to_string(m_newlyDetectedTitleIds.size()) +
                                tr(" шт. — нажмите [-] на Главной для Комбо-установки!", " — press [-] on Home for 1-Click Combo!");
         m_notificationFramesRemaining = 220;
@@ -10346,7 +10629,7 @@ void App::installAllNewlyDetectedGames() {
     if (queuedGames > 0) {
         m_activeTab = Tab::Downloads;
         m_homeFocusedTile = 3;
-        m_statusNotification = tr("★ Комбо-установка запущена для новинок: ", "★ Queued Combo Pack for new games: ") +
+        m_statusNotification = tr("* Комбо-установка запущена для новинок: ", "* Queued Combo Pack for new games: ") +
                                std::to_string(queuedGames) + tr(" шт.", " titles");
         m_notificationFramesRemaining = 180;
     } else {
@@ -10456,7 +10739,8 @@ void App::runNetworkDiagnostics() {
         m_netDiagThread.join();
     }
 
-    m_netDiagThread = std::thread([this]() {
+    Language langSnapshot = m_language;
+    m_netDiagThread = std::thread([this, langSnapshot]() {
         struct Probe {
             const char* name;
             std::string url;
@@ -10473,10 +10757,10 @@ void App::runNetworkDiagnostics() {
         int okCount = 0;
         std::string tmpPath = m_platform->getAppDirectory() + "/net_diag.tmp";
         for (const auto& p : probes) {
+            if (m_cancelAllNet.load()) break;
             auto t0 = std::chrono::steady_clock::now();
             std::string err;
-            std::atomic<bool> cancel{false};
-            bool ok = m_platform->downloadFile(p.url, tmpPath, nullptr, cancel, err);
+            bool ok = m_platform->downloadFile(p.url, tmpPath, nullptr, m_cancelAllNet, err);
             std::remove(tmpPath.c_str());
             auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
                 std::chrono::steady_clock::now() - t0
@@ -10489,15 +10773,15 @@ void App::runNetworkDiagnostics() {
             }
         }
         if (okCount == static_cast<int>(probes.size())) {
-            out << (m_language == Language::Russian
+            out << (langSnapshot == Language::Russian
                 ? "Все серверы доступны — каталог и превью работают!"
                 : "All mirrors reachable — catalog & previews OK!");
         } else if (okCount > 0) {
-            out << (m_language == Language::Russian
+            out << (langSnapshot == Language::Russian
                 ? "Часть зеркал работает — автофолбек активен."
                 : "Fallback mirrors available — app will auto-switch.");
         } else {
-            out << (m_language == Language::Russian
+            out << (langSnapshot == Language::Russian
                 ? "Нет доступа к сети. Проверьте Wi-Fi, 90DNS или DNS-MITM."
                 : "No network access. Check Wi-Fi, 90DNS or DNS-MITM.");
         }

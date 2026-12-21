@@ -35,7 +35,12 @@ public:
     virtual std::string getAppDirectory() = 0;
 
     // Networking
-    virtual bool fetchCatalog(const std::string& url, std::string& outJson, std::string& outError) = 0;
+    virtual bool fetchCatalog(
+        const std::string& url,
+        std::string& outJson,
+        std::string& outError,
+        const std::atomic<bool>* cancelRequested = nullptr
+    ) = 0;
     virtual bool downloadFile(
         const std::string& url,
         const std::string& destPath,

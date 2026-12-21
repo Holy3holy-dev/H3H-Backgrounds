@@ -171,9 +171,9 @@ bool SHA256::hashFile(const std::string& filePath, std::string& outHex) {
     }
 
     SHA256 sha;
-    char buffer[65536];
-    while (file.read(buffer, sizeof(buffer)) || file.gcount() > 0) {
-        sha.update(buffer, static_cast<size_t>(file.gcount()));
+    std::vector<char> buffer(65536);
+    while (file.read(buffer.data(), static_cast<std::streamsize>(buffer.size())) || file.gcount() > 0) {
+        sha.update(buffer.data(), static_cast<size_t>(file.gcount()));
     }
 
     outHex = sha.finalHex();

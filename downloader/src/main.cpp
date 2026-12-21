@@ -4,8 +4,8 @@
 
 #ifdef __SWITCH__
 #include <switch.h>
-// 2 MB thread stack size prevents mbedTLS / libcurl stack overflows
-size_t __nx_threads_stack_size = 0x200000;
+// 512 KB thread stack size: достаточно для mbedTLS/libcurl, экономит ~14 MB RAM в Applet Mode
+size_t __nx_threads_stack_size = 0x80000;
 #endif
 
 int main(int argc, char* argv[]) {

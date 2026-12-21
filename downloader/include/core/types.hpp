@@ -131,6 +131,7 @@ enum class TaskState {
 };
 
 struct DownloadTask {
+    uint64_t seqId{0};
     std::string id;
     std::string titleId;
     std::string gameTitle;

@@ -18,12 +18,19 @@ public:
     // Load from local file (cache or fixture)
     bool loadFromFile(const std::string& filePath, std::string& outError);
 
-    // Save current catalog to local cache file
-    bool saveToCacheFile(const std::string& cacheFilePath) const;
+    // Быстрое чтение поля updatedAt из первых 512 байт файла без парсинга всего JSON
+    static std::string peekUpdatedAt(const std::string& filePath);
+
+    // Прямое сохранение сырого JSON в кэш без удержания m_rawJson в RAM
+    static bool saveRawJsonToCacheFile(const std::string& cacheFilePath, const std::string& rawJson);
+
+    // Очистка данных в памяти
+    void clear();
 
     // Queries
     size_t getGamesCount() const { return m_games.size(); }
-    size_t getTotalVariantsCount() const;
+    size_t getTotalVariantsCount() const { return m_totalVariantsCount; }
+    size_t getHevcVariantsCount() const { return m_hevcVariantsCount; }
     int getSchemaVersion() const { return m_schemaVersion; }
     const std::string& getUpdatedAt() const { return m_updatedAt; }
 
@@ -46,7 +53,8 @@ private:
     std::string m_updatedAt;
     std::vector<GameCatalogEntry> m_games;
     std::unordered_map<std::string, size_t> m_titleIdIndex; // Normalized uppercase -> index in m_games
-    std::string m_rawJson;
+    size_t m_totalVariantsCount{0};
+    size_t m_hevcVariantsCount{0};
 };
 
 } // namespace h3h

@@ -260,6 +260,7 @@ public:
     void drawLoadingSpinner(int cx, int cy, int r, Color col);
     void drawWifiIcon(int cx, int cy, Color col);
     void drawSearchIcon(int cx, int cy, Color col);
+    void drawMiniIcon(int cx, int cy, const std::string& kind, Color col);
     void drawGlassCard(int x, int y, int w, int h, bool isFocused, bool isElevated = false);
     void drawCapsuleProgressBar(int x, int y, int w, int h, double percent);
     void drawButtonBadge(int x, int y, const std::string& key, const std::string& label, Color badgeCol = Theme::COLOR_TEXT_PRIMARY);
@@ -343,8 +344,11 @@ private:
     float m_smoothDownloadsSelY {160.0f};
     float m_smoothSettingsSelY {236.0f};
 
-    // Tab Icon Textures (160x160 4IFIR Cyber-Glass Assets)
+    // Tab Icon Textures (160x160 Nano Banana 3D Glass) + OLED Ambient Background
     SDL_Texture* m_tabIconTextures[5] {nullptr, nullptr, nullptr, nullptr, nullptr};
+    SDL_Texture* m_ambientBgTexture{nullptr};
+    bool m_sdlInitialized{false};
+    std::set<std::string> m_installedIconTitleIds;
 
     // Home Dashboard State
     int m_homeFocusedTile{0}; // 0: Catalog, 1: VideoIcons, 2: MyGames, 3: Downloads, 4: Settings
@@ -386,9 +390,14 @@ private:
     std::atomic<bool> m_videoIconDockLoading{false};
     std::atomic<bool> m_videoIconDockVideoDownloading{false};
 
-    // Row 70x70 Mini-Thumbnails Cache & Non-Blocking Prefetcher
-    std::map<std::string, SDL_Texture*> m_rowThumbTextures;
+    // Row 70x70 Mini-Thumbnails Cache (LRU) & Non-Blocking Prefetcher
+    struct RowThumbEntry {
+        SDL_Texture* texture{nullptr};
+        uint32_t lastUsedFrame{0};
+    };
+    std::map<std::string, RowThumbEntry> m_rowThumbTextures;
     std::set<std::string> m_failedRowThumbs;
+    std::set<std::string> m_knownMissingThumbs;
     std::thread m_rowThumbThread;
     std::atomic<bool> m_rowThumbBusy{false};
     std::atomic<bool> m_cancelRowThumb{false};
@@ -442,8 +451,12 @@ private:
     std::string m_startupUpdateReleaseNotes;
     std::mutex m_startupUpdateMutex;
 
-    // Thread-safe async download queue processing
-    void processSingleDownloadTask(int taskIdx);
+    // Thread-safe async download queue processing (addressed by stable seqId, never shifting vector index)
+    void processSingleDownloadTask(uint64_t taskSeqId);
+    std::atomic<uint64_t> m_nextTaskSeqId{1};
+    std::atomic<bool> m_cancelAllNet{false};
+    std::atomic<uint64_t> m_previewGen{0};
+    std::atomic<uint64_t> m_collectionGen{0};
     std::thread m_queueThread;
     std::atomic<bool> m_isProcessingQueue{false};
     std::atomic<bool> m_cancelQueue{false};
