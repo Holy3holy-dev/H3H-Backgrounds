@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T19:18:32Z",
+  "updatedAt": "2026-12-21T19:27:01Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -28843,6 +28843,30 @@
       "publisher": "Lightning Games",
       "variants": [
         {
+          "id": "sgdb_c49505730e",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_80dbe46124b6e6b6.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_80dbe46124b6e6b6.jpg",
+          "sizeBytes": 1560238,
+          "sha256": "80DBE46124B6E6B63EE24CBEFF4FA958950454C361977430050E30AA511FB3E2",
+          "durationSec": 6.43,
+          "author": "SGDB/Varimarthas",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (1232КБ -> 1523КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_d070e688c9d036a8.mp4",
+          "iconSizeBytes": 239404,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
           "id": "var-1koP1po5",
           "name": "Anno Mutationem",
           "style": "Animated Art",
@@ -28908,7 +28932,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100353370030000_Alien_Quest_Eve.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100353370030000_Alien_Quest_Eve.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_5b9ea9ae9b521335.mp4",
+          "iconSizeBytes": 24810,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -28933,7 +28963,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100DCA00DA7E000_Contra_Anniversary_Collection.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100DCA00DA7E000_Contra_Anniversary_Collection.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_68c3e3d17c8eefd0.mp4",
+          "iconSizeBytes": 62721,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -29132,6 +29168,30 @@
       "publisher": "Devolver Digital",
       "variants": [
         {
+          "id": "sgdb_674dd87223",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_ca4f719c3581bec1.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_ca4f719c3581bec1.jpg",
+          "sizeBytes": 55042,
+          "sha256": "CA4F719C3581BEC1999B5C2C573667C4A18E1BE5CDD5DF3F11CDD2E541FECD4D",
+          "durationSec": 3.1,
+          "author": "SGDB/Amzaid",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (25КБ -> 53КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_9b500634fa0f0b88.mp4",
+          "iconSizeBytes": 29720,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
           "id": "var-1DuQ-lKs",
           "name": "Death's Door",
           "style": "Animated Art",
@@ -29181,6 +29241,24 @@
       "title": "Edna and Harvey: The Breakout / Harvey's New Eyes [NSP][RUS/Multi4]",
       "publisher": "Daedalic GmbH",
       "variants": [
+        {
+          "id": "sgdb_b9ce0a952f",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_6874a3fd1c750046.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_6874a3fd1c750046.jpg",
+          "sizeBytes": 439087,
+          "sha256": "6874A3FD1C750046A51D375080021B449C94820085F3E578F126042D0D7D8BB5",
+          "durationSec": 1.7,
+          "author": "SGDB/MyAngelKAguya",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (952КБ -> 428КБ)"
+        },
         {
           "id": "var-1oxU-iST",
           "name": "Edna and Harvey: The Breakout",
@@ -29298,6 +29376,30 @@
       "publisher": "DotEmu",
       "variants": [
         {
+          "id": "sgdb_43f793d894",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_d1c95067986a16b2.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_d1c95067986a16b2.jpg",
+          "sizeBytes": 2639719,
+          "sha256": "D1C95067986A16B26C02FF61260DF2FB545F065F997F4791BF5A3AD03029E969",
+          "durationSec": 8.0,
+          "author": "SGDB/cosminnicu",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (9441КБ -> 2577КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_f8355cb0431babd1.mp4",
+          "iconSizeBytes": 418765,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
           "id": "var-1pzvd3cC",
           "name": "Streets of Rage 4",
           "style": "Animated Art",
@@ -29322,6 +29424,24 @@
       "title": "LEGO Party [NSP][RUS (Mod.)/ENG]",
       "publisher": "Fictions",
       "variants": [
+        {
+          "id": "sgdb_0b51e0f13e",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_f3dfa652aaec1027.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_f3dfa652aaec1027.jpg",
+          "sizeBytes": 1716991,
+          "sha256": "F3DFA652AAEC10270E9263B26DEDFAA6116621510957B3BF07C70DFE6B31AC56",
+          "durationSec": 6.1,
+          "author": "SGDB/alex00000x",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (6244КБ -> 1676КБ)"
+        },
         {
           "id": "var-1aCNhK54",
           "name": "LEGO Party",
@@ -29348,6 +29468,48 @@
       "publisher": "Warner Bros., DC Studios",
       "variants": [
         {
+          "id": "sgdb_3383807922",
+          "name": "SteamGridDB Hero #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_810b29f21fd8e4fe.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_810b29f21fd8e4fe.jpg",
+          "sizeBytes": 95520,
+          "sha256": "810B29F21FD8E4FEABD5FA6B974ABF2CB93CCBFC8304F41C0BD3FD1551BC0628",
+          "durationSec": 2.0,
+          "author": "SGDB/BaturaET",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (426КБ -> 93КБ)"
+        },
+        {
+          "id": "sgdb_dbb92dff6e",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_5c5746c9ba83b163.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_5c5746c9ba83b163.jpg",
+          "sizeBytes": 94538,
+          "sha256": "5C5746C9BA83B1633EF41911B10806AA1A3361C82E3CE6CA3F51718B9991C4C3",
+          "durationSec": 2.0,
+          "author": "SGDB/BaturaET",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (410КБ -> 92КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_68a35170c86d2411.mp4",
+          "iconSizeBytes": 310367,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
           "id": "var-1hy2NQ50",
           "name": "Batman Arkham Asylum",
           "style": "Animated Art",
@@ -29372,6 +29534,24 @@
       "title": "Demon Slayer the Hinokami Chronicles Kimetsu no Yaiba (Клинок, рассекающий демонов) + 10 DLC [NSP][ENG]",
       "publisher": "SEGA",
       "variants": [
+        {
+          "id": "sgdb_2666315078",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_6b20575fe48661d8.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_6b20575fe48661d8.jpg",
+          "sizeBytes": 3263074,
+          "sha256": "6B20575FE48661D8A8668094646DD2CC3964207E070CCB23A38A812DDC47075B",
+          "durationSec": 10.03,
+          "author": "SGDB/Blastarrr6",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (24899КБ -> 3186КБ)"
+        },
         {
           "id": "var-1XKTigfo",
           "name": "Demon Slayer the Hinokami Chronicles Kimetsu no Yaiba + 10",
@@ -29413,7 +29593,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01000BF0152FA000_Zombie_Army_4_Dead_War___19.mp4"
+          "notes": "SteamGridDB Animated Grid: 01000BF0152FA000_Zombie_Army_4_Dead_War___19.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_0a712829db7808ff.mp4",
+          "iconSizeBytes": 400988,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -29463,7 +29649,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100024008310000_Street_Fighter__30th_Anniversary_Collect.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100024008310000_Street_Fighter__30th_Anniversary_Collect.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_360533ef81985eed.mp4",
+          "iconSizeBytes": 25972,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -29472,6 +29664,30 @@
       "title": "Battle Chasers Nightwar [NSP][RUS/Multi10]",
       "publisher": "THQ Nordic",
       "variants": [
+        {
+          "id": "sgdb_5fe332bed6",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_50ea5a0c9433918c.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_50ea5a0c9433918c.jpg",
+          "sizeBytes": 847215,
+          "sha256": "50EA5A0C9433918C6B619B9EB8C8AF5839F1D2CFE5B65A5AA126B9B8281E75EB",
+          "durationSec": 2.3,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (3610КБ -> 827КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_73c69e189553098a.mp4",
+          "iconSizeBytes": 212098,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1ko-apgd",
           "name": "Battle Chasers Nightwar",
@@ -29513,7 +29729,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01002620102C6000_BioShock_2.mp4"
+          "notes": "SteamGridDB Animated Grid: 01002620102C6000_BioShock_2.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_4c18dea93742c0ac.mp4",
+          "iconSizeBytes": 174818,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -29596,6 +29818,24 @@
       "publisher": "Portable Moose",
       "variants": [
         {
+          "id": "sgdb_4771819464",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_2366713c98cb52f6.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_2366713c98cb52f6.jpg",
+          "sizeBytes": 73741,
+          "sha256": "2366713C98CB52F6A82B07854C0FC40CF774DDBA95773757C202F9BC7B89CAA7",
+          "durationSec": 2.4,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (78КБ -> 72КБ)"
+        },
+        {
           "id": "var-1Rxiy8co",
           "name": "Sally Face",
           "style": "Animated Art",
@@ -29636,7 +29876,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100FBE0113CC000_Tropico_6_Nintendo_Switch___5.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100FBE0113CC000_Tropico_6_Nintendo_Switch___5.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_f6e3cf83b1b748d9.mp4",
+          "iconSizeBytes": 20621,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -29645,6 +29891,30 @@
       "title": "The Messenger + DLC Picnic Panic [NSZ][RUS/Multi6]",
       "publisher": "Devolver Digital",
       "variants": [
+        {
+          "id": "sgdb_4fc157ec98",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_24bb19b92780aeb3.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_24bb19b92780aeb3.jpg",
+          "sizeBytes": 1413259,
+          "sha256": "24BB19B92780AEB32E1BA606B43B3588B576846B1CF7362CD49EFC4E9E183315",
+          "durationSec": 5.0,
+          "author": "SGDB/cosminnicu",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (5814КБ -> 1380КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_63f9639083a6fedf.mp4",
+          "iconSizeBytes": 83552,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-13XVMup0",
           "name": "The Messenger + Picnic Panic",
@@ -29671,6 +29941,24 @@
       "publisher": "Powerhoof",
       "variants": [
         {
+          "id": "sgdb_4db73a6ee4",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_cc6fbd9c24632da7.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_cc6fbd9c24632da7.jpg",
+          "sizeBytes": 60881,
+          "sha256": "CC6FBD9C24632DA7F23EB9C42BA547993952869508C86DA92C4D334ACDC789DE",
+          "durationSec": 0.57,
+          "author": "SGDB/terminal frost",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (323КБ -> 59КБ)"
+        },
+        {
           "id": "var-1vLi3SFW",
           "name": "The Drifter",
           "style": "Animated Art",
@@ -29695,6 +29983,24 @@
       "title": "Absolum [NSP][RUS/Multi10]",
       "publisher": "DotEmu, Gamirror Games",
       "variants": [
+        {
+          "id": "sgdb_06d88bae24",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_e97e002c52289f54.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_e97e002c52289f54.jpg",
+          "sizeBytes": 3513765,
+          "sha256": "E97E002C52289F54ABA31E96D6E31DD68A6A49C76DD3C9906E76FC70622F20AF",
+          "durationSec": 11.73,
+          "author": "SGDB/meaty",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (19671КБ -> 3431КБ)"
+        },
         {
           "id": "var-1Y2X9i2y",
           "name": "Absolum",
@@ -29736,7 +30042,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100A15026080000_Digimon_Story_Time_Stranger___11.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100A15026080000_Digimon_Story_Time_Stranger___11.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_548b5920514ce408.mp4",
+          "iconSizeBytes": 619969,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -29770,6 +30082,48 @@
       "title": "Sonic Racing Crossworlds + 8 DLC [NSZ][RUS/Multi10]",
       "publisher": "SEGA",
       "variants": [
+        {
+          "id": "sgdb_715811d378",
+          "name": "SteamGridDB WideGrid #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_1d5fcd8566a20179.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_1d5fcd8566a20179.jpg",
+          "sizeBytes": 3033886,
+          "sha256": "1D5FCD8566A201795C1A01CAC3E5F407AA7C3A69DCA14C5F343E3212B1E44D23",
+          "durationSec": 10.43,
+          "author": "SGDB/Timbob",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (7700КБ -> 2962КБ)"
+        },
+        {
+          "id": "sgdb_04073df9be",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_0d3926cc6a323523.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_0d3926cc6a323523.jpg",
+          "sizeBytes": 3394258,
+          "sha256": "0D3926CC6A3235230381B358A3E58C6CDCD6ABA5800943AACC95761DBA07C9E3",
+          "durationSec": 12.93,
+          "author": "SGDB/Timbob",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (5392КБ -> 3314КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_ce7d09d7ccfcdcc7.mp4",
+          "iconSizeBytes": 138811,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1tI0yYZy",
           "name": "Sonic Racing Crossworlds + 8",
@@ -186006,6 +186360,6 @@
     }
   ],
   "totalGames": 5423,
-  "totalVariants": 7534,
-  "lastUpdated": "2026-12-21T19:18:32Z"
+  "totalVariants": 7549,
+  "lastUpdated": "2026-12-21T19:27:01Z"
 }
