@@ -151,7 +151,8 @@ def get_session(chat_id: int) -> Dict[str, Any]:
             "batch_items": [],
             "zip_dir": None,
             "category": pref,
-            "author": ""
+            "author": "",
+            "codec": "hevc"
         }
     return user_sessions[chat_id]
 
@@ -179,7 +180,7 @@ def reset_session(chat_id: int):
         "zip_dir": None,
         "category": pref,
         "author": "",
-        "codec": "h264"
+        "codec": "hevc"
     }
 
 # --- Core Processing Helpers ---
@@ -255,36 +256,111 @@ def passthrough_switch_video(src_vid: Path, out_mp4: Path, out_thumb: Path, is_h
         pass
     return True
 
+def _prepare_animated_image_if_needed(src_path: Path) -> Path:
+    """
+    Если на вход подали анимированный WebP или APNG (например, со SteamGridDB),
+    а системный FFmpeg (на старом Debian в Docker) не умеет читать WebP ANIM,
+    распаковываем кадры через Pillow в промежуточный бесшовный MP4.
+    """
+    ext = src_path.suffix.lower()
+    if ext not in (".webp", ".png"):
+        return src_path
+    try:
+        from PIL import Image, ImageSequence
+        im = Image.open(src_path)
+        n_frames = getattr(im, "n_frames", 1)
+        if not getattr(im, "is_animated", False) or n_frames < 2:
+            raise ValueError("Файл статичный (1 кадр). Отправьте видео или анимированный APNG/WebP/GIF.")
+
+        probe_cmd = [
+            "ffmpeg", "-v", "info", "-i", str(src_path),
+            "-frames:v", "2", "-f", "null", "-"
+        ]
+        pr = subprocess.run(probe_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15)
+        stderr_txt = pr.stderr.decode("utf-8", errors="ignore")
+        if (
+            pr.returncode == 0
+            and "Skipping unsupported chunk" not in stderr_txt
+            and "Output file is empty" not in stderr_txt
+            and "frame=    0 " not in stderr_txt
+        ):
+            return src_path
+
+        w, h = im.size
+        w = max(2, w - (w % 2))
+        h = max(2, h - (h % 2))
+        durations = []
+        for fr in ImageSequence.Iterator(im):
+            durations.append(max(16, int(fr.info.get("duration", 40) or 40)))
+        avg_ms = sum(durations) / max(1, len(durations))
+        fps = max(10.0, min(60.0, 1000.0 / avg_ms))
+        im.seek(0)
+
+        bridge_mp4 = src_path.with_suffix(".anim_bridge.mp4")
+        ff = subprocess.Popen(
+            [
+                "ffmpeg", "-y", "-nostdin",
+                "-f", "rawvideo", "-pix_fmt", "rgb24",
+                "-s", f"{w}x{h}", "-r", f"{fps:.2f}",
+                "-i", "pipe:0",
+                "-c:v", "libx264", "-preset", "ultrafast", "-crf", "16",
+                "-pix_fmt", "yuv420p", str(bridge_mp4)
+            ],
+            stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE
+        )
+        assert ff.stdin is not None
+        for fr in ImageSequence.Iterator(im):
+            rgb = fr.convert("RGB")
+            if rgb.size != (w, h):
+                rgb = rgb.resize((w, h))
+            ff.stdin.write(rgb.tobytes())
+        ff.stdin.close()
+        ff.wait(timeout=120)
+        if ff.returncode == 0 and bridge_mp4.exists() and bridge_mp4.stat().st_size > 4096:
+            return bridge_mp4
+    except ValueError:
+        raise
+    except Exception as e:
+        print(f"[!] Animated image bridge note: {e}")
+    return src_path
+
+
 def transcode_to_switch_icon(src_vid: Path, out_mp4: Path, out_thumb: Path, dur_sec: float = 6.0) -> bool:
-    """Converts input video to exact 4IFIR video icon standard: 256x256 HEVC, 24fps, silent, +faststart."""
+    """Converts input video/APNG/WebP to exact 4IFIR/Latitude video icon standard: 256x256 HEVC, 30fps, silent, +faststart."""
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     out_thumb.parent.mkdir(parents=True, exist_ok=True)
+    effective_src = _prepare_animated_image_if_needed(src_vid)
 
-    crop_filter = "crop=min(iw\\,ih):min(iw\\,ih),scale=256:256:flags=fast_bilinear"
+    crop_filter = "crop=min(iw\\,ih):min(iw\\,ih),scale=256:256:flags=lanczos"
     cmd = [
         "ffmpeg", "-y", "-nostdin",
         "-threads", "2",
-        "-ss", "0",
+        "-i", str(effective_src),
         "-t", str(max(1.0, dur_sec)),
-        "-i", str(src_vid),
         "-vf", crop_filter,
-        "-r", "24",
+        "-r", "30",
         "-pix_fmt", "yuv420p",
         "-an",
         "-c:v", "libx265",
-        "-preset", "ultrafast",
-        "-crf", "26",
+        "-preset", "fast",
+        "-crf", "22",
         "-tag:v", "hvc1",
         "-movflags", "+faststart",
         str(out_mp4)
     ]
-    subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=60)
+    try:
+        subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=60)
+    finally:
+        if effective_src != src_vid:
+            effective_src.unlink(missing_ok=True)
 
-    # Extract 256x256 thumbnail
+    if not out_mp4.exists() or out_mp4.stat().st_size < 4096:
+        raise RuntimeError("FFmpeg создал пустой файл видеоиконки.")
+
     cmd_thumb = [
         "ffmpeg", "-y", "-nostdin",
         "-threads", "1",
-        "-ss", "0.5",
+        "-ss", "0.3",
         "-i", str(out_mp4),
         "-vframes", "1",
         "-f", "image2",
@@ -296,24 +372,21 @@ def transcode_to_switch_icon(src_vid: Path, out_mp4: Path, out_thumb: Path, dur_
         pass
     return out_mp4.exists()
 
-def transcode_to_switch_720p(src_vid: Path, out_mp4: Path, out_thumb: Path, codec: str = "h264") -> bool:
-    """Converts input video to Switch 720p 30fps H.264 or HEVC (+faststart) and extracts thumbnail."""
+def transcode_to_switch_720p(src_vid: Path, out_mp4: Path, out_thumb: Path, codec: str = "hevc") -> bool:
+    """Converts input video/APNG/WebP to Switch 720p 30fps HEVC or H.264 (+faststart) and extracts thumbnail."""
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     out_thumb.parent.mkdir(parents=True, exist_ok=True)
+    effective_src = _prepare_animated_image_if_needed(src_vid)
 
     is_hevc = (codec.lower() in ("hevc", "h265"))
 
-    # Optimized for cloud containers (Render CPU quota):
-    # -threads 2 prevents CFS quota exhaustion & thread contention
-    # flags=fast_bilinear avoids heavy floating-point software scaling
-    # -crf 23 eliminates two-pass VBV buffer lookahead overhead
+    vf_filter = "scale=1280:720:force_original_aspect_ratio=increase:flags=lanczos,crop=1280:720"
     cmd_ffmpeg = [
         "ffmpeg", "-y", "-nostdin",
         "-threads", "2",
-        "-ss", "0",
+        "-i", str(effective_src),
         "-t", "30",
-        "-i", str(src_vid),
-        "-vf", "scale=1280:720:force_original_aspect_ratio=decrease:flags=fast_bilinear,pad=1280:720:(ow-iw)/2:(oh-ih)/2:black",
+        "-vf", vf_filter,
         "-threads", "2",
         "-r", "30",
         "-pix_fmt", "yuv420p",
@@ -326,10 +399,12 @@ def transcode_to_switch_720p(src_vid: Path, out_mp4: Path, out_thumb: Path, code
     if is_hevc:
         cmd_ffmpeg.extend([
             "-c:v", "libx265",
-            "-preset", "ultrafast",
+            "-preset", "fast",
             "-tune", "fastdecode",
             "-x265-params", "fast-intra=1:no-info=1:no-open-gop=1:scenecut=0:pools=2:frame-threads=2",
-            "-crf", "26",
+            "-crf", "23",
+            "-maxrate", "2400k",
+            "-bufsize", "4800k",
             "-tag:v", "hvc1",
             str(out_mp4)
         ])
@@ -349,23 +424,33 @@ def transcode_to_switch_720p(src_vid: Path, out_mp4: Path, out_thumb: Path, code
     try:
         subprocess.run(cmd_ffmpeg, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=300)
     except subprocess.TimeoutExpired:
+        if effective_src != src_vid:
+            effective_src.unlink(missing_ok=True)
         if is_hevc:
             print("[!] HEVC timed out on cloud CPU, auto-falling back to H.264 ultrafast...")
             return transcode_to_switch_720p(src_vid, out_mp4, out_thumb, codec="h264")
         raise RuntimeError("Конвертация FFmpeg превысила лимит времени (300с). Ролик слишком длинный или повреждён.")
     except subprocess.CalledProcessError as e:
+        if effective_src != src_vid:
+            effective_src.unlink(missing_ok=True)
         if is_hevc:
             return transcode_to_switch_720p(src_vid, out_mp4, out_thumb, codec="h264")
         err = e.stderr.decode("utf-8", errors="ignore") if e.stderr else str(e)
         raise RuntimeError(f"FFmpeg ошибка: {err[-250:].strip()}")
+    finally:
+        if effective_src != src_vid:
+            effective_src.unlink(missing_ok=True)
+
+    if not out_mp4.exists() or out_mp4.stat().st_size < 4096:
+        raise RuntimeError("FFmpeg создал пустой выходной файл (не удалось декодировать кадры).")
 
     cmd_thumb = [
         "ffmpeg", "-y", "-nostdin",
         "-threads", "1",
-        "-ss", "1",
+        "-ss", "0.4",
         "-i", str(out_mp4),
         "-vframes", "1",
-        "-vf", "scale=640:360:force_original_aspect_ratio=decrease:flags=fast_bilinear,pad=640:360:(ow-iw)/2:(oh-ih)/2:black",
+        "-vf", "scale=640:360:force_original_aspect_ratio=increase,crop=640:360",
         "-f", "image2",
         str(out_thumb)
     ]
@@ -446,29 +531,31 @@ def get_gdrive_auth(category: str = "standard") -> Tuple[Optional[str], Optional
         )
     return access_tok, folder_id
 
+def _get_active_github_token() -> str:
+    env_tok = os.getenv("GITHUB_TOKEN", "").strip()
+    if env_tok:
+        return env_tok
+    gh_tok, _ = GitHubPublisher.get_stored_credentials()
+    if gh_tok:
+        return gh_tok.strip()
+    return (GITHUB_TOKEN or "").strip()
+
+
 def fetch_remote_catalog_json(catalog_rel: Path, branch: str) -> Optional[dict]:
-    """Fetches freshest catalog directly from GitHub REST API to ensure atomic updates across branches."""
-    gh_token, _ = GitHubPublisher.get_stored_credentials()
-    if not gh_token:
-        gh_token = os.getenv("GITHUB_TOKEN") or GITHUB_TOKEN
-    if not gh_token:
-        return None
+    """
+    Скачивает актуальный каталог напрямую с raw.githubusercontent.com (без ограничения 1 МБ GitHub Contents API).
+    """
     repo_name = GITHUB_REPO or GitHubPublisher.get_repo_name()
     rel_str = str(catalog_rel).replace("\\", "/")
-    headers = {
-        "Authorization": f"Bearer {gh_token}",
-        "Accept": "application/vnd.github.v3+json",
-        "User-Agent": "H3H-Background-Uploader-Bot"
-    }
-    url = f"https://api.github.com/repos/{repo_name}/contents/{rel_str}?ref={branch}"
+    url = f"https://raw.githubusercontent.com/{repo_name}/{branch}/{rel_str}?t={int(time.time())}"
     try:
-        req = urllib.request.Request(url, headers=headers)
-        with urllib.request.urlopen(req, timeout=12) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            raw_bytes = base64.b64decode(data.get("content", ""))
-            return json.loads(raw_bytes.decode("utf-8"))
+        req = urllib.request.Request(url, headers={"User-Agent": "H3H-Background-Uploader-Bot/1.5"})
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            return json.loads(resp.read().decode("utf-8"))
     except Exception as e:
+        print(f"[!] Warning fetching remote catalog {url}: {e}")
         return None
+
 
 def append_variant_to_catalog(
     catalog_rel: Path,
@@ -480,7 +567,7 @@ def append_variant_to_catalog(
     direct_url: str,
     preview_url: str,
     file_size: int,
-    codec: str = "h264",
+    codec: str = "hevc",
     branch: Optional[str] = None,
     has_icon: bool = False,
     icon_url: str = "",
@@ -514,7 +601,7 @@ def append_variant_to_catalog(
 
     var_id = f"var-{uuid.uuid4().hex[:8]}"
     author_tag = f"@{author}" if author and not author.startswith("@") else (author or "@Community")
-    style_label = "4IFIR Dynamic Pack" if (direct_url and has_icon) else ("4IFIR Video Icon" if has_icon else ("Community Animated" if category == "standard" else "After Dark (18+)"))
+    style_label = "4IFIR Dynamic Pack" if (direct_url and has_icon) else ("4IFIR Video Icon" if has_icon else ("Community HEVC" if category == "standard" else "After Dark (18+)"))
     new_var = {
         "id": var_id,
         "name": variant_name,
@@ -542,22 +629,94 @@ def append_variant_to_catalog(
         new_var["iconHeight"] = 256
     game_entry["variants"].append(new_var)
 
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     cat_data["totalGames"] = len(games_list)
     cat_data["totalVariants"] = sum(len(g.get("variants", [])) for g in games_list)
-    cat_data["lastUpdated"] = datetime.now(timezone.utc).isoformat()
+    cat_data["updatedAt"] = now_iso
+    cat_data["lastUpdated"] = now_iso
 
     target_catalog_path.write_text(json.dumps(cat_data, indent=2, ensure_ascii=False), encoding="utf-8")
     return new_var
 
+
+def _gh_api_json(url: str, token: str, method: str = "GET", payload: Optional[dict] = None, timeout: int = 45) -> dict:
+    import requests
+    headers = {
+        "Authorization": f"token {token}",
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "H3H-Background-Uploader-Bot/1.5",
+    }
+    r = requests.request(method, url, headers=headers, json=payload, timeout=timeout)
+    if r.status_code >= 400:
+        raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
+    return r.json()
+
+
+def _commit_files_git_data_api(repo_name: str, branch: str, files_map: Dict[str, bytes], commit_msg: str, token: str) -> str:
+    """
+    Атомарно коммитит произвольный набор файлов (включая >1 МБ и бинарный .gz)
+    через GitHub Git Data API (Blobs -> Tree -> Commit -> Ref) за 1 коммит.
+    """
+    base_api = f"https://api.github.com/repos/{repo_name}"
+    ref_data = _gh_api_json(f"{base_api}/git/ref/heads/{branch}", token)
+    parent_sha = ref_data["object"]["sha"]
+    parent_commit = _gh_api_json(f"{base_api}/git/commits/{parent_sha}", token)
+    base_tree_sha = parent_commit["tree"]["sha"]
+
+    tree_entries = []
+    for rel_path, content_bytes in files_map.items():
+        blob = _gh_api_json(
+            f"{base_api}/git/blobs",
+            token,
+            method="POST",
+            payload={
+                "content": base64.b64encode(content_bytes).decode("ascii"),
+                "encoding": "base64",
+            },
+            timeout=90,
+        )
+        tree_entries.append({
+            "path": rel_path.replace("\\", "/"),
+            "mode": "100644",
+            "type": "blob",
+            "sha": blob["sha"],
+        })
+
+    new_tree = _gh_api_json(
+        f"{base_api}/git/trees",
+        token,
+        method="POST",
+        payload={"base_tree": base_tree_sha, "tree": tree_entries},
+    )
+    msg = commit_msg if "[skip render]" in commit_msg else f"{commit_msg} [skip render] [skip ci]"
+    new_commit = _gh_api_json(
+        f"{base_api}/git/commits",
+        token,
+        method="POST",
+        payload={"message": msg, "tree": new_tree["sha"], "parents": [parent_sha]},
+    )
+    _gh_api_json(
+        f"{base_api}/git/refs/heads/{branch}",
+        token,
+        method="PATCH",
+        payload={"sha": new_commit["sha"], "force": False},
+    )
+    return new_commit["sha"]
+
+
 def push_catalog_to_github(catalog_rel: Path, commit_msg: str, branch: Optional[str] = None) -> bool:
-    """Commits catalog changes and pushes to GitHub branch via GitHub REST API (rock-solid on Render/containers)."""
+    """
+    Пересобирает компактные турбо-индексы (.min.json и .min.json.gz) и атомарно пушит
+    сразу все 3 файла через GitHub Git Data API (работает для файлов > 1 МБ без git CLI).
+    """
+    import gzip
+    from scripts.build_min_catalog import minify_catalog_dict
+
     push_catalog_to_github.last_error = ""
-    gh_token, _ = GitHubPublisher.get_stored_credentials()
+    gh_token = _get_active_github_token()
     if not gh_token:
-        gh_token = os.getenv("GITHUB_TOKEN") or GITHUB_TOKEN
-    if not gh_token:
-        push_catalog_to_github.last_error = "Отсутствует GITHUB_TOKEN"
-        print(f"[!] No GitHub token available for pushing to remote.")
+        push_catalog_to_github.last_error = "Отсутствует GITHUB_TOKEN (пропишите его в Environment на Render)"
+        print("[!] No GitHub token available for pushing to remote.")
         return False
 
     target_branch = branch or GITHUB_BRANCH or "main"
@@ -565,68 +724,40 @@ def push_catalog_to_github(catalog_rel: Path, commit_msg: str, branch: Optional[
     catalog_path = PROJECT_ROOT / catalog_rel
 
     if not catalog_path.exists():
-        print(f"[!] Catalog file does not exist: {catalog_path}")
+        push_catalog_to_github.last_error = f"Файл не найден: {catalog_path}"
         return False
 
-    headers = {
-        "Authorization": f"Bearer {gh_token}",
-        "Accept": "application/vnd.github.v3+json",
-        "User-Agent": "H3H-Background-Uploader-Bot"
-    }
-
-    rel_str = str(catalog_rel).replace("\\", "/")
-
-    # Primary: Push via GitHub REST API (Works everywhere without git binary, user email, or detached HEAD)
     try:
-        content_url = f"https://api.github.com/repos/{repo_name}/contents/{rel_str}?ref={target_branch}"
-        req_get = urllib.request.Request(content_url, headers=headers)
-        file_sha = None
-        try:
-            with urllib.request.urlopen(req_get, timeout=15) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                file_sha = data.get("sha")
-        except urllib.error.HTTPError as e:
-            if e.code != 404:
-                print(f"[!] Warning checking file sha: {e}")
-
         raw_bytes = catalog_path.read_bytes()
-        b64_content = base64.b64encode(raw_bytes).decode("ascii")
+        raw_data = json.loads(raw_bytes.decode("utf-8"))
+        min_payload = json.dumps(minify_catalog_dict(raw_data), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        gz_payload = gzip.compress(min_payload, compresslevel=9)
 
-        put_payload = {
-            "message": commit_msg if "[skip render]" in commit_msg else f"{commit_msg} [skip render] [skip ci]",
-            "content": b64_content,
-            "branch": target_branch
+        rel_str = str(catalog_rel).replace("\\", "/")
+        stem_rel = rel_str[:-5] if rel_str.endswith(".json") else rel_str
+        min_rel = f"{stem_rel}.min.json"
+        gz_rel = f"{stem_rel}.min.json.gz"
+
+        (PROJECT_ROOT / min_rel).write_bytes(min_payload)
+        (PROJECT_ROOT / gz_rel).write_bytes(gz_payload)
+
+        files_map = {
+            rel_str: raw_bytes,
+            min_rel: min_payload,
+            gz_rel: gz_payload,
         }
-        if file_sha:
-            put_payload["sha"] = file_sha
 
-        put_url = f"https://api.github.com/repos/{repo_name}/contents/{rel_str}"
-        req_put = urllib.request.Request(
-            put_url,
-            data=json.dumps(put_payload).encode("utf-8"),
-            headers={**headers, "Content-Type": "application/json"},
-            method="PUT"
-        )
-        with urllib.request.urlopen(req_put, timeout=20) as resp:
-            put_res = json.loads(resp.read().decode("utf-8"))
-            commit_sha = put_res.get("commit", {}).get("sha", "")
-            print(f"[+] Successfully pushed {rel_str} to GitHub ({target_branch}) via REST API! Commit: {commit_sha[:8]}")
+        branches_to_push = [target_branch]
+        if target_branch != "main":
+            branches_to_push.append("main")
 
+        for br in branches_to_push:
+            sha = _commit_files_git_data_api(repo_name, br, files_map, commit_msg, gh_token)
+            print(f"[+] Pushed {rel_str} + .min.json + .min.json.gz to {br} (commit {sha[:8]})")
         return True
     except Exception as e:
-        print(f"[!] GitHub API push error: {e}")
-
-    # Fallback to local git CLI if API failed
-    try:
-        repo_url = f"https://x-access-token:{gh_token}@github.com/{repo_name}.git"
-        subprocess.run(["git", "-C", str(PROJECT_ROOT), "config", "user.name", "H3H Uploader Bot"], check=False)
-        subprocess.run(["git", "-C", str(PROJECT_ROOT), "config", "user.email", "bot@h3h-backgrounds.local"], check=False)
-        subprocess.run(["git", "-C", str(PROJECT_ROOT), "add", str(catalog_rel)], check=True)
-        subprocess.run(["git", "-C", str(PROJECT_ROOT), "commit", "-m", commit_msg], check=True)
-        subprocess.run(["git", "-C", str(PROJECT_ROOT), "push", repo_url, f"HEAD:{target_branch}"], check=True)
-        return True
-    except Exception as e2:
-        print(f"[!] Git CLI fallback error: {e2}")
+        push_catalog_to_github.last_error = str(e)
+        print(f"[!] GitHub Git Data API push error: {e}")
         return False
 
 # ----------------- Commands -----------------
@@ -743,19 +874,38 @@ def get_catalog_stats() -> dict:
 
 @bot.message_handler(commands=["status", "ping"])
 def handle_status(message: types.Message):
-    storage_status = "✅ GitHub Releases (H3H-Media-Storage)" if GITHUB_TOKEN else "❌ GitHub токен не задан"
+    import requests
+    gh_tok = _get_active_github_token()
+    if not gh_tok:
+        storage_status = "❌ GITHUB_TOKEN не задан (добавьте в Environment на Render)"
+    else:
+        try:
+            r = requests.get(
+                "https://api.github.com/user",
+                headers={"Authorization": f"token {gh_tok}", "User-Agent": "H3H-Bot"},
+                timeout=10,
+            )
+            if r.status_code == 200:
+                login = r.json().get("login", "OK")
+                rem = r.headers.get("X-RateLimit-Remaining", "?")
+                storage_status = f"✅ GitHub Releases (@{login} • лимит {rem}/5000)"
+            else:
+                storage_status = f"❌ Токен GitHub отклонён (HTTP {r.status_code})"
+        except Exception as e:
+            storage_status = f"⚠️ Нет связи с GitHub API: {str(e)[:80]}"
 
     stats = get_catalog_stats()
     bot.reply_to(
         message,
         f"🤖 <b>H3H Uploader Bot Status</b>\n\n"
-        f"• <b>Версия:</b> v1.4.0-github-storage\n"
+        f"• <b>Версия:</b> v1.5.0-hevc-github\n"
         f"• <b>Хранилище:</b> {storage_status}\n"
+        f"• <b>Кодек по умолчанию:</b> ⚡ HEVC (H.265 для Latitude) + APNG/WebP\n"
         f"• <b>Каталог H3H:</b> {stats['std_games']} игр ({stats['std_vars']} видеофонов)\n"
         f"• <b>Видеоиконки 4IFIR:</b> {stats['std_icons']} иконок ({stats['std_icon_games']} тайтлов)\n"
         f"• <b>Каталог After Dark:</b> {stats['ad_games']} игр ({stats['ad_vars']} видеофонов)\n"
         f"• <b>База поиска Title ID:</b> {stats['resolver_db']} игр (Switch + Homebrew)\n\n"
-        f"<i>Сервер работает 24/7 в облаке. Можете отправлять видеофайлы!</i>\n\n"
+        f"<i>Принимает MP4, WEBM, MOV, MKV, GIF, анимированные WebP и APNG (со SteamGridDB)!</i>\n\n"
         f"💡 <i>Список всех тайтлов с видеоиконками:</i> /icons",
         parse_mode="HTML"
     )
@@ -960,10 +1110,10 @@ def handle_file_upload(message: types.Message):
         handle_zip_upload(message, file_id, file_name)
         return
 
-    # Check video extension
-    valid_vid_exts = [".mp4", ".webm", ".mov", ".mkv", ".gif"]
+    # Check video / animated image extension (включая APNG и анимированный WebP со SteamGridDB)
+    valid_vid_exts = [".mp4", ".webm", ".mov", ".mkv", ".gif", ".webp", ".png"]
     if ext not in valid_vid_exts:
-        bot.reply_to(message, "⚠️ Поддерживаются форматы: MP4, WEBM, MOV, MKV, GIF, а также ZIP архивы.")
+        bot.reply_to(message, "⚠️ Поддерживаются форматы: MP4, WEBM, MOV, MKV, GIF, анимированный WebP/APNG, а также ZIP архивы.")
         return
 
     print(f"[*] [TG UPLOAD] Receiving {file_name} from @{u_name} ({chat_id})...")
@@ -1159,7 +1309,7 @@ def handle_zip_upload(message: types.Message, file_id: str, file_name: str):
         bot.edit_message_text(f"❌ Ошибка распаковки ZIP: {e}", chat_id=chat_id, message_id=status_msg.message_id)
         return
 
-    valid_vid_exts = {".mp4", ".webm", ".mov", ".mkv", ".gif"}
+    valid_vid_exts = {".mp4", ".webm", ".mov", ".mkv", ".gif", ".webp", ".png"}
     extracted_videos = []
     for p in zip_dir.rglob("*"):
         if p.is_file() and p.suffix.lower() in valid_vid_exts and not p.name.startswith("."):
@@ -1167,7 +1317,7 @@ def handle_zip_upload(message: types.Message, file_id: str, file_name: str):
 
     if not extracted_videos:
         bot.edit_message_text(
-            "⚠️ <b>В архиве не найдено видеофайлов</b> (поддерживаются MP4, WEBM, MOV, MKV, GIF).",
+            "⚠️ <b>В архиве не найдено видеофайлов</b> (поддерживаются MP4, WEBM, MOV, MKV, GIF, WebP, APNG).",
             chat_id=chat_id,
             message_id=status_msg.message_id
         )
@@ -1469,8 +1619,8 @@ def handle_variant_name_input(message: types.Message):
 def prompt_publish_confirmation(chat_id: int, edit_msg_id: Optional[int] = None):
     sess = get_session(chat_id)
     cat_label = "Обычный каталог" if sess["category"] == "standard" else "🌸 After Dark (18+)"
-    codec = sess.get("codec", "h264")
-    codec_label = "🎬 H.264 (Стандарт)" if codec == "h264" else "⚡ HEVC / H.265 (High-Efficiency)"
+    codec = sess.get("codec", "hevc")
+    codec_label = "🎬 H.264 (Стандарт)" if codec == "h264" else "⚡ HEVC / H.265 (Latitude Ready)"
     is_pre = sess.get("is_preencoded", False)
     direct_pt = sess.get("direct_passthrough", False)
 
@@ -1518,7 +1668,7 @@ def prompt_publish_confirmation(chat_id: int, edit_msg_id: Optional[int] = None)
         f"{mode_desc}"
         f"👤 <b>Автор:</b> @{sess['author']}\n\n"
         f"{mode_hint}"
-        "Нажмите <b>Запустить публикацию</b>, чтобы отправить фон на Google Диск и добавить на GitHub!"
+        "Нажмите <b>Запустить публикацию</b>, чтобы загрузить фон в GitHub Releases и обновить каталог!"
     )
 
     if edit_msg_id:
@@ -1596,7 +1746,7 @@ def _do_single_publish_async(chat_id: int, message_id: int, sess: dict):
             reset_session(chat_id)
             return
 
-        codec = sess.get("codec", "h264")
+        codec = sess.get("codec", "hevc")
         codec_name = "HEVC (H.265)" if codec == "hevc" else "H.264"
         direct_pt = sess.get("direct_passthrough", False)
 
@@ -1669,10 +1819,11 @@ def _do_single_publish_async(chat_id: int, message_id: int, sess: dict):
                 message_id=message_id,
                 parse_mode="HTML"
             )
+            gh_tok = _get_active_github_token()
             upload_res = GitHubMediaStorage.upload_file(
                 file_path=out_mp4,
                 bucket=storage_bucket,
-                token=GITHUB_TOKEN,
+                token=gh_tok,
                 generate_preview=True
             )
             direct_url = upload_res.get("directUrl", "")
@@ -1687,10 +1838,11 @@ def _do_single_publish_async(chat_id: int, message_id: int, sess: dict):
                 message_id=message_id,
                 parse_mode="HTML"
             )
+            gh_tok = _get_active_github_token()
             i_upload_res = GitHubMediaStorage.upload_file(
                 file_path=out_icon_mp4,
                 bucket="icons",
-                token=GITHUB_TOKEN,
+                token=gh_tok,
                 generate_preview=False
             )
             icon_direct_url = i_upload_res.get("directUrl", "")
@@ -1879,7 +2031,7 @@ def process_batch_upload(chat_id: int, msg_id: int, items: List[Dict[str, Any]],
             upload_res = GitHubMediaStorage.upload_file(
                 file_path=out_mp4,
                 bucket=storage_bucket,
-                token=GITHUB_TOKEN,
+                token=_get_active_github_token(),
                 generate_preview=True
             )
 

@@ -84,9 +84,16 @@ class GitHubMediaStorage:
         matching.sort(key=lambda x: x[0])
         if matching:
             last_num, last_rel = matching[-1]
-            # В объекте релиза assets содержит массив (или считаем через API)
-            assets_count = len(last_rel.get("assets", []))
-            if assets_count < cls.MAX_ASSETS_PER_RELEASE:
+            # Точная проверка заполненности: проверяем 9-ю страницу по 100 ассетов (801..900)
+            # Если на ней меньше 100 элементов, в релизе точно < 900 файлов (экономия API-запросов)
+            rid = last_rel["id"]
+            r_page = requests.get(
+                f"https://api.github.com/repos/{cls.STORAGE_FULL}/releases/{rid}/assets",
+                headers=headers,
+                params={"per_page": 100, "page": cls.MAX_ASSETS_PER_RELEASE // 100},
+                timeout=20,
+            )
+            if r_page.status_code == 200 and len(r_page.json()) < 100:
                 return last_rel
             next_num = last_num + 1
         else:
