@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T20:37:03Z",
+  "updatedAt": "2026-12-21T20:47:22Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -41012,7 +41012,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01001D200BCC4000_Forager.mp4"
+          "notes": "SteamGridDB Animated Grid: 01001D200BCC4000_Forager.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_3f634321c7c8acb4.mp4",
+          "iconSizeBytes": 140204,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -41021,6 +41027,30 @@
       "title": "Cursed to Golf [NSZ][RUS/Multi10]",
       "publisher": "Thunderful",
       "variants": [
+        {
+          "id": "sgdb_d652d64791",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_39b8aadd45d8ed76.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_39b8aadd45d8ed76.jpg",
+          "sizeBytes": 576399,
+          "sha256": "39B8AADD45D8ED76D9712502318FC71C5921F4BDF4065646C46288F5D77A1E5C",
+          "durationSec": 2.3,
+          "author": "SGDB/cosminnicu",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (3596КБ -> 562КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_b7472a611cbf4822.mp4",
+          "iconSizeBytes": 80808,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1T1ty3tU",
           "name": "Cursed to Golf",
@@ -41046,6 +41076,30 @@
       "title": "DreadOut 2 (Dread Out II) [NSP][RUS/Multi8]",
       "publisher": "Digerati",
       "variants": [
+        {
+          "id": "sgdb_741e94c17f",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_7e2b985969bbe303.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_7e2b985969bbe303.jpg",
+          "sizeBytes": 1147905,
+          "sha256": "7E2B985969BBE30302DE312D46851C68B11384193F01AA232642B7C60AF369C4",
+          "durationSec": 4.0,
+          "author": "SGDB/Strawble",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (2117КБ -> 1121КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_591dd3324381ed0e.mp4",
+          "iconSizeBytes": 63189,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1LM9_Uh0",
           "name": "DreadOut 2",
@@ -41087,7 +41141,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01001D3003FDE000_Indivisible___2.mp4"
+          "notes": "SteamGridDB Animated Grid: 01001D3003FDE000_Indivisible___2.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_303c01c1303eb96b.mp4",
+          "iconSizeBytes": 257952,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -41185,7 +41245,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 010022E013A1A000_Hoa.mp4"
+          "notes": "SteamGridDB Animated Grid: 010022E013A1A000_Hoa.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_9692759498973167.mp4",
+          "iconSizeBytes": 68798,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -41253,7 +41319,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100634008266000_YIIK_a_PostModern_RPG.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100634008266000_YIIK_a_PostModern_RPG.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_38356c31d0991cef.mp4",
+          "iconSizeBytes": 34087,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -41278,7 +41350,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01008C9012F4A000_When_the_Past_was_Around.mp4"
+          "notes": "SteamGridDB Animated Grid: 01008C9012F4A000_When_the_Past_was_Around.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_2a600666d272aeb2.mp4",
+          "iconSizeBytes": 65824,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -41303,7 +41381,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100327005C94000_Kentucky_Route_Zero.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100327005C94000_Kentucky_Route_Zero.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_76f2507ca3df3489.mp4",
+          "iconSizeBytes": 15696,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -41328,7 +41412,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100A3F00C536000_Kill_la_Kill_If.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100A3F00C536000_Kill_la_Kill_If.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_5728752685cda7f5.mp4",
+          "iconSizeBytes": 88385,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -41337,6 +41427,24 @@
       "title": "Tiny Thor [NSZ][RUS (Mod.)/ENG]",
       "publisher": "Gameforge 4D",
       "variants": [
+        {
+          "id": "sgdb_808c78e2ca",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_67ff1351d2760c3f.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_67ff1351d2760c3f.jpg",
+          "sizeBytes": 3598139,
+          "sha256": "67FF1351D2760C3F211C98A3564C68C3995BD3552A34D66B01925C96DDA62FE4",
+          "durationSec": 11.17,
+          "author": "SGDB/ABH20",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (28192КБ -> 3513КБ)"
+        },
         {
           "id": "var-1sMZxpvi",
           "name": "Tiny Thor",
@@ -41378,7 +41486,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01004C701479C000_The_Darkest_Tales.mp4"
+          "notes": "SteamGridDB Animated Grid: 01004C701479C000_The_Darkest_Tales.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_6dfcdcbdf99a4a99.mp4",
+          "iconSizeBytes": 82109,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -41387,6 +41501,30 @@
       "title": "Touhou Mystia's Izakaya [NSZ][ENG]",
       "publisher": "Two Color Purple Butterfly",
       "variants": [
+        {
+          "id": "sgdb_09dfa0c942",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_fa918f784416dc24.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_fa918f784416dc24.jpg",
+          "sizeBytes": 926926,
+          "sha256": "FA918F784416DC245418FD5B88F80311D3409165E2836293E0F066CE8133C1E9",
+          "durationSec": 4.5,
+          "author": "SGDB/yor42",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (26392КБ -> 905КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_a59badf521a740e3.mp4",
+          "iconSizeBytes": 37098,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1Nml3seb",
           "name": "Touhou Mystia's Izakaya",
@@ -41413,6 +41551,48 @@
       "publisher": "Greenheart Games",
       "variants": [
         {
+          "id": "sgdb_3b8ad9ca82",
+          "name": "SteamGridDB WideGrid #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_da0c78a71df54ea3.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_da0c78a71df54ea3.jpg",
+          "sizeBytes": 112583,
+          "sha256": "DA0C78A71DF54EA3B4BFCBE646ACC46EF82536DDCCD731CF1D8E4E35CDB28EB8",
+          "durationSec": 1.97,
+          "author": "SGDB/Nosebeggar",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (2251КБ -> 109КБ)"
+        },
+        {
+          "id": "sgdb_88598ead16",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_13abfabb178279ef.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_13abfabb178279ef.jpg",
+          "sizeBytes": 68499,
+          "sha256": "13ABFABB178279EF06D8A572E61B4FCD6E5DBF69B2B8DEBE3E5FAF15141F4339",
+          "durationSec": 1.97,
+          "author": "SGDB/Nosebeggar",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (5634КБ -> 66КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_501ef25711f65898.mp4",
+          "iconSizeBytes": 24795,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
           "id": "var-1PAC6uBD",
           "name": "Game Dev Tycoon",
           "style": "Animated Art",
@@ -41437,6 +41617,48 @@
       "title": "PayDay 2 [NSP][RUS]",
       "publisher": "Unknown",
       "variants": [
+        {
+          "id": "sgdb_a5c239c7ed",
+          "name": "SteamGridDB Hero #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_dc703a72fd57495e.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_dc703a72fd57495e.jpg",
+          "sizeBytes": 334046,
+          "sha256": "DC703A72FD57495EC104D0C0F9FB32C998CC72B595C653C24C6FCB68C5B6943E",
+          "durationSec": 0.8,
+          "author": "SGDB/CPAPI",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (1386КБ -> 326КБ)"
+        },
+        {
+          "id": "sgdb_75582d279f",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_8c8593e8c411594f.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_8c8593e8c411594f.jpg",
+          "sizeBytes": 2956189,
+          "sha256": "8C8593E8C411594FEACC4B400AB7020EBE5BB55032967340036DD11606A90C5E",
+          "durationSec": 9.0,
+          "author": "SGDB/PutoJooj",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (37414КБ -> 2886КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_e4e3b3cf892180c3.mp4",
+          "iconSizeBytes": 31383,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-10rfHXJc",
           "name": "PayDay 2",
@@ -41478,7 +41700,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 010097D006DEA000_Pikuniku.mp4"
+          "notes": "SteamGridDB Animated Grid: 010097D006DEA000_Pikuniku.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_8e1f3ebbf6e7ed4a.mp4",
+          "iconSizeBytes": 58932,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -41487,6 +41715,48 @@
       "title": "What Remains of Edith Finch [NSP][RUS/Multi10]",
       "publisher": "Annapurna Interactive",
       "variants": [
+        {
+          "id": "sgdb_c8e23111e8",
+          "name": "SteamGridDB WideGrid #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_a095583339f164fb.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_a095583339f164fb.jpg",
+          "sizeBytes": 2755099,
+          "sha256": "A095583339F164FB8A08E20B5EF6690A075105585B2C990FD14EAEEC1D8BCAA8",
+          "durationSec": 20.0,
+          "author": "SGDB/Holake",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (12141КБ -> 2690КБ)"
+        },
+        {
+          "id": "sgdb_166d6c2c2f",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_43525bee2218c96a.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_43525bee2218c96a.jpg",
+          "sizeBytes": 3528133,
+          "sha256": "43525BEE2218C96A597D0B598D696A2055326216FBC42BF43669D894396BEE7E",
+          "durationSec": 20.0,
+          "author": "SGDB/BaturaET",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (21497КБ -> 3445КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_4109fde776cad39e.mp4",
+          "iconSizeBytes": 62013,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1clRFbM9",
           "name": "What Remains of Edith Finch",
@@ -41528,7 +41798,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 010040700E8FC000_Florence.mp4"
+          "notes": "SteamGridDB Animated Grid: 010040700E8FC000_Florence.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_f98f1cf2c0dfbeb8.mp4",
+          "iconSizeBytes": 48797,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -41537,6 +41813,24 @@
       "title": "Chrono Cross The Radical Dreamers edition [NSZ][RUS (Mod.)/ENG]",
       "publisher": "Square Enix",
       "variants": [
+        {
+          "id": "sgdb_995b03c1e4",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_c89ce2df5d3b93e7.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_c89ce2df5d3b93e7.jpg",
+          "sizeBytes": 1136762,
+          "sha256": "C89CE2DF5D3B93E741B83A7239D2F11A39461E264C164BCB47D60B525D7CFD65",
+          "durationSec": 8.7,
+          "author": "SGDB/Kirbys_Dreamland",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (909КБ -> 1110КБ)"
+        },
         {
           "id": "var-1HGggDz5",
           "name": "Chrono Cross The Radical Dreamers",
@@ -41578,7 +41872,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100FDB0154E4000_Teenage_Mutant_Ninja_Turtles_the_Cowabun.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100FDB0154E4000_Teenage_Mutant_Ninja_Turtles_the_Cowabun.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_5c1e8db0dedadb6e.mp4",
+          "iconSizeBytes": 137778,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -41603,7 +41903,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01005640080B0000_Crimsonland.mp4"
+          "notes": "SteamGridDB Animated Grid: 01005640080B0000_Crimsonland.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_156a0bf16d3d34a3.mp4",
+          "iconSizeBytes": 19191,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -41628,7 +41934,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 010076B01196C000_Chronos_Before_the_Ashes.mp4"
+          "notes": "SteamGridDB Animated Grid: 010076B01196C000_Chronos_Before_the_Ashes.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_cd377a2446488394.mp4",
+          "iconSizeBytes": 235428,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -41710,6 +42022,42 @@
       "title": "Life is Strange: Double Exposure + 6 DLC [NSZ][RUS/Multi10]",
       "publisher": "Square Enix",
       "variants": [
+        {
+          "id": "sgdb_52fefd685a",
+          "name": "SteamGridDB Hero #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_0ddd4cef52d86940.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_0ddd4cef52d86940.jpg",
+          "sizeBytes": 240967,
+          "sha256": "0DDD4CEF52D869409A1D0F371A59636723E142768F69F836E0685598214D058E",
+          "durationSec": 1.47,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (1288КБ -> 235КБ)"
+        },
+        {
+          "id": "sgdb_be44a7dc79",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_676c55c05bebfb75.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_676c55c05bebfb75.jpg",
+          "sizeBytes": 604328,
+          "sha256": "676C55C05BEBFB75809CFF40782180A797E5D4F3E345A754C0FB7C7B049331AC",
+          "durationSec": 3.07,
+          "author": "SGDB/meaty",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (7874КБ -> 590КБ)"
+        },
         {
           "id": "var-1mkFQ5MW",
           "name": "Life is Strange: Double Exposure + 6",
@@ -41801,7 +42149,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100BBF011394000_Dicey_Dungeons.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100BBF011394000_Dicey_Dungeons.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_a4797c5d27454025.mp4",
+          "iconSizeBytes": 381504,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -41826,7 +42180,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100E2800C364000_Donut_County.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100E2800C364000_Donut_County.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_43481bd42e52cd04.mp4",
+          "iconSizeBytes": 37755,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -41835,6 +42195,24 @@
       "title": "The Hundred Line: Last Defense Academy [NSP][RUS (Mod.)/ENG]",
       "publisher": "Marvelous XSEED, Aniplex Inc.",
       "variants": [
+        {
+          "id": "sgdb_0a5eea1eaf",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_042b43d3b77cd5ff.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_042b43d3b77cd5ff.jpg",
+          "sizeBytes": 1436834,
+          "sha256": "042B43D3B77CD5FFE86AFB1309F3A2B942B8F39D592CA1A47894099559A973F2",
+          "durationSec": 5.03,
+          "author": "SGDB/krumcoction",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (1760КБ -> 1403КБ)"
+        },
         {
           "id": "var-120z1l38",
           "name": "The Hundred Line: Last Defense Academy",
@@ -41860,6 +42238,30 @@
       "title": "Atari 50 The Anniversary Celebration + 3 DLC [NSP][ENG]",
       "publisher": "Atari",
       "variants": [
+        {
+          "id": "sgdb_e6f9e5708b",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_09aae433447c95f4.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_09aae433447c95f4.jpg",
+          "sizeBytes": 2551568,
+          "sha256": "09AAE433447C95F4FCEA9B294BF51A287CEA3BA0C55D38D7FB52C8953E043C6D",
+          "durationSec": 14.47,
+          "author": "SGDB/Classic Shooter",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (7693КБ -> 2491КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_eae5eeab03169cc8.mp4",
+          "iconSizeBytes": 123068,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1wSQVxhY",
           "name": "Atari 50 The Anniversary Celebration + 3",
@@ -189168,6 +189570,6 @@
     }
   ],
   "totalGames": 5423,
-  "totalVariants": 7654,
-  "lastUpdated": "2026-12-21T20:37:03Z"
+  "totalVariants": 7669,
+  "lastUpdated": "2026-12-21T20:47:22Z"
 }
