@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T21:38:31Z",
+  "updatedAt": "2026-12-21T21:46:44Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -82484,7 +82484,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": true,
-          "notes": "Switch 720p 30fps H264 | 60 Seconds! Reatomized — 60 Seconds! Rea"
+          "notes": "Switch 720p 30fps H264 | 60 Seconds! Reatomized — 60 Seconds! Rea",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_0ae6ff61629d107c.mp4",
+          "iconSizeBytes": 275307,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -83535,6 +83541,48 @@
       "iconUrl": "https://raw.githubusercontent.com/Langegen/switch-game-collection/main/covers/0100A0800E9C4000.jpg",
       "variants": [
         {
+          "id": "sgdb_ccbf6ac7c2",
+          "name": "SteamGridDB Hero #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_9b7fdc5427604637.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_9b7fdc5427604637.jpg",
+          "sizeBytes": 2132719,
+          "sha256": "9B7FDC5427604637B3F86BC7D7418D5E109715E48F8D9C402E93FAB7DF66349F",
+          "durationSec": 20.0,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (49098КБ -> 2082КБ)"
+        },
+        {
+          "id": "sgdb_db398c5e38",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_9ab2b1077df1d8e6.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_9ab2b1077df1d8e6.jpg",
+          "sizeBytes": 6281889,
+          "sha256": "9AB2B1077DF1D8E61067139C8AED2BECE5E5C0C0B2E5F9227C4AF8370F2CB96F",
+          "durationSec": 20.0,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (42556КБ -> 6134КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_98300c781c8f115a.mp4",
+          "iconSizeBytes": 144161,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
           "id": "v_27d66ea3",
           "name": "The Witcher 3: Wild Hunt 7th Anniversary",
           "style": "Wallpaper Engine 60fps",
@@ -84052,7 +84100,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": true,
-          "notes": "Switch 720p 30fps H264 | Destroy All Humans! — Accolades Trailer"
+          "notes": "Switch 720p 30fps H264 | Destroy All Humans! — Accolades Trailer",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_a081c303d9171d8f.mp4",
+          "iconSizeBytes": 84186,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -191040,6 +191094,6 @@
     }
   ],
   "totalGames": 5423,
-  "totalVariants": 7723,
-  "lastUpdated": "2026-12-21T21:38:31Z"
+  "totalVariants": 7725,
+  "lastUpdated": "2026-12-21T21:46:44Z"
 }
