@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T18:07:29Z",
+  "updatedAt": "2026-12-21T18:13:04Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -12343,6 +12343,24 @@
       "title": "Alan Wake Remastered (Алан Уэйк) [RePack][NSP][RUS (Voice Mod.)]",
       "publisher": "Unknown",
       "variants": [
+        {
+          "id": "sgdb_943e544602",
+          "name": "SteamGridDB WideGrid #4",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_cf131c30b9a3ee1b.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_cf131c30b9a3ee1b.jpg",
+          "sizeBytes": 402275,
+          "sha256": "CF131C30B9A3EE1B49F030D52EEE3707C96E7B540A3DF105B07DA8EF2C439B7A",
+          "durationSec": 5.0,
+          "author": "SGDB/cosminnicu",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (1606КБ -> 392КБ)"
+        },
         {
           "id": "alan-wake",
           "name": "Alan Wake",
@@ -24918,6 +24936,24 @@
       "publisher": "Unknown",
       "variants": [
         {
+          "id": "sgdb_b8196b4ae3",
+          "name": "SteamGridDB Hero #4",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_51013cfcec4b8bf4.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_51013cfcec4b8bf4.jpg",
+          "sizeBytes": 5900701,
+          "sha256": "51013CFCEC4B8BF4E6E61BF57BF53D7B0D9133A5F2530EB8D7FA5CE40CB74997",
+          "durationSec": 20.0,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (47663КБ -> 5762КБ)"
+        },
+        {
           "id": "var-1HQIqzyX",
           "name": "The Outer Worlds + Peril on Gorgon, Murder on Eridanos",
           "style": "Animated Art",
@@ -25065,6 +25101,42 @@
       "title": "High On Life [NSP][RUS (Mod.)/ENG]",
       "publisher": "Unknown",
       "variants": [
+        {
+          "id": "sgdb_8b052e86ad",
+          "name": "SteamGridDB Hero #5",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_981500bdc2693b02.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_981500bdc2693b02.jpg",
+          "sizeBytes": 2553854,
+          "sha256": "981500BDC2693B022E168235DA4F78C28776D50E83C5C58EDA3283A7497C48FF",
+          "durationSec": 15.8,
+          "author": "SGDB/Classic Shooter",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (18956КБ -> 2493КБ)"
+        },
+        {
+          "id": "sgdb_b4c827d0c8",
+          "name": "SteamGridDB Hero #4",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_8fbb9bca0ac570f8.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_8fbb9bca0ac570f8.jpg",
+          "sizeBytes": 1568697,
+          "sha256": "8FBB9BCA0AC570F836458640CBC10B6228A3E0D13A44A7160DBC2FBFCAAAFACD",
+          "durationSec": 12.2,
+          "author": "SGDB/Classic Shooter",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (45925КБ -> 1531КБ)"
+        },
         {
           "id": "var-1qSi5fmL",
           "name": "High On Life",
@@ -26548,6 +26620,24 @@
       "title": "Resident Evil 6 (Обитель зла 6) [RePack][NSP][RUS (Voice Mod.)/Multi7]",
       "publisher": "Capcom",
       "variants": [
+        {
+          "id": "sgdb_c734046072",
+          "name": "SteamGridDB Hero #4",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_31c8734d86bd5736.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_31c8734d86bd5736.jpg",
+          "sizeBytes": 3012010,
+          "sha256": "31C8734D86BD5736782575B0E063DF39A3CA5CF799CB476FA95FF6E27F9EB053",
+          "durationSec": 10.67,
+          "author": "SGDB/BaturaET",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (29029КБ -> 2941КБ)"
+        },
         {
           "id": "var-1c4LaLim",
           "name": "Resident Evil 6",
@@ -29369,6 +29459,24 @@
       "title": "Rounds [NSZ][RUS/Multi8]",
       "publisher": "Landfall Games AB",
       "variants": [
+        {
+          "id": "sgdb_9e2d260e56",
+          "name": "SteamGridDB WideGrid #5",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_aee90bd8e619ae0d.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_aee90bd8e619ae0d.jpg",
+          "sizeBytes": 3588550,
+          "sha256": "AEE90BD8E619AE0D898AEBA8E78FD567A10C6E10F4CE1887B22327E324BCE59B",
+          "durationSec": 13.8,
+          "author": "SGDB/Lmaclittle",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (9062КБ -> 3504КБ)"
+        },
         {
           "id": "var-1XKaMN8h",
           "name": "Rounds",
@@ -32325,6 +32433,24 @@
       "publisher": "Unknown",
       "variants": [
         {
+          "id": "sgdb_3a3eafc401",
+          "name": "SteamGridDB Hero #4",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_2412f8c4e1966bce.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_2412f8c4e1966bce.jpg",
+          "sizeBytes": 4226684,
+          "sha256": "2412F8C4E1966BCE64C8FB0D6F8AC50BE569BD22F943982B1BFD69475C723103",
+          "durationSec": 20.0,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (41426КБ -> 4127КБ)"
+        },
+        {
           "id": "var-1H06GpDk",
           "name": "Bastion",
           "style": "Animated Art",
@@ -33211,6 +33337,24 @@
       "publisher": "Devolver Digital",
       "variants": [
         {
+          "id": "sgdb_39cb3fc31e",
+          "name": "SteamGridDB Hero #5",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_0b4f075d63b39c36.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_0b4f075d63b39c36.jpg",
+          "sizeBytes": 712443,
+          "sha256": "0B4F075D63B39C36A0475A55605C3AE5B06BED7C0438A9ABC154EC972A264BFB",
+          "durationSec": 1.73,
+          "author": "SGDB/StaticMachina",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (3930КБ -> 695КБ)"
+        },
+        {
           "id": "var-1SPNd74A",
           "name": "Ruiner",
           "style": "Animated Art",
@@ -33974,6 +34118,24 @@
       "title": "CrossCode + 3 DLC (Cross Code) [NSZ][ENG]",
       "publisher": "Deck 13",
       "variants": [
+        {
+          "id": "sgdb_a4d61acb31",
+          "name": "SteamGridDB Hero #4",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_1193bfdab2d61907.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_1193bfdab2d61907.jpg",
+          "sizeBytes": 98600,
+          "sha256": "1193BFDAB2D619073A9A2D4BED9D90DCB885B779EC80CD90800EB03E1E8C75C2",
+          "durationSec": 0.9,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (32КБ -> 96КБ)"
+        },
         {
           "id": "var-1zK6YZH8",
           "name": "CrossCode + 3",
@@ -46941,6 +47103,42 @@
       "iconUrl": "https://raw.githubusercontent.com/Langegen/switch-game-collection/main/covers/01008E200C5C2000.jpg",
       "variants": [
         {
+          "id": "sgdb_a52c39d218",
+          "name": "SteamGridDB Hero #6",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_df0f19e3aae4a5ba.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_df0f19e3aae4a5ba.jpg",
+          "sizeBytes": 6382894,
+          "sha256": "DF0F19E3AAE4A5BAE16136A2D631F9A97921F4E206DBCAFE0E288F87675D37C6",
+          "durationSec": 20.0,
+          "author": "SGDB/Ninja Brian",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (45305КБ -> 6233КБ)"
+        },
+        {
+          "id": "sgdb_9d360e016c",
+          "name": "SteamGridDB Hero #5",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_c19f08b39fa02d51.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_c19f08b39fa02d51.jpg",
+          "sizeBytes": 1478640,
+          "sha256": "C19F08B39FA02D51CF3D3B8ECF0980DC2AF2D9096D6FF76A22B530849D5DE459",
+          "durationSec": 6.3,
+          "author": "SGDB/newman",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (35325КБ -> 1443КБ)"
+        },
+        {
           "id": "v_a498fe8a",
           "name": "Muse Dash X Touhou Project",
           "style": "Cinematic",
@@ -55286,6 +55484,42 @@
       "publisher": "Nintendo Switch",
       "iconUrl": "https://raw.githubusercontent.com/Langegen/switch-game-collection/main/covers/010047600BF72000.jpg",
       "variants": [
+        {
+          "id": "sgdb_983b7be6a0",
+          "name": "SteamGridDB WideGrid #6",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_6cfc0e1bee241565.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_6cfc0e1bee241565.jpg",
+          "sizeBytes": 1121883,
+          "sha256": "6CFC0E1BEE24156587F7536DE91F038C7A936C83885D5819C17E42F10F5EF759",
+          "durationSec": 6.4,
+          "author": "SGDB/Holake",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (3743КБ -> 1095КБ)"
+        },
+        {
+          "id": "sgdb_6452324bad",
+          "name": "SteamGridDB Hero #5",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_af40c968b34b404e.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_af40c968b34b404e.jpg",
+          "sizeBytes": 3504541,
+          "sha256": "AF40C968B34B404ED8025FDD4CC8AA22526F2AF020EDDF3C18E6A55DD312871E",
+          "durationSec": 10.83,
+          "author": "SGDB/Holake",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (8562КБ -> 3422КБ)"
+        },
         {
           "id": "v_1b6bc062",
           "name": "Slugcat Rain World",
@@ -183372,6 +183606,6 @@
     }
   ],
   "totalGames": 5423,
-  "totalVariants": 7420,
-  "lastUpdated": "2026-12-21T18:07:29Z"
+  "totalVariants": 7433,
+  "lastUpdated": "2026-12-21T18:13:04Z"
 }
