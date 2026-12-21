@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T20:58:09Z",
+  "updatedAt": "2026-12-21T21:09:51Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -43881,7 +43881,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100D360098B6000_Will_a_Wonderful_World.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100D360098B6000_Will_a_Wonderful_World.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_7fcf5cb9db4abb2d.mp4",
+          "iconSizeBytes": 14368,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -43906,7 +43912,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100A12011CC8000_Fire_Emblem_Shadow_Dragon_and_the_Blade_.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100A12011CC8000_Fire_Emblem_Shadow_Dragon_and_the_Blade_.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_4b600d4b5ced04a7.mp4",
+          "iconSizeBytes": 52987,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -43931,7 +43943,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 010075A016A3A000_Persona_4_Arena_Ultimax.mp4"
+          "notes": "SteamGridDB Animated Grid: 010075A016A3A000_Persona_4_Arena_Ultimax.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_e1c99e5783308525.mp4",
+          "iconSizeBytes": 598480,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -43956,7 +43974,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01003D601014A000_Jump_King.mp4"
+          "notes": "SteamGridDB Animated Grid: 01003D601014A000_Jump_King.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_e8a18a8d9e639e2e.mp4",
+          "iconSizeBytes": 35122,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -43965,6 +43989,30 @@
       "title": "Golf with Your Friends + 17 DLC [NSZ][RUS/Multi9]",
       "publisher": "Team17",
       "variants": [
+        {
+          "id": "sgdb_e1b76c597b",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_3a3737f063cefef5.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_3a3737f063cefef5.jpg",
+          "sizeBytes": 1345395,
+          "sha256": "3A3737F063CEFEF5494F65A90E01E1565F9609E85DE97198CC6354E9D218BE74",
+          "durationSec": 4.93,
+          "author": "SGDB/Nosebeggar",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (14636КБ -> 1313КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_f1deddef89cc1079.mp4",
+          "iconSizeBytes": 234834,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1QxnuxxP",
           "name": "Golf with Your Friends + 17",
@@ -44056,7 +44104,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100B1300FF08000_The_Wonderful_101_Remastered___4.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100B1300FF08000_The_Wonderful_101_Remastered___4.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_fef38a2011c73afd.mp4",
+          "iconSizeBytes": 213770,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -44081,7 +44135,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01003AB00983C000_Lethal_League_Blaze___12.mp4"
+          "notes": "SteamGridDB Animated Grid: 01003AB00983C000_Lethal_League_Blaze___12.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_336e5e01d8011669.mp4",
+          "iconSizeBytes": 61296,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -44090,6 +44150,30 @@
       "title": "Faith the Unholy Trinity [NSZ][ENG]",
       "publisher": "New Blood Interactive, Airdorf Games",
       "variants": [
+        {
+          "id": "sgdb_510a2d556e",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_30fd3782f46048c3.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_30fd3782f46048c3.jpg",
+          "sizeBytes": 789746,
+          "sha256": "30FD3782F46048C3E4BA9D79B57821D9AB20D38B709525F50AFA7C877FBD4036",
+          "durationSec": 2.93,
+          "author": "SGDB/SlyDevil",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (1545КБ -> 771КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_6efaeb17f266f8f6.mp4",
+          "iconSizeBytes": 42159,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1sj8p2zg",
           "name": "Faith the Unholy Trinity",
@@ -44115,6 +44199,42 @@
       "title": "Saint Kotar [NSZ][RUS/Multi12]",
       "publisher": "SOEDESCO",
       "variants": [
+        {
+          "id": "sgdb_165ac899a5",
+          "name": "SteamGridDB Hero #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_669db4dc19289f65.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_669db4dc19289f65.jpg",
+          "sizeBytes": 517296,
+          "sha256": "669DB4DC19289F65AAFB45F8DFAC068906F1810215B22BB0467181927FAD4C76",
+          "durationSec": 20.0,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (47810КБ -> 505КБ)"
+        },
+        {
+          "id": "sgdb_df52e9aa20",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_c2883236a20d6d54.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_c2883236a20d6d54.jpg",
+          "sizeBytes": 344033,
+          "sha256": "C2883236A20D6D54909ECE16E2B462D5031B415694B8F37D516EC0DB0F321DFE",
+          "durationSec": 5.0,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (16775КБ -> 335КБ)"
+        },
         {
           "id": "var-1y5iReK_",
           "name": "Saint Kotar",
@@ -44231,7 +44351,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01000EF015442000_Unturned.mp4"
+          "notes": "SteamGridDB Animated Grid: 01000EF015442000_Unturned.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_489e7c495f6a3058.mp4",
+          "iconSizeBytes": 24262,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -44256,7 +44382,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 010029200AB1C000_Prison_Architect__Nintendo_Switch___6.mp4"
+          "notes": "SteamGridDB Animated Grid: 010029200AB1C000_Prison_Architect__Nintendo_Switch___6.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_a263b6d7cccc971a.mp4",
+          "iconSizeBytes": 365466,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -44281,7 +44413,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100334013308000_Cosmic_Express.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100334013308000_Cosmic_Express.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_7cc28cf1a8b3676e.mp4",
+          "iconSizeBytes": 55683,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -44306,7 +44444,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100A0C00E0DE000_Lonely_Mountains_Downhill___5.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100A0C00E0DE000_Lonely_Mountains_Downhill___5.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_6b8833b3d8b32fbe.mp4",
+          "iconSizeBytes": 47279,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -44425,6 +44569,30 @@
       "publisher": "X.D. Network",
       "variants": [
         {
+          "id": "sgdb_070b6871e9",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_fa20926805d011d7.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_fa20926805d011d7.jpg",
+          "sizeBytes": 338069,
+          "sha256": "FA20926805D011D7F79E7D9BDCD50D720DFB2CBA6DB0E2DB4E346554576B0D14",
+          "durationSec": 8.0,
+          "author": "SGDB/cosminnicu",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (2574КБ -> 330КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_a2d3f506c67fccfc.mp4",
+          "iconSizeBytes": 26542,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
           "id": "var-1xsLNdGV",
           "name": "Moncage",
           "style": "Animated Art",
@@ -44465,7 +44633,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100C0C0040E4000_Adam_s_Venture_Origins.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100C0C0040E4000_Adam_s_Venture_Origins.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_795d6b1cf6d10e5c.mp4",
+          "iconSizeBytes": 61237,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -44499,6 +44673,42 @@
       "title": "Anthology of The Killer (9 частей) [NSZ][ENG]",
       "publisher": "Harmony Corp Central Committee",
       "variants": [
+        {
+          "id": "sgdb_a8f2b1f781",
+          "name": "SteamGridDB Hero #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_7e5604106dc6bc42.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_7e5604106dc6bc42.jpg",
+          "sizeBytes": 293569,
+          "sha256": "7E5604106DC6BC42092704E7A065EF10B4F9D753D8D30AA7F938BAF3461FD14F",
+          "durationSec": 3.0,
+          "author": "SGDB/MS360",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (384КБ -> 286КБ)"
+        },
+        {
+          "id": "sgdb_079ca9e893",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_0dd10302d378783f.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_0dd10302d378783f.jpg",
+          "sizeBytes": 174031,
+          "sha256": "0DD10302D378783F08978B09AAF9248EFA54F7E77B14A69B9F08DE5964527AC4",
+          "durationSec": 4.2,
+          "author": "SGDB/MS360",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (353КБ -> 169КБ)"
+        },
         {
           "id": "var-16JPG6Kh",
           "name": "Anthology of The Killer",
@@ -44540,7 +44750,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100BE1025DA8000_Opus_Magnum.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100BE1025DA8000_Opus_Magnum.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_e3dc710b199a1375.mp4",
+          "iconSizeBytes": 104223,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -44565,7 +44781,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01002B7013440000_New_Tales_from_the_Borderlands__.mp4"
+          "notes": "SteamGridDB Animated Grid: 01002B7013440000_New_Tales_from_the_Borderlands__.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_cb208a13f68afc25.mp4",
+          "iconSizeBytes": 103562,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -44574,6 +44796,48 @@
       "title": "Post Void [NSP][RUS (Mod.)/ENG]",
       "publisher": "Super Rare Games",
       "variants": [
+        {
+          "id": "sgdb_b6400fa74c",
+          "name": "SteamGridDB WideGrid #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_fe91dd58c9b23b18.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_fe91dd58c9b23b18.jpg",
+          "sizeBytes": 465887,
+          "sha256": "FE91DD58C9B23B18713E06D865A27819C6CFA7C76DFE7E72649159DF99609BFE",
+          "durationSec": 2.17,
+          "author": "SGDB/ChewyPudding",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (388КБ -> 454КБ)"
+        },
+        {
+          "id": "sgdb_444dcc89af",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_aa29697184a7c321.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_aa29697184a7c321.jpg",
+          "sizeBytes": 492950,
+          "sha256": "AA29697184A7C3218D193F387518DF7D505A78704656066DA62B9109AF5BA8C5",
+          "durationSec": 2.17,
+          "author": "SGDB/ChewyPudding",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (524КБ -> 481КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_27edfde6af6b0c81.mp4",
+          "iconSizeBytes": 98657,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1Msh8Kv9",
           "name": "Post Void",
@@ -44615,7 +44879,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100B950129DC000_Luna_The_Shadow_Dust.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100B950129DC000_Luna_The_Shadow_Dust.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_c5eb6c59a45b0aec.mp4",
+          "iconSizeBytes": 34649,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -44725,6 +44995,24 @@
       "publisher": "ForwardXP",
       "variants": [
         {
+          "id": "sgdb_5a69e7fa56",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_e26250c28d5f40bf.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_e26250c28d5f40bf.jpg",
+          "sizeBytes": 81829,
+          "sha256": "E26250C28D5F40BF32A6A8EB328D87818539755283598DCD1F90412F26525AE7",
+          "durationSec": 3.63,
+          "author": "SGDB/weird_autumn_",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (265КБ -> 79КБ)"
+        },
+        {
           "id": "var-1rp3GSOY",
           "name": "Please Don’t Touch Anything",
           "style": "Animated Art",
@@ -44765,7 +45053,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01009C701165E000_Genesis_Noir.mp4"
+          "notes": "SteamGridDB Animated Grid: 01009C701165E000_Genesis_Noir.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_3880c164ebdd7751.mp4",
+          "iconSizeBytes": 94985,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -44790,7 +45084,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01007BC00E55A000_Immortal_Planet.mp4"
+          "notes": "SteamGridDB Animated Grid: 01007BC00E55A000_Immortal_Planet.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_442f9e187de3f70f.mp4",
+          "iconSizeBytes": 29808,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -44815,7 +45115,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 010048800F41C000_One_Step_From_Eden.mp4"
+          "notes": "SteamGridDB Animated Grid: 010048800F41C000_One_Step_From_Eden.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_53a29147bd9a40cc.mp4",
+          "iconSizeBytes": 362615,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -44949,7 +45255,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100BE300F6AA000_Talisman__Digital___20.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100BE300F6AA000_Talisman__Digital___20.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_3a3a343d5164ed4e.mp4",
+          "iconSizeBytes": 24827,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -44974,7 +45286,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01002B7015A40000_Spin_Rhythm_XD___2.mp4"
+          "notes": "SteamGridDB Animated Grid: 01002B7015A40000_Spin_Rhythm_XD___2.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_e66a3ffaf493365a.mp4",
+          "iconSizeBytes": 678095,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -44999,7 +45317,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100D95012C0A000_Gibbous_A_Cthulhu_Adventure.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100D95012C0A000_Gibbous_A_Cthulhu_Adventure.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_b53a2b3ccde0772a.mp4",
+          "iconSizeBytes": 68802,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -45008,6 +45332,24 @@
       "title": "Sludge Life [NSZ][RUS/Multi10]",
       "publisher": "Devolver Digital",
       "variants": [
+        {
+          "id": "sgdb_5b3d99a54d",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_dbfbf4fa8b86c9ef.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_dbfbf4fa8b86c9ef.jpg",
+          "sizeBytes": 47659,
+          "sha256": "DBFBF4FA8B86C9EF6ABABD305FEE2019EC27404AA038865ED2649139EDFEC5D4",
+          "durationSec": 1.27,
+          "author": "SGDB/addderalll",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (1069КБ -> 46КБ)"
+        },
         {
           "id": "var-1uOsnXFH",
           "name": "Sludge Life",
@@ -45049,7 +45391,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01009AB00BDFE000_The_Stillness_of_the_Wind.mp4"
+          "notes": "SteamGridDB Animated Grid: 01009AB00BDFE000_The_Stillness_of_the_Wind.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_66e5f1820068e013.mp4",
+          "iconSizeBytes": 16555,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -45074,7 +45422,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 010015A00AF1E000_Whispering_Willows.mp4"
+          "notes": "SteamGridDB Animated Grid: 010015A00AF1E000_Whispering_Willows.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_1df0f03b04ad5d91.mp4",
+          "iconSizeBytes": 67937,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -45124,7 +45478,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100750014426000_1912_Titanic_Mystery.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100750014426000_1912_Titanic_Mystery.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_9070f218e186c55e.mp4",
+          "iconSizeBytes": 184381,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -45133,6 +45493,30 @@
       "title": "Gerda a Flame in Winter + DLC Liva's Story [NSZ][RUS/Multi7]",
       "publisher": "Don't Nod",
       "variants": [
+        {
+          "id": "sgdb_6ea93ac601",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_d2e59542de0aba1e.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_d2e59542de0aba1e.jpg",
+          "sizeBytes": 949453,
+          "sha256": "D2E59542DE0ABA1EE04DEA4D8EC6B1E2CD1B97728C10DF846A5949280DD78375",
+          "durationSec": 6.0,
+          "author": "SGDB/cosminnicu",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (4782КБ -> 927КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_a75e3e79250e7b3f.mp4",
+          "iconSizeBytes": 42725,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-166qaslZ",
           "name": "Gerda a Flame in Winter + Liva's Story",
@@ -45174,7 +45558,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100340009736000_Jotun__Valhalla.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100340009736000_Jotun__Valhalla.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_95bb96752fdda270.mp4",
+          "iconSizeBytes": 32868,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -45183,6 +45573,24 @@
       "title": "Killer Frequency [NSZ][RUS/Multi10]",
       "publisher": "Team17 Digital",
       "variants": [
+        {
+          "id": "sgdb_4af3dca114",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_194b02f1ec4a821b.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_194b02f1ec4a821b.jpg",
+          "sizeBytes": 187945,
+          "sha256": "194B02F1EC4A821B531A7F6AC901E70A0B5F4637AEA1776A3A472B514BBDAC1C",
+          "durationSec": 5.07,
+          "author": "SGDB/MλRI",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (2466КБ -> 183КБ)"
+        },
         {
           "id": "var-11QiM3KW",
           "name": "Killer Frequency",
@@ -45315,7 +45723,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100DA700879C000_Last_Day_of_June.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100DA700879C000_Last_Day_of_June.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_d7b270a9d478d766.mp4",
+          "iconSizeBytes": 52233,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -45340,7 +45754,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 010086501BC88000_Undying.mp4"
+          "notes": "SteamGridDB Animated Grid: 010086501BC88000_Undying.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_f929c73a54fdde11.mp4",
+          "iconSizeBytes": 32441,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -45365,7 +45785,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01005730128C2000_Verdict_Guilty.mp4"
+          "notes": "SteamGridDB Animated Grid: 01005730128C2000_Verdict_Guilty.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_aa274420b93f2fd1.mp4",
+          "iconSizeBytes": 18490,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -45374,6 +45800,48 @@
       "title": "Alina of the Arena [NSZ][RUS/Multi7]",
       "publisher": "Dangen Entertainment, IndieArk",
       "variants": [
+        {
+          "id": "sgdb_a10b182529",
+          "name": "SteamGridDB WideGrid #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_5d0f707606bc6e17.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_5d0f707606bc6e17.jpg",
+          "sizeBytes": 152708,
+          "sha256": "5D0F707606BC6E17E436A5DE39C0570CC86CB50A8386A3DD2169A16CD55BB6DB",
+          "durationSec": 2.27,
+          "author": "SGDB/Rosebonbon",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (789КБ -> 149КБ)"
+        },
+        {
+          "id": "sgdb_09e8020af3",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_b5716e9a4cef6db4.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_b5716e9a4cef6db4.jpg",
+          "sizeBytes": 443431,
+          "sha256": "B5716E9A4CEF6DB486605F535255A6900A304D76F551293EDABD750B55919A24",
+          "durationSec": 2.27,
+          "author": "SGDB/Rosebonbon",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (10506КБ -> 433КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_173d45d94e07f713.mp4",
+          "iconSizeBytes": 69647,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1gd7pPRc",
           "name": "Alina of the Arena",
@@ -189978,6 +190446,6 @@
     }
   ],
   "totalGames": 5423,
-  "totalVariants": 7684,
-  "lastUpdated": "2026-12-21T20:58:09Z"
+  "totalVariants": 7699,
+  "lastUpdated": "2026-12-21T21:09:51Z"
 }
