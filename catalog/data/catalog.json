@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T19:27:01Z",
+  "updatedAt": "2026-12-21T19:36:16Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -30165,7 +30165,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01009EA00B714000_Horizon_Chase_Turbo___3.mp4"
+          "notes": "SteamGridDB Animated Grid: 01009EA00B714000_Horizon_Chase_Turbo___3.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_985fee36b59dddf0.mp4",
+          "iconSizeBytes": 344410,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -30240,7 +30246,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100354017668000_A_Little_to_the_Left___Cupboards_and_Dra.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100354017668000_A_Little_to_the_Left___Cupboards_and_Dra.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_8798925155aaffba.mp4",
+          "iconSizeBytes": 52381,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -30521,6 +30533,30 @@
       "publisher": "Bandai Namco Entertainment",
       "variants": [
         {
+          "id": "sgdb_6aedb23336",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_33a437327ffa1bc8.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_33a437327ffa1bc8.jpg",
+          "sizeBytes": 189052,
+          "sha256": "33A437327FFA1BC8FA88735C09CA83DB1542B9065A0FB71BCD76D9FB8641ADB2",
+          "durationSec": 3.07,
+          "author": "SGDB/BaturaET",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (717КБ -> 184КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_b06625bca5c876ba.mp4",
+          "iconSizeBytes": 329528,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
           "id": "var-1uJhOx_r",
           "name": "The Dark Pictures Anthology: Man of Medan",
           "style": "Animated Art",
@@ -30545,6 +30581,30 @@
       "title": "The Dark Pictures Anthology: Little Hope Curator's Cut [NSZ][RUS/Multi9]",
       "publisher": "Bandai Namco Entertainment",
       "variants": [
+        {
+          "id": "sgdb_f446da2bd3",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_dfc9732f2416bf35.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_dfc9732f2416bf35.jpg",
+          "sizeBytes": 960901,
+          "sha256": "DFC9732F2416BF35BDBDE2B1F5C3765AD16CD5136B0D28A9FC4899D8D786A31F",
+          "durationSec": 5.0,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (13959КБ -> 938КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_46fd135422a47f3f.mp4",
+          "iconSizeBytes": 24240,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1tY_vNJY",
           "name": "The Dark Pictures Anthology: Little Hope Curator's Cut",
@@ -30586,7 +30646,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100465008756000_The_Banner_Saga_Trilogy__1__2__3.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100465008756000_The_Banner_Saga_Trilogy__1__2__3.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_90e856f95952dd58.mp4",
+          "iconSizeBytes": 47501,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -30620,6 +30686,30 @@
       "title": "Serial Experiments Lain Offline (Эксперименты Лэйн, порт laingame TSX) [NRO][ENG]",
       "publisher": "amydevs",
       "variants": [
+        {
+          "id": "sgdb_377eb96692",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_c72d7d4833b762ad.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_c72d7d4833b762ad.jpg",
+          "sizeBytes": 108043,
+          "sha256": "C72D7D4833B762AD9FB83F5B67F0F7C6466246477C4AF1D75A7A022EB8EC09AA",
+          "durationSec": 2.4,
+          "author": "SGDB/effcol",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (119КБ -> 105КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_60a8f13f6f21aa75.mp4",
+          "iconSizeBytes": 407042,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1FKlBwnZ",
           "name": "Serial Experiments Lain Offline",
@@ -30671,6 +30761,48 @@
       "publisher": "Unknown",
       "variants": [
         {
+          "id": "sgdb_e13c83199f",
+          "name": "SteamGridDB Hero #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_8fc40fd213b4e4ac.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_8fc40fd213b4e4ac.jpg",
+          "sizeBytes": 6391813,
+          "sha256": "8FC40FD213B4E4AC38BF9FCA6C56932EA6C74ACD4C3A65C2C8CDD45AD9E0DEAC",
+          "durationSec": 20.0,
+          "author": "SGDB/BeninjaLIVE",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (31102КБ -> 6242КБ)"
+        },
+        {
+          "id": "sgdb_85cd471c8e",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_17907df095414221.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_17907df095414221.jpg",
+          "sizeBytes": 3172937,
+          "sha256": "17907DF095414221609CF2972A2D744A3DFFD9D002DAEBA39ECAD890DC998A78",
+          "durationSec": 16.8,
+          "author": "SGDB/BeninjaLIVE",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (13267КБ -> 3098КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_f66037ed58be4564.mp4",
+          "iconSizeBytes": 80789,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
           "id": "var-1oawsSdz",
           "name": "Bendy and the Ink Machine",
           "style": "Animated Art",
@@ -30696,6 +30828,42 @@
       "publisher": "DANGEN Entertainment",
       "variants": [
         {
+          "id": "sgdb_09dece96ac",
+          "name": "SteamGridDB WideGrid #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_dea42131989b7313.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_dea42131989b7313.jpg",
+          "sizeBytes": 1049529,
+          "sha256": "DEA42131989B731356EA5ADEDE768E6ACAF9FAE560DBF4E322AC3BC4C180ECE9",
+          "durationSec": 4.7,
+          "author": "SGDB/JIMLA",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (5338КБ -> 1024КБ)"
+        },
+        {
+          "id": "sgdb_410f485b14",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_43c6ae78cabe574a.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_43c6ae78cabe574a.jpg",
+          "sizeBytes": 576102,
+          "sha256": "43C6AE78CABE574A654F402637D32E3C185FB2CF9BF21E7457551A9F95439817",
+          "durationSec": 4.7,
+          "author": "SGDB/JIMLA",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (9153КБ -> 562КБ)"
+        },
+        {
           "id": "var-1Oob8gdj",
           "name": "Astalon Tears of the Earth",
           "style": "Animated Art",
@@ -30720,6 +30888,30 @@
       "title": "Dragon Quest III (3) HD-2D Remake + 5 DLC [NSP][RUS (Mod.)/ENG]",
       "publisher": "SQUARE ENIX",
       "variants": [
+        {
+          "id": "sgdb_a8db52d65c",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_837cf7616e925c62.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_837cf7616e925c62.jpg",
+          "sizeBytes": 2292653,
+          "sha256": "837CF7616E925C62F21554266E12EC961D7A66470AD92BC458A02559745FAC7A",
+          "durationSec": 8.0,
+          "author": "SGDB/xenodusk",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (22541КБ -> 2238КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_eb934ad3f9289183.mp4",
+          "iconSizeBytes": 240749,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1AR2AZZ-",
           "name": "Dragon Quest III HD-2D Remake + 5",
@@ -30771,6 +30963,30 @@
       "publisher": "THQ Nordic",
       "variants": [
         {
+          "id": "sgdb_77349cc058",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_76dabc08463658ff.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_76dabc08463658ff.jpg",
+          "sizeBytes": 989355,
+          "sha256": "76DABC08463658FF465D690A65A684125126144365D42F4FC749A4B6AAA41DA2",
+          "durationSec": 3.0,
+          "author": "SGDB/Rodrigo Okopny",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (4384КБ -> 966КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_96b77661e4c0147f.mp4",
+          "iconSizeBytes": 134056,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
           "id": "var-1YZAKNr4",
           "name": "Darksiders III",
           "style": "Animated Art",
@@ -30811,7 +31027,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100F2300D4BA000_Darksiders_Genesis.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100F2300D4BA000_Darksiders_Genesis.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_efc608886d81985d.mp4",
+          "iconSizeBytes": 97731,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -30820,6 +31042,30 @@
       "title": "Darksiders II (2): Deathinitive edition [NSP][RUS/Multi11]",
       "publisher": "THQ",
       "variants": [
+        {
+          "id": "sgdb_223419a260",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_fcb1227b2cac2d4b.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_fcb1227b2cac2d4b.jpg",
+          "sizeBytes": 2936793,
+          "sha256": "FCB1227B2CAC2D4B663674A0FB40C0EC23FB004148C3D028DB7AE7C055E4714E",
+          "durationSec": 20.0,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (43084КБ -> 2867КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_5a22d5cf860a0f06.mp4",
+          "iconSizeBytes": 193770,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1KzhLvKC",
           "name": "Darksiders II : Deathinitive",
@@ -30845,6 +31091,30 @@
       "title": "Resident Evil Revelations 1-2 [NSZ][RUS (Mod.)/Multi10]",
       "publisher": "Capcom",
       "variants": [
+        {
+          "id": "sgdb_a6fb800361",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_bf18a7f95a50c339.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_bf18a7f95a50c339.jpg",
+          "sizeBytes": 607933,
+          "sha256": "BF18A7F95A50C3396E989911DBBF38660246F3663F54AED46B4F04D8B1C85DE9",
+          "durationSec": 4.13,
+          "author": "SGDB/BaturaET",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (2772КБ -> 593КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_e98607efb62bcd5b.mp4",
+          "iconSizeBytes": 89518,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-1RQftn89",
           "name": "Resident Evil Revelations 1-2",
@@ -31041,6 +31311,30 @@
       "publisher": "Telltale Games",
       "variants": [
         {
+          "id": "sgdb_dc9cbb3cf6",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_d2ff7b554bf1dc79.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_d2ff7b554bf1dc79.jpg",
+          "sizeBytes": 206155,
+          "sha256": "D2FF7B554BF1DC793134CB8CC48A269D96F4AD66A4D3D0DD37777200EA55A30E",
+          "durationSec": 8.0,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (4433КБ -> 201КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_f594cbd9fac20a6d.mp4",
+          "iconSizeBytes": 160189,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
           "id": "var-1BgoqODI",
           "name": "Batman: The Telltale Series",
           "style": "Animated Art",
@@ -31065,6 +31359,42 @@
       "title": "Poppy Playtime гл. 1-2-3-4-5 [NSP][RUS/Multi9]",
       "publisher": "Mob Entertainment",
       "variants": [
+        {
+          "id": "sgdb_97be37ddfa",
+          "name": "SteamGridDB Hero #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_1b5ce5b35a570009.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_1b5ce5b35a570009.jpg",
+          "sizeBytes": 269246,
+          "sha256": "1B5CE5B35A570009664F3381FF1B649CDE1429A3D94D50C00215AC6DEF92CE05",
+          "durationSec": 8.0,
+          "author": "SGDB/Little Ducky",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (9276КБ -> 262КБ)"
+        },
+        {
+          "id": "sgdb_1fd65bfe75",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_e9f49323ebca0c19.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_e9f49323ebca0c19.jpg",
+          "sizeBytes": 507741,
+          "sha256": "E9F49323EBCA0C19DA625F74CD1BDACFE30CFFB897A874DC3EFB7966FD369272",
+          "durationSec": 9.87,
+          "author": "SGDB/Little Ducky",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (11295КБ -> 495КБ)"
+        },
         {
           "id": "var-1lThdVYr",
           "name": "Poppy Playtime гл. 1-2-3-4-5",
@@ -31106,7 +31436,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100C69018E4A000_The_Last_Faith___Awakened_Ancients.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100C69018E4A000_The_Last_Faith___Awakened_Ancients.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_dbc07554cc39ed6c.mp4",
+          "iconSizeBytes": 484524,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -31131,7 +31467,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 010043500A17A000_Fallout_Shelter.mp4"
+          "notes": "SteamGridDB Animated Grid: 010043500A17A000_Fallout_Shelter.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_f0be65f02e8f97b9.mp4",
+          "iconSizeBytes": 265282,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -31156,7 +31498,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 010018E011D92000_Pokemon_Brilliant_Diamond.mp4"
+          "notes": "SteamGridDB Animated Grid: 010018E011D92000_Pokemon_Brilliant_Diamond.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_a0d3719a8bd03d57.mp4",
+          "iconSizeBytes": 163785,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -31165,6 +31513,30 @@
       "title": "Nine Sols [NSZ][RUS/Multi9]",
       "publisher": "Red Candle Games",
       "variants": [
+        {
+          "id": "sgdb_406dbeb8c0",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_058fcb5ea383a0ca.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_058fcb5ea383a0ca.jpg",
+          "sizeBytes": 984487,
+          "sha256": "058FCB5EA383A0CA776363C3E5DAF9E38D3AEEF52420889D181C56E200C26F49",
+          "durationSec": 3.3,
+          "author": "SGDB/JIMLA",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (5236КБ -> 961КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-01/gh_a33da74dd0e9be8e.mp4",
+          "iconSizeBytes": 263482,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "var-12iCIZOH",
           "name": "Nine Sols",
@@ -186360,6 +186732,6 @@
     }
   ],
   "totalGames": 5423,
-  "totalVariants": 7549,
-  "lastUpdated": "2026-12-21T19:27:01Z"
+  "totalVariants": 7564,
+  "lastUpdated": "2026-12-21T19:36:16Z"
 }
