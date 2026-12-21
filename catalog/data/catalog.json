@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T21:18:52Z",
+  "updatedAt": "2026-12-21T21:24:42Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -46940,6 +46940,24 @@
       "publisher": "Annapurna Interactive",
       "variants": [
         {
+          "id": "sgdb_7a0e0b0a42",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_413fb60600d3178c.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_413fb60600d3178c.jpg",
+          "sizeBytes": 1239819,
+          "sha256": "413FB60600D3178C9EC17D14EEA540463F35453529605613E458EFE9241B9B55",
+          "durationSec": 3.67,
+          "author": "SGDB/effcol",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (9412КБ -> 1210КБ)"
+        },
+        {
           "id": "var-1dVfESzG",
           "name": "If Found",
           "style": "Animated Art",
@@ -47005,7 +47023,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 010095E012662000_McDroid.mp4"
+          "notes": "SteamGridDB Animated Grid: 010095E012662000_McDroid.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_f512f63702122068.mp4",
+          "iconSizeBytes": 80955,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -47055,7 +47079,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 010078C00DB40000_Buried_Stars.mp4"
+          "notes": "SteamGridDB Animated Grid: 010078C00DB40000_Buried_Stars.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_cffe0f50f4f7e4e3.mp4",
+          "iconSizeBytes": 105062,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -47089,6 +47119,24 @@
       "title": "Standby [NSZ][RUS/Multi10]",
       "publisher": "HYPETRAIN DIGITAL",
       "variants": [
+        {
+          "id": "sgdb_96f99af13b",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_279ad3570ddc4c3a.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_279ad3570ddc4c3a.jpg",
+          "sizeBytes": 207301,
+          "sha256": "279AD3570DDC4C3A4F4C396FC2995774E658786670363658D15CF355EA13DFA9",
+          "durationSec": 0.6,
+          "author": "SGDB/Bizzfresh",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (8354КБ -> 202КБ)"
+        },
         {
           "id": "var-1h5GeBDw",
           "name": "Standby",
@@ -71532,6 +71580,42 @@
       "publisher": "Official",
       "variants": [
         {
+          "id": "sgdb_5b4a5f0530",
+          "name": "SteamGridDB Hero #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_521600e76b864861.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_521600e76b864861.jpg",
+          "sizeBytes": 211146,
+          "sha256": "521600E76B864861B5C0601F5749F7AF2E17522EB06AFF24E7B52E4302236A63",
+          "durationSec": 1.33,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (1290КБ -> 206КБ)"
+        },
+        {
+          "id": "sgdb_cc07ac1255",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_89369def7531f98a.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_89369def7531f98a.jpg",
+          "sizeBytes": 952495,
+          "sha256": "89369DEF7531F98A2EB557987DF560FF001BFC5F28AFCC057ABCD3B62457C5AD",
+          "durationSec": 8.63,
+          "author": "SGDB/BrownPuppy",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (39710КБ -> 930КБ)"
+        },
+        {
           "id": "var-0100e670-icon-pack",
           "name": "The Witcher 3: Wild Hunt Video Icon",
           "style": "4IFIR Dynamic Icon",
@@ -77225,6 +77309,30 @@
       "iconUrl": "https://raw.githubusercontent.com/Langegen/switch-game-collection/main/covers/01005E1004076000.jpg",
       "variants": [
         {
+          "id": "sgdb_b0372fc2ca",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_4e4ed78711e150c1.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_4e4ed78711e150c1.jpg",
+          "sizeBytes": 1151253,
+          "sha256": "4E4ED78711E150C1685722DAAB8B42D909286146F6AE6883002BC0FDDE2F0447",
+          "durationSec": 16.87,
+          "author": "SGDB/Lmaclittle",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (29942КБ -> 1124КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_4ddb333ed8f10d45.mp4",
+          "iconSizeBytes": 73237,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
           "id": "v_7a065bef",
           "name": "Rayman Nap In The Forest",
           "style": "Cinematic",
@@ -77515,6 +77623,30 @@
       "iconUrl": "https://raw.githubusercontent.com/Langegen/switch-game-collection/main/covers/010099F003C4E000.jpg",
       "variants": [
         {
+          "id": "sgdb_cf9f0dbe71",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_6b012d3bc778ead7.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_6b012d3bc778ead7.jpg",
+          "sizeBytes": 2354220,
+          "sha256": "6B012D3BC778EAD7CB52AFCDAA0D8027D9F707F02283A60D4813F7473EAF2EB8",
+          "durationSec": 10.0,
+          "author": "SGDB/Abez",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (11975КБ -> 2299КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_b22e904baf55dfc6.mp4",
+          "iconSizeBytes": 151933,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
           "id": "v_b280e46a",
           "name": "Darkest Dungeon® — Official Release Trailer",
           "style": "Official Cinematic",
@@ -77656,7 +77788,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": true,
-          "notes": "Switch 720p 30fps H264 | Factorio — Trailer 2026"
+          "notes": "Switch 720p 30fps H264 | Factorio — Trailer 2026",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_b6e31d1f6d0b8306.mp4",
+          "iconSizeBytes": 506215,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -77666,6 +77804,30 @@
       "publisher": "Nintendo Switch",
       "iconUrl": "https://raw.githubusercontent.com/Langegen/switch-game-collection/main/covers/010075100BFEC000.jpg",
       "variants": [
+        {
+          "id": "sgdb_30c6f8c4ef",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_22ba6b27ca2defbe.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_22ba6b27ca2defbe.jpg",
+          "sizeBytes": 2462300,
+          "sha256": "22BA6B27CA2DEFBE168C66A5175839E85B20A3ED7894C06136E864DF344FA443",
+          "durationSec": 7.47,
+          "author": "SGDB/ECHOSUD",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (12936КБ -> 2404КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_3771522a2f85d2b0.mp4",
+          "iconSizeBytes": 139747,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "v_537f8df7",
           "name": "Don't Starve Together — Cursed Confrontation Par",
@@ -77708,7 +77870,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": true,
-          "notes": "Switch 720p 30fps H264 | Crysis Remastered — Crysis Remastered Co"
+          "notes": "Switch 720p 30fps H264 | Crysis Remastered — Crysis Remastered Co",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_7992e462b71d7c86.mp4",
+          "iconSizeBytes": 152080,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -77832,7 +78000,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": true,
-          "notes": "Switch 720p 30fps H264 | Phoenix Wright: Ace Attorney Trilogy — 0"
+          "notes": "Switch 720p 30fps H264 | Phoenix Wright: Ace Attorney Trilogy — 0",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_52bb363b79903eec.mp4",
+          "iconSizeBytes": 37181,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -77842,6 +78016,48 @@
       "publisher": "Nintendo Switch",
       "iconUrl": "https://raw.githubusercontent.com/Langegen/switch-game-collection/main/covers/01007560153F0000.jpg",
       "variants": [
+        {
+          "id": "sgdb_12ef759361",
+          "name": "SteamGridDB Hero #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_b4ddb6a012ed00a0.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_b4ddb6a012ed00a0.jpg",
+          "sizeBytes": 6396107,
+          "sha256": "B4DDB6A012ED00A098D5AAA1F1348FAF73B2ED94AEC63ABD41E4C7B19F1A03F9",
+          "durationSec": 20.0,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (48596КБ -> 6246КБ)"
+        },
+        {
+          "id": "sgdb_8c231c875b",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_068fc298e9964df0.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_068fc298e9964df0.jpg",
+          "sizeBytes": 2340384,
+          "sha256": "068FC298E9964DF05BFD7E0663FF07597E14B89BE4654E06DCEE7BFF513BCF63",
+          "durationSec": 20.0,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (40286КБ -> 2285КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_949b568b021daf4a.mp4",
+          "iconSizeBytes": 119253,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "v_10d7cf0a",
           "name": "Five Nights at Freddy's: Security Breach — Five ",
@@ -190818,6 +191034,6 @@
     }
   ],
   "totalGames": 5423,
-  "totalVariants": 7714,
-  "lastUpdated": "2026-12-21T21:18:52Z"
+  "totalVariants": 7723,
+  "lastUpdated": "2026-12-21T21:24:42Z"
 }
