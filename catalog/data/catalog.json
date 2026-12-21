@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T18:26:20Z",
+  "updatedAt": "2026-12-21T18:28:43Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -56216,6 +56216,24 @@
       "publisher": "Nintendo Switch",
       "iconUrl": "https://raw.githubusercontent.com/Langegen/switch-game-collection/main/covers/0100BF7006BCA000.jpg",
       "variants": [
+        {
+          "id": "sgdb_251d0b8cb8",
+          "name": "SteamGridDB Hero #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-08/gh_f427e81a20e9b47c.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_f427e81a20e9b47c.jpg",
+          "sizeBytes": 27300,
+          "sha256": "F427E81A20E9B47CCDF9F43FCFBDFB63935EDAEE4A250DA0D913513AB131525D",
+          "durationSec": 0.6,
+          "author": "SGDB/IAmMyselfIsMe",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (512КБ -> 26КБ)"
+        },
         {
           "id": "v_56fa8c1a",
           "name": "Atréida The Crystalbow Acrobat Catacomb",
@@ -184110,6 +184128,6 @@
     }
   ],
   "totalGames": 5423,
-  "totalVariants": 7458,
-  "lastUpdated": "2026-12-21T18:26:20Z"
+  "totalVariants": 7459,
+  "lastUpdated": "2026-12-21T18:28:43Z"
 }
