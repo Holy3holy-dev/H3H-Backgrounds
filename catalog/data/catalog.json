@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T22:49:51Z",
+  "updatedAt": "2026-12-21T22:52:36Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -93056,7 +93056,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": true,
-          "notes": "Switch 720p 30fps H264 | Slain: Back from Hell — Slain: Back from"
+          "notes": "Switch 720p 30fps H264 | Slain: Back from Hell — Slain: Back from",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_6ff4ec76a5431f81.mp4",
+          "iconSizeBytes": 65728,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -192019,5 +192025,5 @@
   ],
   "totalGames": 5447,
   "totalVariants": 7759,
-  "lastUpdated": "2026-12-21T22:49:51Z"
+  "lastUpdated": "2026-12-21T22:52:36Z"
 }
