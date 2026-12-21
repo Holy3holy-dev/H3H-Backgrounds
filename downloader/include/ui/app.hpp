@@ -42,7 +42,7 @@ enum class CatalogSortMode {
     InstalledOnly = 1,
     IconsOnly = 2,
     AudioOnly = 3,
-    Fps60Only = 4,
+    HevcOnly = 4,
     FavoritesOnly = 5,
     Alphabetical = 6,
     VariantsCount = 7
@@ -244,9 +244,10 @@ public:
     bool isBatchSelected(const std::string& titleId) const { return m_batchSelectedTitleIds.count(titleId) > 0; }
     size_t getBatchSelectionCount() const { return m_batchSelectedTitleIds.size(); }
 
-    // Feature 5: Integrity Scanner
+    // Feature 5: Integrity Scanner & Network Diagnostics (v1.6.0)
     void runIntegrityCheck();
     void executeDeleteCorruptedCovers();
+    void runNetworkDiagnostics();
 
     // Drawing helpers (TorrentShopNX & 4IFIR Glass Theme)
     void drawRect(int x, int y, int w, int h, Color color);
@@ -585,6 +586,13 @@ private:
 
     std::set<std::string> m_newlyDetectedTitleIds;
     bool m_autoRotateCoversOnBoot{true};
+
+    // Network diagnostics background thread (v1.6.0)
+    std::atomic<bool> m_isRunningNetDiag{false};
+    std::atomic<bool> m_netDiagDone{false};
+    std::thread m_netDiagThread;
+    std::mutex m_netDiagMutex;
+    std::string m_netDiagReport;
 
     // Capacitive Touchscreen state
     bool m_touchDown{false};

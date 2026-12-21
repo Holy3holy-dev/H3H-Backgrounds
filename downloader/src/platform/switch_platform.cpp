@@ -420,21 +420,36 @@ public:
             return false;
         }
 
-        // Build list of candidate endpoints (Turbo Gzip/Min index first + CDN mirror fallbacks)
+        // Цепочка быстрых зеркал (.gz сначала, с приоритетом raw -> Fastly -> GCore -> jsDelivr)
+        const bool isVersionCheck = (url.find("version.json") != std::string::npos);
         std::vector<std::string> endpoints;
         if (url == Config::DEFAULT_CATALOG_URL) {
             endpoints.push_back(Config::DEFAULT_CATALOG_MIN_GZ_URL);
-            endpoints.push_back(Config::CATALOG_MIN_MIRROR_CDN);
+            endpoints.push_back(Config::CATALOG_MIN_GZ_MIRROR_FASTLY);
+            endpoints.push_back(Config::CATALOG_MIN_GZ_MIRROR_GCORE);
+            endpoints.push_back(Config::CATALOG_MIN_GZ_MIRROR_CDN);
             endpoints.push_back(Config::DEFAULT_CATALOG_MIN_URL);
-            endpoints.push_back(url);
-            endpoints.push_back(Config::CATALOG_MIRROR_CDN);
             endpoints.push_back(Config::CATALOG_MIRROR_FASTLY);
         } else {
             endpoints.push_back(url);
-            if (url.find("version.json") != std::string::npos) {
+            if (isVersionCheck) {
+                endpoints.push_back(Config::VERSION_CHECK_MIRROR_FASTLY);
+                endpoints.push_back(Config::VERSION_CHECK_MIRROR_GCORE);
                 endpoints.push_back(Config::VERSION_CHECK_MIRROR_CDN);
             }
         }
+
+        auto describeCurlError = [](CURLcode code) -> std::string {
+            switch (code) {
+                case CURLE_COULDNT_RESOLVE_HOST: return "Не найден DNS (проверьте Wi-Fi / 90DNS)";
+                case CURLE_COULDNT_CONNECT:      return "Нет подключения к серверу";
+                case CURLE_OPERATION_TIMEDOUT:   return "Таймаут ожидания сервера";
+                case CURLE_SSL_CONNECT_ERROR:
+                case CURLE_PEER_FAILED_VERIFICATION: return "Ошибка TLS/SSL соединения";
+                case CURLE_RECV_ERROR:           return "Обрыв передачи данных";
+                default:                         return std::string("Сеть: ") + curl_easy_strerror(code);
+            }
+        };
 
         std::string lastFailureReason;
 
@@ -454,9 +469,10 @@ public:
             curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L);
             curl_easy_setopt(curl, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
             curl_easy_setopt(curl, CURLOPT_DNS_CACHE_TIMEOUT, 3600L);
-            curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, 15L);
-            curl_easy_setopt(curl, CURLOPT_TIMEOUT, 60L);
-            // Transparent gzip/deflate decompression reduces 3MB raw JSON to ~350KB!
+            // Быстрые таймауты, чтобы интерфейс никогда не зависал на минуты при недоступном зеркале
+            curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, isVersionCheck ? 6L : 8L);
+            curl_easy_setopt(curl, CURLOPT_TIMEOUT, isVersionCheck ? 12L : 22L);
+            // Transparent gzip/deflate decompression reduces raw JSON size 5-8x
             curl_easy_setopt(curl, CURLOPT_ACCEPT_ENCODING, "");
             curl_easy_setopt(curl, CURLOPT_BUFFERSIZE, 64 * 1024L);
             curl_easy_setopt(curl, CURLOPT_TCP_NODELAY, 1L);
@@ -474,7 +490,7 @@ public:
             curl_easy_setopt(curl, CURLOPT_WRITEDATA, nullptr);
 
             if (res != CURLE_OK) {
-                lastFailureReason = std::string("CURL: ") + curl_easy_strerror(res);
+                lastFailureReason = describeCurlError(res);
                 continue;
             }
 
@@ -617,103 +633,132 @@ public:
             }
         }
 
-        const bool isThumbnailRequest = (effectiveUrl.find("/thumbnail") != std::string::npos);
-        const int maxRetries = isThumbnailRequest ? 1 : 3;
+        const bool isThumbnailRequest =
+            (effectiveUrl.find("/thumbnail") != std::string::npos) ||
+            (effectiveUrl.find("/previews/") != std::string::npos) ||
+            (effectiveUrl.size() >= 4 && effectiveUrl.substr(effectiveUrl.size() - 4) == ".jpg");
+
+        // Цепочка кандидатов: для превью H3H-Media-Storage добавляем CDN-зеркала Fastly и GCore!
+        std::vector<std::string> candidateUrls;
+        candidateUrls.push_back(effectiveUrl);
+        static const std::string kRawMediaPrefix = "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/";
+        if (effectiveUrl.rfind(kRawMediaPrefix, 0) == 0) {
+            std::string relPath = effectiveUrl.substr(kRawMediaPrefix.size());
+            candidateUrls.push_back("https://fastly.jsdelivr.net/gh/Holy3holy-dev/H3H-Media-Storage@main/" + relPath);
+            candidateUrls.push_back("https://gcore.jsdelivr.net/gh/Holy3holy-dev/H3H-Media-Storage@main/" + relPath);
+        }
+
+        const int maxRetriesPerUrl = isThumbnailRequest ? 1 : 2;
         bool success = false;
         std::string lastError;
 
-        for (int attempt = 1; attempt <= maxRetries; ++attempt) {
-            if (cancelRequested.load()) {
-                remove(destPath.c_str());
-                outError = "Download cancelled by user";
-                return false;
-            }
+        for (size_t uIdx = 0; uIdx < candidateUrls.size() && !success; ++uIdx) {
+            const std::string& tryUrl = candidateUrls[uIdx];
+            bool fatalHttpError = false;
 
-            // Always open with "wb" (clean truncation from byte 0).
-            // Google Drive /thumbnail and redirect endpoints return HTTP 200 OK from byte 0
-            // even when Range headers are sent; using "ab" appends duplicate streams and corrupts JPEG/MP4 files.
-            FILE* fp = fopen(destPath.c_str(), "wb");
-            if (!fp) {
-                outError = "Could not open target file for writing: " + destPath;
-                return false;
-            }
-
-            // 256 KB memory buffer for MicroSD block writes (eliminates FAT32 SD-card write stalls)
-            std::vector<char> fileBuffer(256 * 1024);
-            setvbuf(fp, fileBuffer.data(), _IOFBF, fileBuffer.size());
-
-            // Reuse thread-local persistent CURL handle so HTTP/2 + Keep-Alive sockets and TLS sessions stay warm!
-            CURL* curl = getThreadCurlHandle(m_curlShare);
-            if (!curl) {
-                fclose(fp);
-                outError = "Failed to initialize CURL context";
-                return false;
-            }
-
-            DownloadProgressContext ctx{fp, progress, &cancelRequested, std::chrono::steady_clock::now(), 0};
-
-            curl_easy_setopt(curl, CURLOPT_URL, effectiveUrl.c_str());
-            typedef size_t (*CurlFileWriteFn)(char*, size_t, size_t, void*);
-            CurlFileWriteFn fileWriteFn = curlFileWriteCallback;
-            curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, fileWriteFn);
-            curl_easy_setopt(curl, CURLOPT_WRITEDATA, &ctx);
-            curl_easy_setopt(curl, CURLOPT_NOSIGNAL, 1L);
-            curl_easy_setopt(curl, CURLOPT_SSL_VERIFYPEER, 0L);
-            curl_easy_setopt(curl, CURLOPT_SSL_VERIFYHOST, 0L);
-            curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L);
-            curl_easy_setopt(curl, CURLOPT_MAXREDIRS, 10L);
-            curl_easy_setopt(curl, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
-            curl_easy_setopt(curl, CURLOPT_DNS_CACHE_TIMEOUT, 3600L);
-            curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, isThumbnailRequest ? 5L : 10L);
-            curl_easy_setopt(curl, CURLOPT_BUFFERSIZE, 256 * 1024L); // 256 KB curl receive buffer
-            curl_easy_setopt(curl, CURLOPT_TCP_NODELAY, 1L);         // Disable Nagle algorithm
-            curl_easy_setopt(curl, CURLOPT_TCP_KEEPALIVE, 1L);
-            curl_easy_setopt(curl, CURLOPT_COOKIEFILE, "");          // Enable cookie engine
-            curl_easy_setopt(curl, CURLOPT_LOW_SPEED_LIMIT, 256L);   // 256 B/s minimum threshold
-            curl_easy_setopt(curl, CURLOPT_LOW_SPEED_TIME, isThumbnailRequest ? 6L : 15L);
-            curl_easy_setopt(curl, CURLOPT_USERAGENT, "Mozilla/5.0 (Nintendo Switch; ShareApplet) AppleWebKit/609.4 (KHTML, like Gecko) NF/6.0.2.22.5 NintendoBrowser/5.1.0.22474");
-            curl_easy_setopt(curl, CURLOPT_XFERINFOFUNCTION, curlXferProgressCallback);
-            curl_easy_setopt(curl, CURLOPT_XFERINFODATA, &ctx);
-            curl_easy_setopt(curl, CURLOPT_NOPROGRESS, 0L);
-
-            CURLcode res = curl_easy_perform(curl);
-            long httpCode = 0;
-            curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &httpCode);
-
-            // Detach stack-allocated callbacks/context before returning so persistent handle stays clean
-            curl_easy_setopt(curl, CURLOPT_WRITEDATA, nullptr);
-            curl_easy_setopt(curl, CURLOPT_XFERINFODATA, nullptr);
-            curl_easy_setopt(curl, CURLOPT_NOPROGRESS, 1L);
-
-            fflush(fp);
-            fclose(fp);
-
-            if (res == CURLE_ABORTED_BY_CALLBACK || res == CURLE_WRITE_ERROR || cancelRequested.load()) {
-                if (cancelRequested.load() || res == CURLE_ABORTED_BY_CALLBACK) {
+            for (int attempt = 1; attempt <= maxRetriesPerUrl; ++attempt) {
+                if (cancelRequested.load()) {
                     remove(destPath.c_str());
-                    outError = "Download cancelled by user";
+                    outError = "Загрузка отменена";
                     return false;
                 }
-            }
 
-            if (res == CURLE_OK && (httpCode >= 200 && httpCode < 300)) {
-                struct stat outSt{};
-                if (stat(destPath.c_str(), &outSt) == 0 && outSt.st_size > 256) {
-                    success = true;
-                    break;
+                FILE* fp = fopen(destPath.c_str(), "wb");
+                if (!fp) {
+                    outError = "Не удалось открыть файл на SD: " + destPath;
+                    return false;
                 }
-                lastError = "Downloaded file is empty or truncated";
-            } else if (res != CURLE_OK) {
-                lastError = std::string("Download failed: ") + curl_easy_strerror(res);
-            } else {
-                lastError = "Server returned HTTP status " + std::to_string(httpCode);
+
+                // 256 KB memory buffer for MicroSD block writes (eliminates FAT32 SD-card write stalls)
+                std::vector<char> fileBuffer(256 * 1024);
+                setvbuf(fp, fileBuffer.data(), _IOFBF, fileBuffer.size());
+
+                CURL* curl = getThreadCurlHandle(m_curlShare);
+                if (!curl) {
+                    fclose(fp);
+                    outError = "Не удалось инициализировать CURL";
+                    return false;
+                }
+
+                DownloadProgressContext ctx{fp, progress, &cancelRequested, std::chrono::steady_clock::now(), 0};
+
+                curl_easy_setopt(curl, CURLOPT_URL, tryUrl.c_str());
+                typedef size_t (*CurlFileWriteFn)(char*, size_t, size_t, void*);
+                CurlFileWriteFn fileWriteFn = curlFileWriteCallback;
+                curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, fileWriteFn);
+                curl_easy_setopt(curl, CURLOPT_WRITEDATA, &ctx);
+                curl_easy_setopt(curl, CURLOPT_NOSIGNAL, 1L);
+                curl_easy_setopt(curl, CURLOPT_SSL_VERIFYPEER, 0L);
+                curl_easy_setopt(curl, CURLOPT_SSL_VERIFYHOST, 0L);
+                curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L);
+                curl_easy_setopt(curl, CURLOPT_MAXREDIRS, 10L);
+                curl_easy_setopt(curl, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
+                curl_easy_setopt(curl, CURLOPT_DNS_CACHE_TIMEOUT, 3600L);
+                curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, isThumbnailRequest ? 5L : 10L);
+                if (isThumbnailRequest) {
+                    curl_easy_setopt(curl, CURLOPT_TIMEOUT, 12L);
+                }
+                curl_easy_setopt(curl, CURLOPT_BUFFERSIZE, 256 * 1024L);
+                curl_easy_setopt(curl, CURLOPT_TCP_NODELAY, 1L);
+                curl_easy_setopt(curl, CURLOPT_TCP_KEEPALIVE, 1L);
+                curl_easy_setopt(curl, CURLOPT_COOKIEFILE, "");
+                curl_easy_setopt(curl, CURLOPT_LOW_SPEED_LIMIT, 256L);
+                curl_easy_setopt(curl, CURLOPT_LOW_SPEED_TIME, isThumbnailRequest ? 6L : 15L);
+                curl_easy_setopt(curl, CURLOPT_USERAGENT, "Mozilla/5.0 (Nintendo Switch; ShareApplet) AppleWebKit/609.4 (KHTML, like Gecko) NF/6.0.2.22.5 NintendoBrowser/5.1.0.22474");
+                curl_easy_setopt(curl, CURLOPT_XFERINFOFUNCTION, curlXferProgressCallback);
+                curl_easy_setopt(curl, CURLOPT_XFERINFODATA, &ctx);
+                curl_easy_setopt(curl, CURLOPT_NOPROGRESS, 0L);
+
+                CURLcode res = curl_easy_perform(curl);
+                long httpCode = 0;
+                curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &httpCode);
+
+                curl_easy_setopt(curl, CURLOPT_WRITEDATA, nullptr);
+                curl_easy_setopt(curl, CURLOPT_XFERINFODATA, nullptr);
+                curl_easy_setopt(curl, CURLOPT_NOPROGRESS, 1L);
+
+                fflush(fp);
+                fclose(fp);
+
+                if (res == CURLE_ABORTED_BY_CALLBACK || res == CURLE_WRITE_ERROR || cancelRequested.load()) {
+                    if (cancelRequested.load() || res == CURLE_ABORTED_BY_CALLBACK) {
+                        remove(destPath.c_str());
+                        outError = "Загрузка отменена";
+                        return false;
+                    }
+                }
+
+                if (res == CURLE_OK && (httpCode >= 200 && httpCode < 300)) {
+                    struct stat outSt{};
+                    if (stat(destPath.c_str(), &outSt) == 0 && outSt.st_size > 256) {
+                        success = true;
+                        break;
+                    }
+                    lastError = "Файл пустой или оборван при передаче";
+                } else if (res != CURLE_OK) {
+                    if (res == CURLE_COULDNT_RESOLVE_HOST) lastError = "Не найден DNS (проверьте Wi-Fi)";
+                    else if (res == CURLE_OPERATION_TIMEDOUT) lastError = "Таймаут загрузки";
+                    else if (res == CURLE_COULDNT_CONNECT) lastError = "Нет подключения к серверу";
+                    else lastError = std::string("Ошибка сети: ") + curl_easy_strerror(res);
+                } else {
+                    lastError = "Сервер вернул HTTP " + std::to_string(httpCode);
+                    // Не тратим время на бессмысленные повторы при 404/403
+                    if (httpCode == 404 || httpCode == 403) {
+                        fatalHttpError = true;
+                        remove(destPath.c_str());
+                        break;
+                    }
+                }
+
+                remove(destPath.c_str());
+
+                if (attempt < maxRetriesPerUrl && !cancelRequested.load()) {
+                    svcSleepThread(400000000ULL * attempt);
+                }
             }
-
-            remove(destPath.c_str());
-
-            // If an attempt failed and not cancelled, wait a moment and retry with backoff
-            if (attempt < maxRetries && !cancelRequested.load()) {
-                svcSleepThread(500000000ULL * attempt); // 0.5s, 1.0s backoff
+            // Если это 404 и это был не CDN-фолбек превью, нет смысла пытаться дальше
+            if (fatalHttpError && candidateUrls.size() == 1) {
+                break;
             }
         }
 

@@ -939,6 +939,9 @@ void App::shutdown() {
     if (m_startupUpdateThread.joinable()) {
         m_startupUpdateThread.join();
     }
+    if (m_netDiagThread.joinable()) {
+        m_netDiagThread.join();
+    }
     m_videoPlayer.close();
     m_cancelPreview.store(true);
     if (m_previewThread.joinable()) {
@@ -1169,18 +1172,38 @@ void App::updateApplicationNro() {
         std::string checkUrl = std::string(Config::VERSION_CHECK_URL) + "?t=" + std::to_string(std::chrono::system_clock::now().time_since_epoch().count());
         bool checkOk = m_platform->fetchCatalog(checkUrl, versionJsonStr, checkErr);
 
+        // Честная диагностика: если не удалось связаться с GitHub/CDN, сообщаем об ошибке сети,
+        // а НЕ выдаём ложное "установлена актуальная версия"!
+        if (!checkOk || versionJsonStr.empty()) {
+            {
+                std::lock_guard<std::mutex> lock(m_nroMutex);
+                m_nroUpdateError = "CHECK_FAILED:" + (checkErr.empty() ? "Нет ответа от сервера обновлений" : checkErr);
+                m_nroUpdateSuccess = false;
+            }
+            m_nroUpdateDone.store(true);
+            m_isUpdatingNro.store(false);
+            return;
+        }
+
         std::string latestVer = Config::APP_VERSION;
         std::string releaseNotes = "Пакет обновлений H3H Backgrounds";
-        if (checkOk && !versionJsonStr.empty()) {
-            try {
-                auto vJson = nlohmann::json::parse(versionJsonStr);
-                if (vJson.contains("latestVersion")) {
-                    latestVer = vJson["latestVersion"].get<std::string>();
-                }
-                if (vJson.contains("releaseNotes")) {
-                    releaseNotes = vJson["releaseNotes"].get<std::string>();
-                }
-            } catch (...) {}
+        try {
+            auto vJson = nlohmann::json::parse(versionJsonStr);
+            if (vJson.contains("latestVersion")) {
+                latestVer = vJson["latestVersion"].get<std::string>();
+            }
+            if (vJson.contains("releaseNotes")) {
+                releaseNotes = vJson["releaseNotes"].get<std::string>();
+            }
+        } catch (...) {
+            {
+                std::lock_guard<std::mutex> lock(m_nroMutex);
+                m_nroUpdateError = "CHECK_FAILED:Повреждённый ответ version.json";
+                m_nroUpdateSuccess = false;
+            }
+            m_nroUpdateDone.store(true);
+            m_isUpdatingNro.store(false);
+            return;
         }
 
         auto isSemverGreater = [](const std::string& cand, const std::string& cur) -> bool {
@@ -1721,33 +1744,60 @@ void App::update() {
 
         if (ok) {
             m_activeDialog = DialogType::UpdateSuccess;
-    m_dialogOpenedAt = SDL_GetTicks();
+            m_dialogOpenedAt = SDL_GetTicks();
             m_dialogTitle = (m_language == Language::Russian) ? "Обновление завершено!" : "Update Complete!";
             m_dialogMessage = (m_language == Language::Russian)
-                ? "Приложение H3H-Backgrounds.nro успешно обновлено до актуальной версии!\nНажмите [A], чтобы перезапустить сейчас, или [B] для продолжения."
-                : "H3H-Backgrounds.nro updated successfully!\nPress [A] to restart now, or [B] to continue.";
+                ? (std::string("Приложение ") + Config::APP_NAME + ".nro успешно обновлено!\nНажмите [A], чтобы перезапустить сейчас, или [B] для продолжения.")
+                : (std::string(Config::APP_NAME) + ".nro updated successfully!\nPress [A] to restart now, or [B] to continue.");
             m_dialogFocus = 0;
             m_statusNotification = (m_language == Language::Russian) ? "Приложение обновлено!" : "Updated!";
         } else if (err == "ALREADY_UP_TO_DATE") {
             m_activeDialog = DialogType::MessageAlert;
-    m_dialogOpenedAt = SDL_GetTicks();
+            m_dialogOpenedAt = SDL_GetTicks();
             m_dialogTitle = (m_language == Language::Russian) ? "Обновление не требуется" : "Up to date";
             m_dialogMessage = (m_language == Language::Russian)
-                ? ("У вас уже установлена актуальная версия:\nH3H-Backgrounds v" + std::string(Config::APP_VERSION) + ".\nНовых версий на сервере не найдено.")
-                : ("You are already running the latest version:\nv" + std::string(Config::APP_VERSION) + ".");
+                ? (std::string("У вас уже установлена актуальная версия:\n") + Config::APP_NAME + " v" + std::string(Config::APP_VERSION) + ".\nНовых версий на сервере не найдено.")
+                : (std::string("You are already running the latest version:\n") + Config::APP_NAME + " v" + std::string(Config::APP_VERSION) + ".");
             m_dialogFocus = 0;
             m_statusNotification = (m_language == Language::Russian) ? "Установлена последняя версия" : "Up to date";
+        } else if (err.rfind("CHECK_FAILED:", 0) == 0) {
+            std::string reason = err.substr(13);
+            m_activeDialog = DialogType::MessageAlert;
+            m_dialogOpenedAt = SDL_GetTicks();
+            m_dialogTitle = (m_language == Language::Russian) ? "Нет связи с сервером обновлений" : "Update Server Unreachable";
+            m_dialogMessage = (m_language == Language::Russian)
+                ? ("Не удалось проверить обновления с GitHub и CDN.\nПричина: " + reason + "\nЗапустите «Диагностика сети» в Настройках или проверьте Wi-Fi / DNS.")
+                : ("Failed to reach GitHub & CDN update mirrors.\nReason: " + reason + "\nRun Network Test in Settings or check Wi-Fi / DNS.");
+            m_dialogFocus = 0;
+            m_statusNotification = (m_language == Language::Russian) ? ("Нет связи: " + reason) : ("Offline: " + reason);
         } else {
             m_activeDialog = DialogType::MessageAlert;
-    m_dialogOpenedAt = SDL_GetTicks();
+            m_dialogOpenedAt = SDL_GetTicks();
             m_dialogTitle = (m_language == Language::Russian) ? "Ошибка обновления" : "Update Error";
             m_dialogMessage = (m_language == Language::Russian)
-                ? ("Не удалось проверить или применить обновление: " + err)
-                : ("Failed to apply update: " + err);
+                ? ("Не удалось проверить или применить обновление:\n" + err)
+                : ("Failed to apply update:\n" + err);
             m_dialogFocus = 0;
             m_statusNotification = (m_language == Language::Russian) ? ("Ошибка: " + err) : ("Error: " + err);
         }
         m_notificationFramesRemaining = 240;
+    }
+
+    // Отображение результата фоновой диагностики сети (v1.6.0)
+    if (m_netDiagDone.exchange(false)) {
+        std::string report;
+        {
+            std::lock_guard<std::mutex> lock(m_netDiagMutex);
+            report = std::move(m_netDiagReport);
+        }
+        if (m_netDiagThread.joinable()) {
+            m_netDiagThread.join();
+        }
+        m_activeDialog = DialogType::MessageAlert;
+        m_dialogOpenedAt = SDL_GetTicks();
+        m_dialogTitle = tr("Диагностика сети (GitHub / CDN)", "Network Diagnostics (GitHub / CDN)");
+        m_dialogMessage = report;
+        m_dialogFocus = 0;
     }
 
     // Process background queue task completion
@@ -3832,7 +3882,10 @@ void App::onButtonPress(int button) {
                 case 1: // Refresh Catalog (Turbo .gz)
                     fetchRemoteCatalog();
                     break;
-                case 2: // Идея 4: Toggle Auto-Rotation of Multi-Cover Slots on Boot
+                case 2: // Network Diagnostics (GitHub / CDN)
+                    runNetworkDiagnostics();
+                    break;
+                case 3: // Auto-Rotation of Multi-Cover Slots on Boot
                     m_autoRotateCoversOnBoot = !m_autoRotateCoversOnBoot;
                     saveAppSettings();
                     m_statusNotification = m_autoRotateCoversOnBoot
@@ -3840,11 +3893,11 @@ void App::onButtonPress(int button) {
                         : tr("Авто-ротация слотов при входе: ВЫКЛ", "Auto-rotate cover slots on boot: OFF");
                     m_notificationFramesRemaining = 120;
                     break;
-                case 3: // Clear thumbnail previews cache
+                case 4: // Clear all thumbnail & video preview caches in 1 click
                     clearThumbnailCache();
-                    break;
-                case 4: // Clear video player cache
                     clearVideoPreviewCache();
+                    m_statusNotification = tr("Кэш превью и видео очищен", "Preview & video cache cleared");
+                    m_notificationFramesRemaining = 120;
                     break;
                 case 5: // Clear Local Catalog Cache (cache.json)
                     m_catalogManager.loadFromJsonString("{\"schemaVersion\":1,\"updatedAt\":\"\",\"games\":[]}", m_statusNotification);
@@ -3946,36 +3999,21 @@ void App::renderHeader() {
     const auto& s = getStrings(m_language);
     (void)s;
 
-    // 4IFIR Cyber-Glass Top Bar (matching TorrentShopNX Header)
+    // Чистая минималистичная шапка v1.6.0 (без визуального шума)
     drawRect(0, 0, Theme::SCREEN_WIDTH, 64, Theme::COLOR_BG_HEADER);
     drawRect(0, 63, Theme::SCREEN_WIDTH, 1, Theme::COLOR_BORDER);
 
-    // Left Branding: App Name + Tag Badge
-    // Triple animated equalizer accent bars (Cyber Audio Visualizer)
-    int h0 = static_cast<int>(m_equalizerHeights[0]);
-    int h1 = static_cast<int>(m_equalizerHeights[1]);
-    int h2 = static_cast<int>(m_equalizerHeights[2]);
-    drawRoundedRect(30, 42 - h0, 4, h0, 2, Theme::COLOR_FOCUS_CYAN);
-    drawRoundedRect(38, 44 - h1, 4, h1, 2, Theme::COLOR_FOCUS_CYAN);
-    drawRoundedRect(46, 42 - h2, 4, h2, 2, Theme::COLOR_FOCUS_CYAN);
-
-    // App Title
-    drawText(Config::APP_NAME, 62, 18, Theme::COLOR_TEXT_PRIMARY, 20);
+    // Акцентный вертикальный индикатор + Название и версия
+    drawRoundedRect(28, 19, 5, 26, 2, Theme::COLOR_FOCUS_CYAN);
+    drawText(Config::APP_NAME, 44, 18, Theme::COLOR_TEXT_PRIMARY, 20);
     int titleW = measureTextWidth(Config::APP_NAME, 20);
 
-    // Version Tag Pill
-#ifdef H3H_AFTER_DARK
-    std::string tagText = "18+";
-#else
-    std::string tagText = "NX";
-#endif
-    int nxW = measureTextWidth(tagText, 12) + 16;
-    int nxX = 64 + titleW + 12;
-    drawRoundedRect(nxX, 20, nxW, 24, 6, Theme::COLOR_FOCUS_CYAN);
-    drawTextCentered(tagText, nxX + nxW / 2, 24, Theme::COLOR_BG_BASE, 12);
-
-    std::string verText = "v" + std::string(Config::APP_VERSION);
-    drawText(verText, nxX + nxW + 8, 24, Theme::COLOR_TEXT_MUTED, 12);
+    std::string verText = std::string("v") + Config::APP_VERSION;
+    int verX = 44 + titleW + 10;
+    int verW = measureTextWidth(verText, 11) + 14;
+    drawRoundedRect(verX, 21, verW, 22, 6, Theme::COLOR_FOCUS_FILL);
+    drawRoundedOutline(verX, 21, verW, 22, 6, Theme::COLOR_FOCUS_CYAN, Theme::COLOR_FOCUS_CYAN, 1);
+    drawTextCentered(verText, verX + verW / 2, 25, Theme::COLOR_FOCUS_CYAN, 11);
 
     // Global Unified Top Tab Strip: [L] Главная | Каталог | Иконки | Мои игры | Загрузки | Настройки [R]
     const char* tabLabelsRu[6] = {"Главная", "Каталог", "Иконки", "Мои игры", "Загрузки", "Настройки"};
@@ -4119,45 +4157,29 @@ void App::renderFooter() {
 
     if (m_activeTab == Tab::Home) {
         drawPrompt("A", tr("Открыть", "Open"), Theme::COLOR_FOCUS_CYAN);
-        drawPrompt("B", tr("Выход", "Exit"), Theme::COLOR_TEXT_MUTED);
-        drawPrompt("X", !m_newlyDetectedTitleIds.empty() ? tr("Меню [★]", "Actions [★]") : tr("Обновить базу", "Refresh DB"), Theme::COLOR_FOCUS_CYAN);
         drawPrompt("Y", tr("Поиск", "Search"), Theme::COLOR_FOCUS_PINK);
-        std::string minusFooterLbl;
-        Color minusFooterCol = Theme::COLOR_WARNING;
-        if (m_homeFocusedTile == 1) {
-            minusFooterLbl = tr("HQ-иконки", "HQ Icons");
-            minusFooterCol = Theme::COLOR_FOCUS_PINK;
-        } else if (m_homeFocusedTile == 4) {
-            minusFooterLbl = tr("Авто-ротация", "Auto-Rotate");
-            minusFooterCol = Theme::COLOR_WARNING;
-        } else if (!m_newlyDetectedTitleIds.empty()) {
-            minusFooterLbl = tr("Новинки ★", "Install New ★");
-        } else {
-            minusFooterLbl = tr("Все недостающие", "Install Missing");
-        }
-        drawPrompt("-", minusFooterLbl, minusFooterCol);
-        drawPrompt("L/R", tr("Разделы", "Tabs"), Theme::COLOR_FOCUS_CYAN);
+        std::string minusFooterLbl = !m_newlyDetectedTitleIds.empty()
+            ? tr("Новинки ★", "Install New ★")
+            : tr("Поставить всем", "Install Missing");
+        drawPrompt("-", minusFooterLbl, Theme::COLOR_WARNING);
+        drawPrompt("X", tr("Обновить базу", "Refresh DB"), Theme::COLOR_FOCUS_CYAN);
+        drawPrompt("B", tr("Выход", "Exit"), Theme::COLOR_TEXT_MUTED);
     } else if (m_activeTab == Tab::Catalog || m_activeTab == Tab::VideoIcons || m_activeTab == Tab::MyGames) {
-        drawPrompt("A", (m_activeTab == Tab::VideoIcons) ? tr("Установить", "Install") : tr("Выбрать", "Select"), Theme::COLOR_FOCUS_CYAN);
-        drawPrompt("B", tr("Назад", "Back"), Theme::COLOR_TEXT_MUTED);
+        drawPrompt("A", (m_activeTab == Tab::VideoIcons) ? tr("Установить", "Install") : tr("Открыть", "Open"), Theme::COLOR_FOCUS_CYAN);
         drawPrompt("X", tr("Действия", "Actions"), Theme::COLOR_FOCUS_PINK);
         drawPrompt("Y", tr("Поиск", "Search"), Theme::COLOR_FOCUS_CYAN);
         drawPrompt("-", tr("Фильтр", "Filter"), Theme::COLOR_TEXT_PRIMARY);
-        drawPrompt("R↕", tr("А–Я", "A–Z"), Theme::COLOR_WARNING);
-        drawPrompt("L/R", tr("Разделы", "Tabs"), Theme::COLOR_FOCUS_CYAN);
+        drawPrompt("B", tr("Назад", "Back"), Theme::COLOR_TEXT_MUTED);
     } else if (m_activeTab == Tab::Downloads) {
         drawPrompt("A", tr("Повторить", "Retry"), Theme::COLOR_FOCUS_CYAN);
-        drawPrompt("B", tr("Назад", "Back"), Theme::COLOR_TEXT_MUTED);
-        drawPrompt("X", tr("Очистить", "Clear"), Theme::COLOR_DANGER);
-        drawPrompt("Y", tr("Поиск", "Search"), Theme::COLOR_FOCUS_CYAN);
         drawPrompt("-", tr("Убрать", "Remove"), Theme::COLOR_FOCUS_PINK);
-        drawPrompt("L/R", tr("Разделы", "Tabs"), Theme::COLOR_FOCUS_CYAN);
-    } else if (m_activeTab == Tab::Settings) {
-        drawPrompt("A", tr("Применить", "Apply"), Theme::COLOR_FOCUS_CYAN);
+        drawPrompt("X", tr("Очистить", "Clear"), Theme::COLOR_DANGER);
         drawPrompt("B", tr("Назад", "Back"), Theme::COLOR_TEXT_MUTED);
+    } else if (m_activeTab == Tab::Settings) {
+        drawPrompt("A", tr("Выполнить", "Run"), Theme::COLOR_FOCUS_CYAN);
         drawPrompt("X", tr("Обновить базу", "Refresh DB"), Theme::COLOR_FOCUS_PINK);
         drawPrompt("+", tr("Обновить NRO", "Update NRO"), Theme::COLOR_WARNING);
-        drawPrompt("L/R", tr("Разделы", "Tabs"), Theme::COLOR_FOCUS_CYAN);
+        drawPrompt("B", tr("Назад", "Back"), Theme::COLOR_TEXT_MUTED);
     }
 }
 
@@ -4213,52 +4235,51 @@ void App::renderTabHome() {
 
     if (m_homeFocusedTile == 0) {
 #ifdef H3H_AFTER_DARK
-        pillTag = tr("AFTER DARK 18+ • SPLIT-STUDIO 16:9 + 1:1", "AFTER DARK 18+ • SPLIT-STUDIO 16:9 + 1:1");
-        heroTitle = tr("Коллекция видеофонов After Dark", "After Dark Live Video Studio");
+        pillTag = tr("AFTER DARK 18+ • HEVC + HD", "AFTER DARK 18+ • HEVC + HD");
+        heroTitle = tr("Каталог видеофонов After Dark", "After Dark Video Backgrounds");
 #else
-        pillTag = tr("SPLIT-STUDIO • КАТАЛОГ 16:9 + 1:1", "SPLIT-STUDIO • 16:9 + 1:1 CATALOG");
-        heroTitle = tr("Живой каталог видеофонов", "Live Video Backgrounds Studio");
+        pillTag = tr("КАТАЛОГ • LATITUDE HEVC ⚡", "CATALOG • LATITUDE HEVC ⚡");
+        heroTitle = tr("Каталог видеофонов", "Video Backgrounds Catalog");
 #endif
-        heroSub1 = std::to_string(totalGames) + tr(" игр в базе  •  ", " games in DB  •  ") +
-                   std::to_string(totalVariants) + tr(" HD-вариантов", " HD variants");
-        heroSub2 = tr("Список слева + живое комбо-превью 16:9 и 256x256 прямо справа без лишних окон!",
-                      "Split list on the left + live 16:9 & 256x256 combo stage on the right!");
+        heroSub1 = std::to_string(totalGames) + tr(" игр  •  ", " games  •  ") +
+                   std::to_string(totalVariants) + tr(" фонов", " covers");
+        heroSub2 = tr("Выбирайте игру слева — живое превью сразу справа. Установка в 1 нажатие.",
+                      "Pick a game on the left — instant live preview on the right. 1-click install.");
         accentCol = Theme::COLOR_FOCUS_CYAN;
     } else if (m_homeFocusedTile == 1) {
-        pillTag = tr("ULTRA-HQ 256x256 • LANCZOS + CAS", "ULTRA-HQ 256x256 • LANCZOS + CAS");
-        heroTitle = tr("Живые видеоиконки Horizon OS", "Horizon OS Live Video Icons");
-        heroSub1 = std::to_string(totalIcons) + tr(" игр (", " games (") + std::to_string(totalIconVariants) +
-                   tr(" иконок)  •  ", " icons)  •  ") +
-                   std::to_string(installedIconsCount) + tr(" активно на Switch", " active on Switch");
-        heroSub2 = tr("Бесшовный цикл xfade, четкость CAS и высокий профиль H.264 без мыла и рывков.",
-                      "Seamless xfade loop, CAS sharpening & High Profile H.264 clarity.");
+        pillTag = tr("ИКОНКИ 256×256 • HEVC", "256×256 ICONS • HEVC");
+        heroTitle = tr("Живые видеоиконки", "Animated Game Icons");
+        heroSub1 = std::to_string(totalIcons) + tr(" игр с иконками  •  ", " games with icons  •  ") +
+                   std::to_string(installedIconsCount) + tr(" стоит на Switch", " active on Switch");
+        heroSub2 = tr("Компактные квадратные видеоиконки 256×256 для меню 4IFIR / Latitude.",
+                      "Compact 256×256 animated icons for 4IFIR / Latitude home menu.");
         accentCol = Theme::COLOR_FOCUS_PINK;
     } else if (m_homeFocusedTile == 2) {
-        pillTag = tr("МОЯ КОНСОЛЬ • МУЛЬТИ-СЛОТЫ И ФОРВАРДЕРЫ", "MY CONSOLE • MULTI-SLOTS & FORWARDERS");
-        heroTitle = tr("Менеджер установленных игр", "Installed Console Games Manager");
-        heroSub1 = tr("На вашей консоли: ", "On console: ") + std::to_string(installedRealCount) +
-                   tr(" игр  •  Оформлено: ", " games  •  Styled: ") + std::to_string(installedCoveredCount);
-        heroSub2 = tr("Ротация до 4 видеофонов на одну игру и привязка любых кастомных портов в 1 клик.",
-                      "Up to 4 cover rotation slots per game & 1-click forwarder binding.");
+        pillTag = tr("МОЯ КОНСОЛЬ", "MY CONSOLE");
+        heroTitle = tr("Мои игры на Switch", "My Installed Games");
+        heroSub1 = tr("Игр на консоли: ", "Installed: ") + std::to_string(installedRealCount) +
+                   tr("  •  С фоном: ", "  •  Styled: ") + std::to_string(installedCoveredCount);
+        heroSub2 = tr("Быстрая установка фонов, ротация слотов и привязка кастомных портов.",
+                      "Fast background install, multi-slot rotation & custom forwarder linking.");
         accentCol = Theme::COLOR_SUCCESS;
     } else if (m_homeFocusedTile == 3) {
-        pillTag = tr("TURBO STREAM • ПОТОКОВАЯ ОЧЕРЕДЬ", "TURBO STREAM • DOWNLOAD QUEUE");
-        heroTitle = tr("Менеджер загрузок 4IFIR", "4IFIR Streaming Queue");
-        heroSub1 = tr("Активных задач в очереди: ", "Active tasks in queue: ") + std::to_string(activeQueueTasks);
-        heroSub2 = tr("Фоновая докачка фонов и HQ-иконок с мгновенной активацией на SD-карте.",
-                      "Background streaming for covers & HQ icons with instant SD activation.");
+        pillTag = tr("ОЧЕРЕДЬ ЗАГРУЗОК", "DOWNLOAD QUEUE");
+        heroTitle = tr("Загрузки", "Downloads");
+        heroSub1 = tr("Активных задач: ", "Active tasks: ") + std::to_string(activeQueueTasks);
+        heroSub2 = tr("Скачивание видеофонов и иконок в фоне с автоматической активацией.",
+                      "Background downloading of covers & icons with instant activation.");
         accentCol = Theme::COLOR_FOCUS_CYAN;
     } else {
-        pillTag = tr("СИСТЕМА • ПАМЯТЬ MICROSD И OTA", "SYSTEM • MICROSD STORAGE & OTA");
-        heroTitle = tr("Настройки, кэш и авто-ротация", "Settings, Cache & Auto-Rotation");
+        pillTag = tr("НАСТРОЙКИ И СЕТЬ", "SETTINGS & NETWORK");
+        heroTitle = tr("Настройки, сеть и кэш", "Settings, Network & Cache");
         char sdLine[96];
         std::snprintf(sdLine, sizeof(sdLine), "%s %.1f GB  •  %s %s",
-                      tr("Свободно на SD:", "Free on SD:"), freeSdGb,
+                      tr("Свободно на SD:", "Free SD:"), freeSdGb,
                       tr("Авто-ротация:", "Auto-Rotate:"),
                       m_autoRotateCoversOnBoot ? tr("ВКЛ", "ON") : tr("ВЫКЛ", "OFF"));
         heroSub1 = sdLine;
-        heroSub2 = tr("Турбо-обновление сжатой базы (.gz), проверка целостности и очистка кэша.",
-                      "Compressed (.gz) catalog sync, integrity check & cache cleanup.");
+        heroSub2 = tr("Обновление приложения и каталога, тест сети GitHub/CDN и очистка кэша.",
+                      "App & catalog updates, GitHub/CDN network test and cache cleanup.");
         accentCol = Theme::COLOR_WARNING;
     }
 
@@ -4715,8 +4736,19 @@ void App::renderTabMyGames() {
 
         std::string dispName = isNewGame ? ("★ " + game.name) : game.name;
         drawText(dispName, 48, startY + 10, isSelected ? Theme::COLOR_FOCUS_CYAN : (isNewGame ? Theme::COLOR_WARNING : Theme::COLOR_TEXT_PRIMARY), 14, 268);
-        std::string subTid = game.titleId + (game.installedCoversCount > 1 ? (" • " + std::to_string(game.installedCoversCount) + " слота") : "");
-        drawText(subTid, 48, startY + 34, Theme::COLOR_TEXT_MUTED, 11, 268);
+        std::string subLine;
+        if (game.installedCoversCount > 1) {
+            subLine = std::to_string(game.installedCoversCount) + tr(" слота на SD", " slots on SD");
+        } else if (game.hasCatalogMatch) {
+            int vc = static_cast<int>(game.catalogEntry.variants.size());
+            subLine = std::to_string(vc) + tr(" вар. в базе", " in catalog");
+            for (const auto& cv : game.catalogEntry.variants) {
+                if (cv.codec == "hevc" || cv.codec == "h265") { subLine += " • HEVC ⚡"; break; }
+            }
+        } else {
+            subLine = tr("Нестандартный ID • Привязать", "Custom ID • Link");
+        }
+        drawText(subLine, 48, startY + 34, Theme::COLOR_TEXT_MUTED, 11, 268);
 
         // Status pill: Cover & Video Icon
         if (game.hasInstalledCover && game.hasInstalledIcon) {
@@ -4847,12 +4879,12 @@ void App::renderTabMyGames() {
                 drawText(vTitle, 545, vY + 12, isVarSelected ? Theme::COLOR_FOCUS_CYAN : Theme::COLOR_TEXT_PRIMARY, 15, 430);
 
                 double mb = static_cast<double>(v.sizeBytes) / (1024.0 * 1024.0);
-                char szBuf[16];
-                if (mb >= 0.1) snprintf(szBuf, sizeof(szBuf), "%.1f MB", mb);
-                else snprintf(szBuf, sizeof(szBuf), "~3.5 MB");
-                std::string meta = std::to_string(v.width) + "x" + std::to_string(v.height) + " @" +
-                                   std::to_string(static_cast<int>(v.fps)) + "fps • " + std::string(szBuf);
-                drawText(meta, 545, vY + 42, Theme::COLOR_TEXT_MUTED, 12, 220);
+                char szBuf[24];
+                if (mb >= 1.0) snprintf(szBuf, sizeof(szBuf), "%.1f MB", mb);
+                else if (v.sizeBytes >= 1024) snprintf(szBuf, sizeof(szBuf), "%llu KB", static_cast<unsigned long long>(v.sizeBytes / 1024));
+                else snprintf(szBuf, sizeof(szBuf), "720p HD");
+                std::string meta = std::to_string(v.width) + "x" + std::to_string(v.height) + " • " + std::string(szBuf);
+                drawText(meta, 545, vY + 42, Theme::COLOR_TEXT_MUTED, 12, 195);
 
                 int vBadgeX = 740;
                 bool isActiveOnConsole = (selGame.hasInstalledCover && v.id == selGame.installedVariantId);
@@ -4862,13 +4894,19 @@ void App::renderTabMyGames() {
                     drawTextCentered(tr("АКТИВЕН", "ACTIVE"), vBadgeX + 44, vY + 44, Theme::COLOR_SUCCESS, 10);
                     vBadgeX += 94;
                 }
+                if (v.codec == "hevc" || v.codec == "h265") {
+                    drawRoundedRect(vBadgeX, vY + 39, 62, 22, 4, {0x10, 0xB9, 0x81, 0x28});
+                    drawRoundedOutline(vBadgeX, vY + 39, 62, 22, 4, Theme::COLOR_SUCCESS, Theme::COLOR_SUCCESS, 1);
+                    drawTextCentered("HEVC ⚡", vBadgeX + 31, vY + 44, Theme::COLOR_SUCCESS, 10);
+                    vBadgeX += 68;
+                }
                 if (v.hasAudio) {
                     drawRoundedRect(vBadgeX, vY + 39, 58, 22, 4, {0x10, 0xB9, 0x81, 0x33});
                     drawRoundedOutline(vBadgeX, vY + 39, 58, 22, 4, Theme::COLOR_SUCCESS, Theme::COLOR_SUCCESS, 1);
                     drawTextCentered(tr("ЗВУК", "AUDIO"), vBadgeX + 29, vY + 44, Theme::COLOR_SUCCESS, 10);
                     vBadgeX += 64;
                 }
-                if (v.hasIcon) {
+                if (v.hasIcon && vBadgeX + 72 <= 972) {
                     drawRoundedRect(vBadgeX, vY + 39, 72, 22, 4, Theme::COLOR_ICON_BADGE_FILL);
                     drawRoundedOutline(vBadgeX, vY + 39, 72, 22, 4, Theme::COLOR_ICON_BADGE, Theme::COLOR_ICON_BADGE, 1);
                     drawTextCentered("256x256", vBadgeX + 36, vY + 44, Theme::COLOR_ICON_BADGE, 10);
@@ -5192,7 +5230,7 @@ void App::renderTabCatalog() {
         {CatalogSortMode::InstalledOnly, "На консоли",  "Installed"},
         {CatalogSortMode::IconsOnly,     "256x256",     "256x256"},
         {CatalogSortMode::AudioOnly,     "Звук ♪",      "Audio ♪"},
-        {CatalogSortMode::Fps60Only,     "60 FPS",      "60 FPS"},
+        {CatalogSortMode::HevcOnly,      "HEVC ⚡",     "HEVC ⚡"},
         {CatalogSortMode::FavoritesOnly, "Избр. ★",     "Fav ★"},
         {CatalogSortMode::Alphabetical,  "А–Я",         "A–Z"}
     };
@@ -5329,7 +5367,7 @@ void App::renderTabCatalog() {
         drawText(dispTitle, infoX, y + 12, isFocused ? (isFav ? Theme::COLOR_FOCUS_PINK : Theme::COLOR_FOCUS_CYAN) : Theme::COLOR_TEXT_PRIMARY, 16, 495);
 
         std::string pubText = game.publisher.empty() ? "Nintendo Switch" : game.publisher;
-        drawText(game.titleId + "  •  " + pubText, infoX, y + 36, Theme::COLOR_TEXT_MUTED, 11, 460);
+        drawText(pubText, infoX, y + 36, Theme::COLOR_TEXT_MUTED, 11, 460);
 
         // Компактный ряд бейджей снизу строки (y + 56)
         int curBadgeX = infoX;
@@ -5340,6 +5378,19 @@ void App::renderTabCatalog() {
         drawRoundedOutline(curBadgeX, y + 56, vBadgeW, 20, 5, Theme::COLOR_FOCUS_CYAN, Theme::COLOR_FOCUS_CYAN, 1);
         drawTextCentered(vStr, curBadgeX + vBadgeW / 2, y + 59, Theme::COLOR_FOCUS_CYAN, 10);
         curBadgeX += vBadgeW + 6;
+
+        bool anyHevc = false;
+        for (const auto& cv : covVars) {
+            if (cv.codec == "hevc" || cv.codec == "h265") { anyHevc = true; break; }
+        }
+        if (anyHevc) {
+            std::string hevcStr = "HEVC ⚡";
+            int hevcW = measureTextWidth(hevcStr, 10) + 14;
+            drawRoundedRect(curBadgeX, y + 56, hevcW, 20, 5, {0x10, 0xB9, 0x81, 0x26});
+            drawRoundedOutline(curBadgeX, y + 56, hevcW, 20, 5, Theme::COLOR_SUCCESS, Theme::COLOR_SUCCESS, 1);
+            drawTextCentered(hevcStr, curBadgeX + hevcW / 2, y + 59, Theme::COLOR_SUCCESS, 10);
+            curBadgeX += hevcW + 6;
+        }
 
         auto gameIcons = getUniqueIconVariants(game);
         if (!gameIcons.empty()) {
@@ -5487,17 +5538,15 @@ void App::renderTabCatalog() {
 
     if (activeCover) {
         double mb = static_cast<double>(activeCover->sizeBytes) / (1024.0 * 1024.0);
-        char specBuf[128];
-        if (mb >= 0.1) {
-            std::snprintf(specBuf, sizeof(specBuf), "%s  •  %.1f MB  •  %s",
-                          activeCover->name.c_str(), mb,
-                          activeCover->hasAudio ? tr("Со звуком ♪", "Audio ♪") : "1280x720 HD");
-        } else {
-            std::snprintf(specBuf, sizeof(specBuf), "%s  •  1280x720 HD  •  %s",
-                          activeCover->name.c_str(),
-                          activeCover->hasAudio ? tr("Со звуком ♪", "Audio ♪") : "30 FPS");
-        }
-        drawText(specBuf, stX + 18, metaY + 24, Theme::COLOR_FOCUS_CYAN, 11, stW - 36);
+        char sizePart[32];
+        if (mb >= 1.0) std::snprintf(sizePart, sizeof(sizePart), "%.1f MB", mb);
+        else if (activeCover->sizeBytes >= 1024) std::snprintf(sizePart, sizeof(sizePart), "%llu KB", static_cast<unsigned long long>(activeCover->sizeBytes / 1024));
+        else std::snprintf(sizePart, sizeof(sizePart), "720p HD");
+
+        bool isHevcVar = (activeCover->codec == "hevc" || activeCover->codec == "h265");
+        std::string specStr = activeCover->name + "  •  " + std::string(sizePart) +
+                              (isHevcVar ? "  •  HEVC ⚡" : (activeCover->hasAudio ? tr("  •  Звук ♪", "  •  Audio ♪") : "  •  H.264"));
+        drawText(specStr, stX + 18, metaY + 24, isHevcVar ? Theme::COLOR_SUCCESS : Theme::COLOR_FOCUS_CYAN, 11, stW - 36);
     }
 
     // Переключатель вариантов [◄ / ►] прямо на правом стенде
@@ -5728,27 +5777,27 @@ void App::renderTabSettings() {
              ? (std::string("Проверить и установить новую версию ") + Config::APP_NAME + " с GitHub [+]")
              : (std::string("Check and install the latest ") + Config::APP_NAME + " release from GitHub [+]"),
          std::string("v") + Config::APP_VERSION + " [A]", Theme::COLOR_FOCUS_CYAN},
-        {tr("Турбо-обновление каталога (.gz)", "Turbo Catalog Update (.gz)"),
-         tr("Загрузить сжатый индекс catalog.min.json.gz (~0.8 MB вместо 6.9 MB)", "Download compressed catalog.min.json.gz (~0.8 MB instead of 6.9 MB)"),
-         "GitHub CDN [A]", Theme::COLOR_FOCUS_CYAN},
-        {tr("Авто-ротация слотов видеофонов при входе", "Auto-Rotate Multi-Cover Slots on Boot"),
-         tr("Автоматически менять активный фон при запуске для игр с 2+ установленными слотами", "Automatically cycle active cover on boot for games with 2+ installed slots"),
+        {tr("Обновить каталог видеофонов (.gz)", "Refresh Video Catalog (.gz)"),
+         tr("Загрузить свежий каталог со всеми новыми HEVC-фонами и иконками", "Download latest catalog with all new HEVC backgrounds & icons"),
+         "GitHub / CDN [A]", Theme::COLOR_FOCUS_CYAN},
+        {tr("Диагностика сети (GitHub / CDN)", "Network Test (GitHub / CDN)"),
+         tr("Проверить доступность GitHub, Fastly, GCore и превью H3H-Media-Storage", "Test connectivity to GitHub, Fastly, GCore & H3H-Media-Storage"),
+         tr("[A] Проверить", "[A] Run Test"), Theme::COLOR_SUCCESS},
+        {tr("Авто-ротация слотов при запуске", "Auto-Rotate Cover Slots on Boot"),
+         tr("Автоматически менять активный фон при входе для игр с 2+ слотами", "Automatically cycle active cover on boot for games with 2+ slots"),
          m_autoRotateCoversOnBoot ? tr("ВКЛЮЧЕНО [A]", "ENABLED [A]") : tr("ВЫКЛЮЧЕНО [A]", "DISABLED [A]"),
          m_autoRotateCoversOnBoot ? Theme::COLOR_SUCCESS : Theme::COLOR_TEXT_MUTED},
-        {tr("Очистить кэш мини-превью (галерея)", "Clear Thumbnail Cache (Gallery)"),
-         tr("Удалить сохраненные миниатюры обложек (thumbs/) для освобождения места", "Delete cached cover & icon thumbnails (thumbs/) to free SD space"),
+        {tr("Очистить кэш превью и видео", "Clear Preview & Video Cache"),
+         tr("Удалить все временные миниатюры и кэш предпросмотра на SD-карте", "Delete temporary gallery thumbnails and video preview files on SD"),
          tr("[A] Очистить", "[A] Clear"), Theme::COLOR_FOCUS_PINK},
-        {tr("Очистить кэш видеоплеера (видео)", "Clear Video Preview Cache (MP4)"),
-         tr("Удалить временные видеофайлы предпросмотра (mp4) на SD-карте", "Delete temporary preview video files (mp4) on SD card"),
-         tr("[A] Очистить", "[A] Clear"), Theme::COLOR_FOCUS_PINK},
-        {tr("Очистить локальный кэш каталога", "Reset Local Catalog Cache"),
-         tr("Сбросить локальный файл cache.json и пересканировать игры", "Reset local cache.json and rescan installed games"),
+        {tr("Сбросить локальный кэш каталога", "Reset Local Catalog Cache"),
+         tr("Удалить cache.json и пересканировать установленные игры", "Reset local cache.json and rescan installed games"),
          tr("[A] Сброс", "[A] Reset"), Theme::COLOR_WARNING},
         {tr("Проверка целостности фонов и иконок", "Verify Covers & Icons Integrity"),
-         tr("Сканирование установленных видеофонов и видеоиконок на битые файлы", "Scan installed video covers and icons for corrupted files"),
+         tr("Проверить установленные файлы видеофонов и иконок на повреждения", "Scan installed video covers and icons for corrupted files"),
          tr("[A] Сканировать", "[A] Scan"), Theme::COLOR_FOCUS_CYAN},
         {tr("Язык интерфейса / Language", "Interface Language / Язык"),
-         tr("Выбор языка отображения меню и подсказок управления", "Select display language for menus and button prompts"),
+         tr("Переключение языка меню и подсказок", "Switch display language for menus and hints"),
          (m_language == Language::Russian ? "Русский [A]" : "English [A]"), Theme::COLOR_TEXT_PRIMARY}
     };
 
@@ -5788,9 +5837,10 @@ void App::renderDialog() {
     // Dim background overlay
     drawRect(0, 0, Theme::SCREEN_WIDTH, Theme::SCREEN_HEIGHT, {0x00, 0x00, 0x00, 0xCC});
 
-    // 4IFIR Obsidian Glass Modal
-    int dw = 700;
-    int dh = 270;
+    // 4IFIR Obsidian Glass Modal (адаптивная высота для многострочных алертов)
+    int dw = 720;
+    int newlineCount = static_cast<int>(std::count(m_dialogMessage.begin(), m_dialogMessage.end(), '\n'));
+    int dh = (m_activeDialog == DialogType::MessageAlert && newlineCount >= 3) ? 350 : 275;
     int dx = (Theme::SCREEN_WIDTH - dw) / 2;
     int dy = (Theme::SCREEN_HEIGHT - dh) / 2;
 
@@ -5921,10 +5971,10 @@ void App::renderDialog() {
 
         int btnW = 160;
         int btnH = 40;
-        int btnY = dy + 195;
-        drawRect(dx + 270, btnY, btnW, btnH, Theme::COLOR_BG_SURFACE);
-        drawRectOutline(dx + 270, btnY, btnW, btnH, Theme::COLOR_BORDER, 1);
-        drawText("[A] Закрыть", dx + 310, btnY + 12, Theme::COLOR_TEXT_PRIMARY, 14);
+        int btnY = dy + dh - 64;
+        drawRect(dx + (dw - btnW) / 2, btnY, btnW, btnH, Theme::COLOR_BG_SURFACE);
+        drawRectOutline(dx + (dw - btnW) / 2, btnY, btnW, btnH, Theme::COLOR_FOCUS_CYAN, 1);
+        drawTextCentered(tr("[A] Закрыть", "[A] Close"), dx + dw / 2, btnY + 12, Theme::COLOR_FOCUS_CYAN, 14);
         return;
     }
 
@@ -7812,16 +7862,16 @@ void App::rebuildCatalogFilter() {
             if (!hasIco) continue;
         }
 
-        // 3.2 Smooth 60 FPS Only filter (Idea 6)
-        if (m_catalogSortMode == CatalogSortMode::Fps60Only) {
-            bool has60 = false;
+        // 3.2 Compact HEVC Only filter (Latitude NVDEC — v1.6.0)
+        if (m_catalogSortMode == CatalogSortMode::HevcOnly) {
+            bool hasHevc = false;
             for (const auto& v : g.variants) {
-                if (v.fps >= 50.0) {
-                    has60 = true;
+                if (v.codec == "hevc" || v.codec == "h265") {
+                    hasHevc = true;
                     break;
                 }
             }
-            if (!has60) continue;
+            if (!hasHevc) continue;
         }
 
         // 4. Favorites Only filter
@@ -7863,7 +7913,7 @@ void App::cycleCatalogSortMode() {
         case CatalogSortMode::InstalledOnly: modeDesc = tr("Фильтр: Установленные на консоли", "Filter: Installed on Console"); break;
         case CatalogSortMode::IconsOnly: modeDesc = tr("Фильтр: С HQ-иконками 256x256", "Filter: With 256x256 HQ Icons"); break;
         case CatalogSortMode::AudioOnly: modeDesc = tr("Фильтр: Только со звуком ♪", "Filter: With Audio ♪"); break;
-        case CatalogSortMode::Fps60Only: modeDesc = tr("Фильтр: Плавные 60 FPS", "Filter: Smooth 60 FPS"); break;
+        case CatalogSortMode::HevcOnly: modeDesc = tr("Фильтр: Компактные HEVC ⚡ (Latitude)", "Filter: Compact HEVC ⚡ (Latitude)"); break;
         case CatalogSortMode::FavoritesOnly: modeDesc = tr("Фильтр: ★ Избранное", "Filter: ★ Favorites"); break;
         case CatalogSortMode::Alphabetical: modeDesc = tr("Сортировка: По алфавиту (А–Я)", "Sort: Alphabetical (A–Z)"); break;
         case CatalogSortMode::VariantsCount: modeDesc = tr("Сортировка: По кол-ву вариантов", "Sort: By Variants Count"); break;
@@ -8612,7 +8662,7 @@ void App::handleTouchTap(int mx, int my) {
                             {CatalogSortMode::InstalledOnly, "На консоли",  "Installed"},
                             {CatalogSortMode::IconsOnly,     "256x256",     "256x256"},
                             {CatalogSortMode::AudioOnly,     "Звук ♪",      "Audio ♪"},
-                            {CatalogSortMode::Fps60Only,     "60 FPS",      "60 FPS"},
+                            {CatalogSortMode::HevcOnly,      "HEVC ⚡",     "HEVC ⚡"},
                             {CatalogSortMode::FavoritesOnly, "Избр. ★",     "Fav ★"},
                             {CatalogSortMode::Alphabetical,  "А–Я",         "A–Z"}
                         };
@@ -10392,6 +10442,73 @@ void App::loadCatalogDockPreview(const GameCatalogEntry& entry, const Variant& v
 #else
     (void)entry; (void)variant;
 #endif
+}
+
+void App::runNetworkDiagnostics() {
+    if (m_isRunningNetDiag.load()) {
+        return;
+    }
+    m_isRunningNetDiag.store(true);
+    m_statusNotification = tr("Проверка серверов GitHub и CDN...", "Testing GitHub & CDN mirrors...");
+    m_notificationFramesRemaining = 180;
+
+    if (m_netDiagThread.joinable()) {
+        m_netDiagThread.join();
+    }
+
+    m_netDiagThread = std::thread([this]() {
+        struct Probe {
+            const char* name;
+            std::string url;
+        };
+        std::string ts = std::to_string(std::chrono::system_clock::now().time_since_epoch().count());
+        std::vector<Probe> probes = {
+            {"GitHub Raw (version.json)", std::string(Config::VERSION_CHECK_URL) + "?t=" + ts},
+            {"Fastly CDN (jsDelivr)",     std::string(Config::VERSION_CHECK_MIRROR_FASTLY)},
+            {"GCore CDN (jsDelivr)",      std::string(Config::VERSION_CHECK_MIRROR_GCORE)},
+            {"H3H-Media-Storage (Превью)", "https://fastly.jsdelivr.net/gh/Holy3holy-dev/H3H-Media-Storage@main/previews/1RSj17SlAuso-7l3BSZEdjColjt-cgGqq.jpg"}
+        };
+
+        std::ostringstream out;
+        int okCount = 0;
+        std::string tmpPath = m_platform->getAppDirectory() + "/net_diag.tmp";
+        for (const auto& p : probes) {
+            auto t0 = std::chrono::steady_clock::now();
+            std::string err;
+            std::atomic<bool> cancel{false};
+            bool ok = m_platform->downloadFile(p.url, tmpPath, nullptr, cancel, err);
+            std::remove(tmpPath.c_str());
+            auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
+                std::chrono::steady_clock::now() - t0
+            ).count();
+            if (ok) {
+                okCount++;
+                out << "[OK] " << p.name << " (" << ms << " ms)\n";
+            } else {
+                out << "[X]  " << p.name << ": " << (err.empty() ? "Ошибка" : err) << "\n";
+            }
+        }
+        if (okCount == static_cast<int>(probes.size())) {
+            out << (m_language == Language::Russian
+                ? "Все серверы доступны — каталог и превью работают!"
+                : "All mirrors reachable — catalog & previews OK!");
+        } else if (okCount > 0) {
+            out << (m_language == Language::Russian
+                ? "Часть зеркал работает — автофолбек активен."
+                : "Fallback mirrors available — app will auto-switch.");
+        } else {
+            out << (m_language == Language::Russian
+                ? "Нет доступа к сети. Проверьте Wi-Fi, 90DNS или DNS-MITM."
+                : "No network access. Check Wi-Fi, 90DNS or DNS-MITM.");
+        }
+
+        {
+            std::lock_guard<std::mutex> lock(m_netDiagMutex);
+            m_netDiagReport = out.str();
+        }
+        m_netDiagDone.store(true);
+        m_isRunningNetDiag.store(false);
+    });
 }
 
 } // namespace ui

@@ -688,9 +688,9 @@ class AutoVideoHarvester:
 
         cmd = [
             "ffmpeg", "-y", "-nostdin",
-            "-t", "30",
             "-i", str(raw_path),
-            "-vf", "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2:color=black",
+            "-t", "30",
+            "-vf", "scale=1280:720:force_original_aspect_ratio=increase:flags=lanczos,crop=1280:720",
             "-threads", "4",
             "-r", "30",
             "-pix_fmt", "yuv420p",
@@ -753,7 +753,17 @@ class AutoVideoHarvester:
     ) -> bool:
         """Download raw asset, transcode to 720p 30fps Switch format, upload to Drive, and register in catalog."""
         var_id = "v_" + hashlib.md5(asset_url.encode()).hexdigest()[:8]
-        ext = ".webm" if ".webm" in asset_url else (".webp" if ".webp" in asset_url else ".mp4")
+        url_no_q = asset_url.split("?")[0].lower()
+        if url_no_q.endswith(".webm"):
+            ext = ".webm"
+        elif url_no_q.endswith(".webp"):
+            ext = ".webp"
+        elif url_no_q.endswith(".png"):
+            ext = ".png"
+        elif url_no_q.endswith(".gif"):
+            ext = ".gif"
+        else:
+            ext = ".mp4"
         raw_file = RAW_DIR / f"{var_id}{ext}"
         out_mp4 = P720_DIR / f"{var_id}.mp4"
         out_thumb = THUMB_DIR / f"{var_id}.jpg"
