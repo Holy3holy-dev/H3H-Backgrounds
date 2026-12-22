@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T18:45:00Z",
+  "updatedAt": "2026-12-22T18:52:44Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -8574,7 +8574,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (38190КБ -> 1948КБ)"
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (38190КБ -> 1948КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_3afe64bf90ba868d.mp4",
+          "iconSizeBytes": 113192,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         },
         {
           "id": "republic-commando",
@@ -25638,7 +25644,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (27428КБ -> 1102КБ)"
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (27428КБ -> 1102КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_f0a4ae990911da8d.mp4",
+          "iconSizeBytes": 75647,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         },
         {
           "id": "sgdb_0adaba6e73",
@@ -27603,6 +27615,78 @@
           "fps": 30.0,
           "hasAudio": false,
           "notes": "Google Drive: 010050F00BC1A000_Resident_Evil_HD_Remaster.mp4"
+        },
+        {
+          "id": "sgdb_b90f3e8a28",
+          "name": "SteamGridDB Hero #4",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_f0d46fd6a8dc50d8.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_f0d46fd6a8dc50d8.jpg",
+          "sizeBytes": 2098216,
+          "sha256": "F0D46FD6A8DC50D886ED38A96ADCB01C2947A3914850BB88DA99BED8F7330B4C",
+          "durationSec": 20.0,
+          "author": "SGDB/TIBELE",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Unknown HEVC (hvc1) из SteamGridDB Hero (47500КБ -> 2049КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_49225e38002dfa9c.mp4",
+          "iconSizeBytes": 236434,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
+          "id": "sgdb_f35cf80fd7",
+          "name": "SteamGridDB Hero #5",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_c0ec10c4a529865f.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_c0ec10c4a529865f.jpg",
+          "sizeBytes": 1722334,
+          "sha256": "C0EC10C4A529865F128B5EA62DC57C55210C1F3264991440B6421B4DA8181F84",
+          "durationSec": 20.0,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Unknown HEVC (hvc1) из SteamGridDB Hero (48602КБ -> 1681КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_ea1400a9e32776c7.mp4",
+          "iconSizeBytes": 36957,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
+          "id": "sgdb_229a0e88d3",
+          "name": "SteamGridDB Hero #6",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_091acd07481b6698.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_091acd07481b6698.jpg",
+          "sizeBytes": 257928,
+          "sha256": "091ACD07481B6698445C1B395B9E2A13E00BCB7683B5C807533864896E28D1E0",
+          "durationSec": 2.5,
+          "author": "SGDB/BaturaET",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Unknown HEVC (hvc1) из SteamGridDB Hero (1851КБ -> 251КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_48ad318daf4a7698.mp4",
+          "iconSizeBytes": 64894,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -31911,7 +31995,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (1797КБ -> 452КБ)"
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (1797КБ -> 452КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_1cc9079fe6242fd6.mp4",
+          "iconSizeBytes": 30324,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         },
         {
           "id": "sgdb_17e4cc765e",
@@ -31953,7 +32043,37 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Hero: 0100CD901E498000_System_Shock_2.mp4"
+          "notes": "SteamGridDB Animated Hero: 0100CD901E498000_System_Shock_2.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_85ed2e9992d90bf2.mp4",
+          "iconSizeBytes": 77091,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
+          "id": "sgdb_7da2f62b66",
+          "name": "SteamGridDB Hero #4",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_df4a5d0f7a3fd715.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_df4a5d0f7a3fd715.jpg",
+          "sizeBytes": 5387116,
+          "sha256": "DF4A5D0F7A3FD715EE62811AB6305FDC691207BCA88EAE82FE2913968A5DC9C9",
+          "durationSec": 16.77,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Nightdive Studios HEVC (hvc1) из SteamGridDB Hero (48836КБ -> 5260КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_6ea93b76fa59b7fd.mp4",
+          "iconSizeBytes": 26991,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -34142,7 +34262,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (7700КБ -> 2962КБ)"
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (7700КБ -> 2962КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_367773b4af481750.mp4",
+          "iconSizeBytes": 136557,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         },
         {
           "id": "sgdb_04073df9be",
@@ -34184,7 +34310,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01006E001823C000_Sonic_Racing_Crossworlds___8.mp4"
+          "notes": "SteamGridDB Animated Grid: 01006E001823C000_Sonic_Racing_Crossworlds___8.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_d81a7e212543af21.mp4",
+          "iconSizeBytes": 140516,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -37207,7 +37339,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (28737КБ -> 1624КБ)"
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (28737КБ -> 1624КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_d5f5aeab2761b32e.mp4",
+          "iconSizeBytes": 18902,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         },
         {
           "id": "sgdb_2864432679",
@@ -37249,7 +37387,37 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Hero: 010029300E5C4000_The_Stanley_Parable__Ultra_Deluxe.mp4"
+          "notes": "SteamGridDB Animated Hero: 010029300E5C4000_The_Stanley_Parable__Ultra_Deluxe.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_605be3130f2de216.mp4",
+          "iconSizeBytes": 48689,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
+          "id": "sgdb_d3d0d96c23",
+          "name": "SteamGridDB WideGrid #4",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_c33f7a7ae80e511b.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_c33f7a7ae80e511b.jpg",
+          "sizeBytes": 1537050,
+          "sha256": "C33F7A7AE80E511BB4BADD14B50B0A889836D9987AB56ECB2422DF269E71BE0E",
+          "durationSec": 20.0,
+          "author": "SGDB/tby",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Crows Crows Crows HEVC (hvc1) из SteamGridDB WideGrid (26342КБ -> 1501КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_9fb80f7149b7b003.mp4",
+          "iconSizeBytes": 19996,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -37298,7 +37466,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Hero: 010032E00E6E2000_Return_of_the_Obra_Dinn.mp4"
+          "notes": "SteamGridDB Animated Hero: 010032E00E6E2000_Return_of_the_Obra_Dinn.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_fa2ef2351c1feffa.mp4",
+          "iconSizeBytes": 177041,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         },
         {
           "id": "var-f029c254",
@@ -42780,6 +42954,24 @@
           "fps": 30.0,
           "hasAudio": false,
           "notes": "SteamGridDB Animated Hero: 0100FA2024C10000_Saeko_Giantess_Dating_Sim.mp4"
+        },
+        {
+          "id": "sgdb_6a36645497",
+          "name": "SteamGridDB WideGrid #4",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_c9208ae1522c77e0.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_c9208ae1522c77e0.jpg",
+          "sizeBytes": 514364,
+          "sha256": "C9208AE1522C77E06072BB7644ECEF06F4AB91630CD6D6CB3D0F437A2BEB0DDD",
+          "durationSec": 17.9,
+          "author": "SGDB/Rosebonbon",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Serenity Forge, Hyper Real HEVC (hvc1) из SteamGridDB WideGrid (411КБ -> 502КБ)"
         }
       ]
     },
@@ -43855,6 +44047,42 @@
           "fps": 30.0,
           "hasAudio": false,
           "notes": "SteamGridDB Animated Hero: 0100C3A017834000_Prodeus.mp4"
+        },
+        {
+          "id": "sgdb_684ffd2b2b",
+          "name": "SteamGridDB Hero #4",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_c6bc7f28ecfca909.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_c6bc7f28ecfca909.jpg",
+          "sizeBytes": 3225066,
+          "sha256": "C6BC7F28ECFCA909E3552891C70D883C944715D8A34900A9438546796C268D9D",
+          "durationSec": 9.97,
+          "author": "SGDB/illeblanc",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Humble Games HEVC (hvc1) из SteamGridDB Hero (6507КБ -> 3149КБ)"
+        },
+        {
+          "id": "sgdb_7cfbda88bc",
+          "name": "SteamGridDB WideGrid #5",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_d589130a52f6173c.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_d589130a52f6173c.jpg",
+          "sizeBytes": 3135728,
+          "sha256": "D589130A52F6173C8EDB20C5FD573789F1B527971F874585AE72FBE919EBB3A8",
+          "durationSec": 9.97,
+          "author": "SGDB/hoffzen",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Humble Games HEVC (hvc1) из SteamGridDB WideGrid (1411КБ -> 3062КБ)"
         }
       ]
     },
@@ -51947,6 +52175,24 @@
           "fps": 30.0,
           "hasAudio": false,
           "notes": "SteamGridDB Animated Hero: 0100A07018F10000_Space_Roguelike_Adventure.mp4"
+        },
+        {
+          "id": "sgdb_6494a21f5b",
+          "name": "SteamGridDB WideGrid #4",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_7625464efaec6efe.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_7625464efaec6efe.jpg",
+          "sizeBytes": 2590836,
+          "sha256": "7625464EFAEC6EFE34D6E95864DC2F42A526A6E8A4D0BCC4B045A7BA6ABBEE28",
+          "durationSec": 20.0,
+          "author": "SGDB/Deck•Ninja™",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "ChiliDog Interactive HEVC (hvc1) из SteamGridDB WideGrid (3467КБ -> 2530КБ)"
         }
       ]
     },
@@ -199378,6 +199624,6 @@
     }
   ],
   "totalGames": 5451,
-  "totalVariants": 8046,
-  "lastUpdated": "2026-12-22T18:45:00Z"
+  "totalVariants": 8055,
+  "lastUpdated": "2026-12-22T18:52:44Z"
 }
