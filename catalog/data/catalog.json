@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T06:49:23Z",
+  "updatedAt": "2026-12-22T06:56:02Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -192160,9 +192160,40 @@
           "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (32485КБ -> 4448КБ)"
         }
       ]
+    },
+    {
+      "titleId": "0100BEB015604000",
+      "title": "Fatal Frame 5 Project Zero: Maiden of Black Water",
+      "publisher": "Nintendo Switch",
+      "variants": [
+        {
+          "id": "sgdb_6f2067d0a9",
+          "name": "SteamGridDB Hero #1",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_8e0131f575b9c51d.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_8e0131f575b9c51d.jpg",
+          "sizeBytes": 436668,
+          "sha256": "8E0131F575B9C51DCC308D51DA4BBC24587D4471EB8393ABEF621F3D304A228D",
+          "durationSec": 3.17,
+          "author": "SGDB/Strawble",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (15362КБ -> 426КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_8eedf835d8491ed2.mp4",
+          "iconSizeBytes": 99367,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        }
+      ]
     }
   ],
-  "totalGames": 5448,
-  "totalVariants": 7764,
-  "lastUpdated": "2026-12-22T06:49:23Z"
+  "totalGames": 5449,
+  "totalVariants": 7765,
+  "lastUpdated": "2026-12-22T06:56:02Z"
 }
