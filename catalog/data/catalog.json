@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T02:15:47Z",
+  "updatedAt": "2026-12-22T06:41:39Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -190611,6 +190611,48 @@
       "iconUrl": "https://raw.githubusercontent.com/Langegen/switch-game-collection/main/covers/0100B00B51240000.jpg",
       "variants": [
         {
+          "id": "sgdb_8e8863453b",
+          "name": "SteamGridDB Hero #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_a7553f24c1a04b56.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_a7553f24c1a04b56.jpg",
+          "sizeBytes": 1641850,
+          "sha256": "A7553F24C1A04B56A55130ED914A1F2CD756B79D797B2C6C1CEE05C895AEADC8",
+          "durationSec": 20.0,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (76048КБ -> 1603КБ)"
+        },
+        {
+          "id": "sgdb_a392ca3962",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_21b13d3cbd089849.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_21b13d3cbd089849.jpg",
+          "sizeBytes": 1282116,
+          "sha256": "21B13D3CBD0898490CEC2DCEE99B3CF5EC89B59FFE17D47B4B425F0B6B693EE2",
+          "durationSec": 20.0,
+          "author": "SGDB/TUFKAC",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (76526КБ -> 1252КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_3d81922fcffa216f.mp4",
+          "iconSizeBytes": 43053,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
           "id": "v_871fdd6a",
           "name": "Lola Del Rio Grand Theft Auto IV",
           "style": "Wallpaper Engine 60fps",
@@ -190652,7 +190694,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": true,
-          "notes": "Switch 720p 30fps H264 | RetroArch — RetroArch"
+          "notes": "Switch 720p 30fps H264 | RetroArch — RetroArch",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_5ece40700287545c.mp4",
+          "iconSizeBytes": 198235,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -191022,7 +191070,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": true,
-          "notes": "Switch 720p 30fps H264 | Max Payne 3 — Max Payne 3 Launch Trailer"
+          "notes": "Switch 720p 30fps H264 | Max Payne 3 — Max Payne 3 Launch Trailer",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_b75372f79452d49b.mp4",
+          "iconSizeBytes": 501062,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -191032,6 +191086,30 @@
       "publisher": "Nintendo Switch",
       "iconUrl": "https://raw.githubusercontent.com/Langegen/switch-game-collection/main/covers/01005A454C444101.jpg",
       "variants": [
+        {
+          "id": "sgdb_9cc2b82e8e",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_8ca04b155ef86db6.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_8ca04b155ef86db6.jpg",
+          "sizeBytes": 161169,
+          "sha256": "8CA04B155EF86DB668031966B813CF7F88986820EAEA559EA9E669F31E1677C5",
+          "durationSec": 2.43,
+          "author": "SGDB/Alexios",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (3936КБ -> 157КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_834830936f127827.mp4",
+          "iconSizeBytes": 103035,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
         {
           "id": "v_6d6f6647",
           "name": "Master Sword The Legend Of Zelda: Ocarina Of Tim",
@@ -192060,6 +192138,6 @@
     }
   ],
   "totalGames": 5447,
-  "totalVariants": 7760,
-  "lastUpdated": "2026-12-22T02:15:47Z"
+  "totalVariants": 7763,
+  "lastUpdated": "2026-12-22T06:41:39Z"
 }
