@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T18:58:56Z",
+  "updatedAt": "2026-12-22T19:07:03Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -19821,7 +19821,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "Google Drive: 0100BF00112C0000_Catherine_Full_Body.mp4"
+          "notes": "Google Drive: 0100BF00112C0000_Catherine_Full_Body.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_bad481da2a1374b4.mp4",
+          "iconSizeBytes": 74003,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -20066,7 +20072,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "Google Drive: 010032C00AC58000_Dragon_s_Dogma.mp4"
+          "notes": "Google Drive: 010032C00AC58000_Dragon_s_Dogma.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_8a151879b2df856c.mp4",
+          "iconSizeBytes": 268798,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -29789,7 +29801,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated: Caves of Qud"
+          "notes": "SteamGridDB Animated: Caves of Qud",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_41bc259e25b12443.mp4",
+          "iconSizeBytes": 27201,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -33455,7 +33473,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100B31015AF8000_Death_s_Door.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100B31015AF8000_Death_s_Door.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_440d422f55a422d9.mp4",
+          "iconSizeBytes": 11823,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -38906,7 +38930,37 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 0100AB401F136000_Guilty_Gear_Strive___Venom__Unika__Lucy.mp4"
+          "notes": "SteamGridDB Animated Grid: 0100AB401F136000_Guilty_Gear_Strive___Venom__Unika__Lucy.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_fed636fcb0510a54.mp4",
+          "iconSizeBytes": 438782,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
+          "id": "icon-sgdb-d98c4c32",
+          "name": "4IFIR HQ Video Icon #3",
+          "style": "4IFIR Video Icon",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_afb25ef5e4ed702e.mp4",
+          "previewUrl": "",
+          "sizeBytes": 50850,
+          "sha256": "",
+          "durationSec": 6.0,
+          "author": "SGDB/4IFIR",
+          "codec": "hevc",
+          "width": 256,
+          "height": 256,
+          "fps": 30.0,
+          "hasAudio": false,
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_afb25ef5e4ed702e.mp4",
+          "iconSizeBytes": 50850,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256,
+          "notes": "Bandai Namco Entertainment, SEGA HQ 256x256 HEVC icon (793КБ -> 49КБ)"
         }
       ]
     },
@@ -40691,7 +40745,37 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Grid: 01009D3008D20000_Furi_Definitive___Onnamusha.mp4"
+          "notes": "SteamGridDB Animated Grid: 01009D3008D20000_Furi_Definitive___Onnamusha.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_a00a1f1da7c8feec.mp4",
+          "iconSizeBytes": 687472,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
+          "id": "icon-sgdb-b5720019",
+          "name": "4IFIR HQ Video Icon #3",
+          "style": "4IFIR Video Icon",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_ef04deb0db5eb23d.mp4",
+          "previewUrl": "",
+          "sizeBytes": 89513,
+          "sha256": "",
+          "durationSec": 6.0,
+          "author": "SGDB/4IFIR",
+          "codec": "hevc",
+          "width": 256,
+          "height": 256,
+          "fps": 30.0,
+          "hasAudio": false,
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_ef04deb0db5eb23d.mp4",
+          "iconSizeBytes": 89513,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256,
+          "notes": "The Game Bakers HQ 256x256 HEVC icon (11055КБ -> 87КБ)"
         }
       ]
     },
@@ -45850,7 +45934,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "SteamGridDB Animated Hero: 01002CA01B18A000_Cookie_Clicker.mp4"
+          "notes": "SteamGridDB Animated Hero: 01002CA01B18A000_Cookie_Clicker.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_eb059bb2a1a6d3bf.mp4",
+          "iconSizeBytes": 204829,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -84826,7 +84916,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": true,
-          "notes": "Switch 720p 30fps H264 | Darkest Dungeon® — Official Release Trai"
+          "notes": "Switch 720p 30fps H264 | Darkest Dungeon® — Official Release Trai",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_7e54cb8e077b0014.mp4",
+          "iconSizeBytes": 231475,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -85086,7 +85182,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": true,
-          "notes": "Switch 720p 30fps H264 | Don't Starve Together — Cursed Confronta"
+          "notes": "Switch 720p 30fps H264 | Don't Starve Together — Cursed Confronta",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_5af6b7b3ffd72599.mp4",
+          "iconSizeBytes": 278379,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -199141,7 +199243,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "Xbox 360 HEVC (hvc1) из SteamGridDB Hero (922КБ -> 386КБ)"
+          "notes": "Xbox 360 HEVC (hvc1) из SteamGridDB Hero (922КБ -> 386КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_2cce05b7f45a46cb.mp4",
+          "iconSizeBytes": 136827,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         },
         {
           "id": "sgdb_273c6a7ef8",
@@ -199166,6 +199274,78 @@
           "iconCodec": "hevc",
           "iconWidth": 256,
           "iconHeight": 256
+        },
+        {
+          "id": "icon-sgdb-97b4845c",
+          "name": "4IFIR HQ Video Icon #3",
+          "style": "4IFIR Video Icon",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_14ee2f6b9a8c9efc.mp4",
+          "previewUrl": "",
+          "sizeBytes": 119537,
+          "sha256": "",
+          "durationSec": 6.0,
+          "author": "SGDB/4IFIR",
+          "codec": "hevc",
+          "width": 256,
+          "height": 256,
+          "fps": 30.0,
+          "hasAudio": false,
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_14ee2f6b9a8c9efc.mp4",
+          "iconSizeBytes": 119537,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256,
+          "notes": "Xbox 360 HQ 256x256 HEVC icon (19275КБ -> 116КБ)"
+        },
+        {
+          "id": "icon-sgdb-d197afb5",
+          "name": "4IFIR HQ Video Icon #4",
+          "style": "4IFIR Video Icon",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_8f871e946d616b88.mp4",
+          "previewUrl": "",
+          "sizeBytes": 59609,
+          "sha256": "",
+          "durationSec": 6.0,
+          "author": "SGDB/4IFIR",
+          "codec": "hevc",
+          "width": 256,
+          "height": 256,
+          "fps": 30.0,
+          "hasAudio": false,
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_8f871e946d616b88.mp4",
+          "iconSizeBytes": 59609,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256,
+          "notes": "Xbox 360 HQ 256x256 HEVC icon (6965КБ -> 58КБ)"
+        },
+        {
+          "id": "icon-sgdb-65a6b1e5",
+          "name": "4IFIR HQ Video Icon #5",
+          "style": "4IFIR Video Icon",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_e54269ab08a76a0c.mp4",
+          "previewUrl": "",
+          "sizeBytes": 236342,
+          "sha256": "",
+          "durationSec": 6.0,
+          "author": "SGDB/4IFIR",
+          "codec": "hevc",
+          "width": 256,
+          "height": 256,
+          "fps": 30.0,
+          "hasAudio": false,
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_e54269ab08a76a0c.mp4",
+          "iconSizeBytes": 236342,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256,
+          "notes": "Xbox 360 HQ 256x256 HEVC icon (14231КБ -> 230КБ)"
         }
       ]
     },
@@ -199326,7 +199506,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "Xbox 360 HEVC (hvc1) из SteamGridDB Hero (28338КБ -> 5200КБ)"
+          "notes": "Xbox 360 HEVC (hvc1) из SteamGridDB Hero (28338КБ -> 5200КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_ed4809cab28fa4b8.mp4",
+          "iconSizeBytes": 26686,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         },
         {
           "id": "sgdb_0724eccf73",
@@ -199351,6 +199537,30 @@
           "iconCodec": "hevc",
           "iconWidth": 256,
           "iconHeight": 256
+        },
+        {
+          "id": "icon-sgdb-9013ef1e",
+          "name": "4IFIR HQ Video Icon #3",
+          "style": "4IFIR Video Icon",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_dbc428de7bf55793.mp4",
+          "previewUrl": "",
+          "sizeBytes": 68645,
+          "sha256": "",
+          "durationSec": 6.0,
+          "author": "SGDB/4IFIR",
+          "codec": "hevc",
+          "width": 256,
+          "height": 256,
+          "fps": 30.0,
+          "hasAudio": false,
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_dbc428de7bf55793.mp4",
+          "iconSizeBytes": 68645,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256,
+          "notes": "Xbox 360 HQ 256x256 HEVC icon (3548КБ -> 67КБ)"
         }
       ]
     },
@@ -199913,11 +200123,59 @@
           "iconCodec": "hevc",
           "iconWidth": 256,
           "iconHeight": 256
+        },
+        {
+          "id": "sgdb_9720502c3c",
+          "name": "SteamGridDB WideGrid #3",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_ee9cff3cf8922031.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_ee9cff3cf8922031.jpg",
+          "sizeBytes": 416403,
+          "sha256": "EE9CFF3CF8922031ACFD09CBBA64AB5F7DDB350C0D822B6CC42FD3833A527BA7",
+          "durationSec": 2.67,
+          "author": "SGDB/SlyDevil",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Nintendo Switch HEVC (hvc1) из SteamGridDB WideGrid (7370КБ -> 406КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_99ba9a3125e9f195.mp4",
+          "iconSizeBytes": 42529,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
+          "id": "sgdb_4bb6550de8",
+          "name": "SteamGridDB WideGrid #4",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_00e5341400bba0f1.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_00e5341400bba0f1.jpg",
+          "sizeBytes": 493127,
+          "sha256": "00E5341400BBA0F1A3D5C620C845EDB4274FC4092BA6DB4FC55CB1085E82B95C",
+          "durationSec": 6.0,
+          "author": "SGDB/Nosebeggar",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Nintendo Switch HEVC (hvc1) из SteamGridDB WideGrid (8215КБ -> 481КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_711e5a2690014227.mp4",
+          "iconSizeBytes": 54014,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     }
   ],
   "totalGames": 5451,
-  "totalVariants": 8065,
-  "lastUpdated": "2026-12-22T18:58:56Z"
+  "totalVariants": 8073,
+  "lastUpdated": "2026-12-22T19:07:03Z"
 }
