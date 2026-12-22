@@ -41,13 +41,19 @@ def _detect_local_proxy() -> Optional[str]:
     return None
 
 
-def _build_opener() -> urllib.request.OpenerDirector:
+def _build_direct_opener() -> urllib.request.OpenerDirector:
+    """Прямое соединение без системных/локальных прокси."""
+    return urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
+def _build_proxy_opener() -> Optional[urllib.request.OpenerDirector]:
+    """Резервный opener через локальный HTTP-прокси (только при сбое прямого канала)."""
     proxy = _detect_local_proxy()
     if proxy:
         return urllib.request.build_opener(
             urllib.request.ProxyHandler({"http": proxy, "https": proxy})
         )
-    return urllib.request.build_opener()
+    return None
 
 
 def _probe_video_info(video_path: Path) -> Dict[str, Any]:
@@ -183,20 +189,33 @@ class SteamGridDBClient:
 
     def __init__(self, api_key: Optional[str] = None):
         self.api_key = api_key.strip() if api_key else self.DEFAULT_API_KEY
-        self._opener = _build_opener()
+        self._direct_opener = _build_direct_opener()
+        self._proxy_opener = _build_proxy_opener()
+        self.had_network_error = False
+
+    def reset_error_flag(self) -> None:
+        """Сбрасывает флаг сетевой ошибки перед обработкой следующей игры."""
+        self.had_network_error = False
 
     def _get_headers(self) -> Dict[str, str]:
         return {
             "Authorization": f"Bearer {self.api_key}",
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) H3H-HEVC-Harvester/1.6",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) H3H-HEVC-Harvester/1.7",
             "Accept": "application/json",
+            "Connection": "close",
         }
 
     def _fetch_json_with_retry(self, url: str, retries: int = 2) -> Optional[Dict[str, Any]]:
-        req = urllib.request.Request(url, headers=self._get_headers())
+        openers = [self._direct_opener]
+        if self._proxy_opener is not None:
+            openers.append(self._proxy_opener)
+
+        last_err: Optional[Exception] = None
         for attempt in range(retries + 1):
+            opener = openers[0] if attempt < retries else openers[-1]
+            req = urllib.request.Request(url, headers=self._get_headers())
             try:
-                with self._opener.open(req, timeout=25) as resp:
+                with opener.open(req, timeout=25) as resp:
                     return json.loads(resp.read().decode("utf-8"))
             except urllib.error.HTTPError as he:
                 if he.code == 429:
@@ -204,12 +223,14 @@ class SteamGridDBClient:
                     continue
                 if he.code in (400, 401, 403, 404):
                     return None
-                if attempt == retries:
-                    logger.warning("SteamGridDB HTTP %s: %s", he.code, url)
+                last_err = he
+                time.sleep(1.0)
             except Exception as e:
-                if attempt == retries:
-                    logger.warning("SteamGridDB request failed after %d retries: %s (%s)", retries, url, e)
-                time.sleep(1.2)
+                last_err = e
+                time.sleep(1.0)
+
+        self.had_network_error = True
+        logger.warning("SteamGridDB request failed after %d retries: %s (%s)", retries, url, last_err)
         return None
 
     def search_game(self, query: str) -> List[Dict[str, Any]]:
@@ -223,37 +244,47 @@ class SteamGridDBClient:
             return data.get("data", [])
         return []
 
-    def get_animated_heroes(self, game_id: int) -> List[Dict[str, Any]]:
+    def _fetch_paginated_animated(self, base_endpoint: str, max_pages: int = 2) -> List[Dict[str, Any]]:
+        """Забирает до max_pages страниц анимированных ассетов (до 50 на страницу)."""
+        all_items: List[Dict[str, Any]] = []
+        seen_urls = set()
+        sep = "&" if "?" in base_endpoint else "?"
+        for page in range(max_pages):
+            url = f"{base_endpoint}{sep}page={page}"
+            data = self._fetch_json_with_retry(url)
+            if not data or not data.get("success"):
+                break
+            batch = data.get("data", []) or []
+            if not batch:
+                break
+            for item in batch:
+                u = item.get("url", "")
+                if u and u not in seen_urls:
+                    seen_urls.add(u)
+                    all_items.append(item)
+            if len(batch) < 50:
+                break
+        return all_items
+
+    def get_animated_heroes(self, game_id: int, max_pages: int = 2) -> List[Dict[str, Any]]:
         """Анимированные Heroes (1920x620 / 3840x1240) — лучший источник для 16:9 фонов."""
-        url = f"{self.BASE_URL}/heroes/game/{game_id}?types=animated&nsfw=false&epilepsy=false&humor=false"
-        data = self._fetch_json_with_retry(url)
-        if data and data.get("success"):
-            return data.get("data", [])
-        return []
+        endpoint = f"{self.BASE_URL}/heroes/game/{game_id}?types=animated&nsfw=false&epilepsy=false&humor=false"
+        return self._fetch_paginated_animated(endpoint, max_pages=max_pages)
 
-    def get_animated_wide_grids(self, game_id: int) -> List[Dict[str, Any]]:
+    def get_animated_wide_grids(self, game_id: int, max_pages: int = 2) -> List[Dict[str, Any]]:
         """Анимированные широкие Grids (920x430, 460x215) — второй источник для 16:9 фонов."""
-        url = f"{self.BASE_URL}/grids/game/{game_id}?types=animated&dimensions=920x430,460x215&nsfw=false&epilepsy=false&humor=false"
-        data = self._fetch_json_with_retry(url)
-        if data and data.get("success"):
-            return data.get("data", [])
-        return []
+        endpoint = f"{self.BASE_URL}/grids/game/{game_id}?types=animated&dimensions=920x430,460x215&nsfw=false&epilepsy=false&humor=false"
+        return self._fetch_paginated_animated(endpoint, max_pages=max_pages)
 
-    def get_animated_square_grids(self, game_id: int) -> List[Dict[str, Any]]:
+    def get_animated_square_grids(self, game_id: int, max_pages: int = 2) -> List[Dict[str, Any]]:
         """Анимированные квадратные Grids (512x512, 1024x1024) — идеальны для 256x256 видеоиконок."""
-        url = f"{self.BASE_URL}/grids/game/{game_id}?types=animated&dimensions=512x512,1024x1024&nsfw=false&epilepsy=false&humor=false"
-        data = self._fetch_json_with_retry(url)
-        if data and data.get("success"):
-            return data.get("data", [])
-        return []
+        endpoint = f"{self.BASE_URL}/grids/game/{game_id}?types=animated&dimensions=512x512,1024x1024&nsfw=false&epilepsy=false&humor=false"
+        return self._fetch_paginated_animated(endpoint, max_pages=max_pages)
 
-    def get_animated_portrait_grids(self, game_id: int) -> List[Dict[str, Any]]:
+    def get_animated_portrait_grids(self, game_id: int, max_pages: int = 2) -> List[Dict[str, Any]]:
         """Анимированные портретные Grids (600x900) — резервный источник для 256x256 видеоиконок."""
-        url = f"{self.BASE_URL}/grids/game/{game_id}?types=animated&dimensions=600x900&nsfw=false&epilepsy=false&humor=false"
-        data = self._fetch_json_with_retry(url)
-        if data and data.get("success"):
-            return data.get("data", [])
-        return []
+        endpoint = f"{self.BASE_URL}/grids/game/{game_id}?types=animated&dimensions=600x900&nsfw=false&epilepsy=false&humor=false"
+        return self._fetch_paginated_animated(endpoint, max_pages=max_pages)
 
     def get_animated_grids(self, game_id: int) -> List[Dict[str, Any]]:
         """Все анимированные Grids (совместимость со Studio)."""
@@ -263,21 +294,42 @@ class SteamGridDBClient:
             return data.get("data", [])
         return []
 
-    def _download_raw(self, art_url: str, dst_path: Path, timeout: int = 45) -> bool:
-        req = urllib.request.Request(
-            art_url,
-            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"},
-        )
-        try:
-            with self._opener.open(req, timeout=timeout) as resp:
-                data = resp.read()
-            if not data or len(data) < 1024:
-                return False
-            dst_path.write_bytes(data)
-            return True
-        except Exception as e:
-            logger.warning("Download failed for %s: %s", art_url, e)
-            return False
+    def _download_raw(self, art_url: str, dst_path: Path, timeout: int = 60) -> bool:
+        openers = [self._direct_opener]
+        if self._proxy_opener is not None:
+            openers.append(self._proxy_opener)
+
+        last_err: Optional[Exception] = None
+        for attempt in range(3):
+            opener = openers[0] if attempt < 2 else openers[-1]
+            req = urllib.request.Request(
+                art_url,
+                headers={
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+                    "Connection": "close",
+                },
+            )
+            try:
+                with opener.open(req, timeout=timeout) as resp:
+                    data = resp.read()
+                if not data or len(data) < 1024:
+                    return False
+                dst_path.write_bytes(data)
+                return True
+            except urllib.error.HTTPError as he:
+                if he.code in (400, 403, 404, 410):
+                    # Файл удалён с CDN SteamGridDB — не помечаем как обрыв сети, чтобы не зацикливать очередь
+                    logger.info("Dead CDN asset (%d) skipped: %s", he.code, art_url)
+                    return False
+                last_err = he
+                time.sleep(1.2)
+            except Exception as e:
+                last_err = e
+                time.sleep(1.2)
+
+        self.had_network_error = True
+        logger.warning("Download failed for %s: %s", art_url, last_err)
+        return False
 
     def download_and_convert_hevc(
         self,
