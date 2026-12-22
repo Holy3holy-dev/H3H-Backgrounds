@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T01:25:05Z",
+  "updatedAt": "2026-12-22T02:15:47Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -135082,7 +135082,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": true,
-          "notes": "Switch 720p 30fps H264 | Over the Alps — Over the Alps - Coming S"
+          "notes": "Switch 720p 30fps H264 | Over the Alps — Over the Alps - Coming S",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_274e560632be8aff.mp4",
+          "iconSizeBytes": 21558,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -136392,6 +136398,24 @@
       "publisher": "Nintendo Switch",
       "iconUrl": "https://raw.githubusercontent.com/Langegen/switch-game-collection/main/covers/01001330155EC000.jpg",
       "variants": [
+        {
+          "id": "sgdb_f97f33521f",
+          "name": "SteamGridDB Hero #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_ab7bea1af0118744.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_ab7bea1af0118744.jpg",
+          "sizeBytes": 106821,
+          "sha256": "AB7BEA1AF0118744208CE4CC6F0018249AA41EE0B8AE0569591D578E3F06D381",
+          "durationSec": 0.6,
+          "author": "SGDB/rmdeb",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (203КБ -> 104КБ)"
+        },
         {
           "id": "v_70bc6799",
           "name": "Grapple Dogs: Cosmic Canines — Accolades Trailer",
@@ -192036,6 +192060,6 @@
     }
   ],
   "totalGames": 5447,
-  "totalVariants": 7759,
-  "lastUpdated": "2026-12-22T01:25:05Z"
+  "totalVariants": 7760,
+  "lastUpdated": "2026-12-22T02:15:47Z"
 }
