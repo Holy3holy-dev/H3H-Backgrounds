@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T06:56:02Z",
+  "updatedAt": "2026-12-22T07:12:36Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -192191,9 +192191,40 @@
           "iconHeight": 256
         }
       ]
+    },
+    {
+      "titleId": "0100D1C00C700000",
+      "title": "Guilty Gear: 20th Anniversary Edition + XX Accent Core Plus R",
+      "publisher": "Nintendo Switch",
+      "variants": [
+        {
+          "id": "sgdb_f95060f02f",
+          "name": "SteamGridDB Hero #1",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_88ffed4c1cc641ff.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_88ffed4c1cc641ff.jpg",
+          "sizeBytes": 2453342,
+          "sha256": "88FFED4C1CC641FF865B1835137C96F44059ED2CF300761B898E64AF54EC4946",
+          "durationSec": 7.87,
+          "author": "SGDB/9sEYE",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (7959КБ -> 2395КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_852b4c30896e3485.mp4",
+          "iconSizeBytes": 91118,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        }
+      ]
     }
   ],
-  "totalGames": 5449,
-  "totalVariants": 7765,
-  "lastUpdated": "2026-12-22T06:56:02Z"
+  "totalGames": 5450,
+  "totalVariants": 7766,
+  "lastUpdated": "2026-12-22T07:12:36Z"
 }
