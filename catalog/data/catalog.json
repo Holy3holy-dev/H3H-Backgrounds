@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T06:41:39Z",
+  "updatedAt": "2026-12-22T06:44:47Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -192135,9 +192135,34 @@
           "iconHeight": 256
         }
       ]
+    },
+    {
+      "titleId": "0100D4E01E49E000",
+      "title": "The Thing Remastered",
+      "publisher": "Nintendo Switch",
+      "variants": [
+        {
+          "id": "sgdb_5e3865ef14",
+          "name": "SteamGridDB Hero #1",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_f4fb75080a5b2d98.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_f4fb75080a5b2d98.jpg",
+          "sizeBytes": 4555502,
+          "sha256": "F4FB75080A5B2D9875033E1B4A9940F7255775174A5FF9F224064D027E8EBDBB",
+          "durationSec": 20.0,
+          "author": "SGDB/Classic Shooter",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (32485КБ -> 4448КБ)"
+        }
+      ]
     }
   ],
-  "totalGames": 5447,
-  "totalVariants": 7763,
-  "lastUpdated": "2026-12-22T06:41:39Z"
+  "totalGames": 5448,
+  "totalVariants": 7764,
+  "lastUpdated": "2026-12-22T06:44:47Z"
 }
