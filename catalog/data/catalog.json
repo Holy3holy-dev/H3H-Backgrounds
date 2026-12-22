@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T16:20:59Z",
+  "updatedAt": "2026-12-22T16:28:47Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -17533,6 +17533,120 @@
           "iconWidth": 256,
           "iconHeight": 256,
           "notes": "4IFIR 256x256 Ultra-HQ v2 (Lanczos + CAS 0.45 + Seamless xfade + High@Slow CRF 15)"
+        },
+        {
+          "id": "sgdb_2a410c9fb0",
+          "name": "SteamGridDB Hero #6",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_81029094a4a0a4c2.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_81029094a4a0a4c2.jpg",
+          "sizeBytes": 1474213,
+          "sha256": "81029094A4A0A4C22270B11E07D848D18AB075D239D7374FB3651C86EAC412D6",
+          "durationSec": 6.93,
+          "author": "SGDB/Lmaclittle",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Unknown HEVC (hvc1) из SteamGridDB Hero (5512КБ -> 1439КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_952195f80232d8ce.mp4",
+          "iconSizeBytes": 116703,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
+          "id": "sgdb_1ae6f73211",
+          "name": "SteamGridDB Hero #7",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_51a6525f10382cbf.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_51a6525f10382cbf.jpg",
+          "sizeBytes": 3334718,
+          "sha256": "51A6525F10382CBF4459FA5FB7B26784E0A1A63DCF3E05A25A3703F9D85A7D78",
+          "durationSec": 10.37,
+          "author": "SGDB/Lmaclittle",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Unknown HEVC (hvc1) из SteamGridDB Hero (9936КБ -> 3256КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_c6125e460e8f3a83.mp4",
+          "iconSizeBytes": 111345,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
+          "id": "sgdb_d7b0cf9815",
+          "name": "SteamGridDB Hero #8",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_5c229f039b1da013.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_5c229f039b1da013.jpg",
+          "sizeBytes": 1744775,
+          "sha256": "5C229F039B1DA013AFD5671ECEC9AD60B791DC0FC4DA9AE09FEFE9DA5D34379A",
+          "durationSec": 5.13,
+          "author": "SGDB/NicNamSam",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Unknown HEVC (hvc1) из SteamGridDB Hero (7985КБ -> 1703КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_ad71ae7f1e16ee4d.mp4",
+          "iconSizeBytes": 115646,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
+          "id": "sgdb_ae6d33ecf7",
+          "name": "SteamGridDB WideGrid #9",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_e8232958ee471b52.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_e8232958ee471b52.jpg",
+          "sizeBytes": 1510454,
+          "sha256": "E8232958EE471B529091EDE45324CAE3C00664160254710CF8A30D45029C88A7",
+          "durationSec": 20.0,
+          "author": "SGDB/Lmaclittle",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Unknown HEVC (hvc1) из SteamGridDB WideGrid (12989КБ -> 1475КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_4091c58236c47066.mp4",
+          "iconSizeBytes": 179801,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
+          "id": "sgdb_1f693cb4ba",
+          "name": "SteamGridDB WideGrid #10",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_59b8ccba5572b7e1.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_59b8ccba5572b7e1.jpg",
+          "sizeBytes": 1547761,
+          "sha256": "59B8CCBA5572B7E14C0BE05A411C2F808CE7D247700254BE7E66E80080865DED",
+          "durationSec": 20.0,
+          "author": "SGDB/Lmaclittle",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Unknown HEVC (hvc1) из SteamGridDB WideGrid (13049КБ -> 1511КБ)"
         }
       ]
     },
@@ -23917,7 +24031,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (5681КБ -> 2515КБ)"
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (5681КБ -> 2515КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_4b000e196f96b24c.mp4",
+          "iconSizeBytes": 106467,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         },
         {
           "id": "var-1KLI1ajU",
@@ -25693,7 +25813,37 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "Google Drive: 010086B00B41E000_Resident_Evil_4.mp4"
+          "notes": "Google Drive: 010086B00B41E000_Resident_Evil_4.mp4",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_e6518c4ec0e49ee1.mp4",
+          "iconSizeBytes": 96091,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        },
+        {
+          "id": "icon-sgdb-3531a9c2",
+          "name": "4IFIR HQ Video Icon #3",
+          "style": "4IFIR Video Icon",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_ba16272aacf3eae9.mp4",
+          "previewUrl": "",
+          "sizeBytes": 189031,
+          "sha256": "",
+          "durationSec": 6.0,
+          "author": "SGDB/4IFIR",
+          "codec": "hevc",
+          "width": 256,
+          "height": 256,
+          "fps": 30.0,
+          "hasAudio": false,
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_ba16272aacf3eae9.mp4",
+          "iconSizeBytes": 189031,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256,
+          "notes": "Unknown HQ 256x256 HEVC icon (18176КБ -> 184КБ)"
         }
       ]
     },
@@ -54171,6 +54321,30 @@
           "iconWidth": 256,
           "iconHeight": 256,
           "notes": "4IFIR 256x256 Video Icon (Atmospheric Cinematic Loop)"
+        },
+        {
+          "id": "sgdb_1783f8d349",
+          "name": "SteamGridDB WideGrid #11",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_538bb2127ac9b71d.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_538bb2127ac9b71d.jpg",
+          "sizeBytes": 6388548,
+          "sha256": "538BB2127AC9B71DC3AA57730AAF7FF9D57A574E5E85C5750F3F19669CE3E73B",
+          "durationSec": 20.0,
+          "author": "SGDB/MrAZuki",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Nintendo Switch HEVC (hvc1) из SteamGridDB WideGrid (24611КБ -> 6238КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_1728c13f4842eee3.mp4",
+          "iconSizeBytes": 416238,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         }
       ]
     },
@@ -54195,7 +54369,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (1050КБ -> 546КБ)"
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (1050КБ -> 546КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_fae2d08796c6d168.mp4",
+          "iconSizeBytes": 100909,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         },
         {
           "id": "sgdb_9d7f64a457",
@@ -54213,7 +54393,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (35922КБ -> 994КБ)"
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (35922КБ -> 994КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_525628e2858a2826.mp4",
+          "iconSizeBytes": 183297,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         },
         {
           "id": "v_83a0c2fa",
@@ -86680,7 +86866,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": false,
-          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (19514КБ -> 1072КБ)"
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (19514КБ -> 1072КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_c900a0c9bc8ca1e4.mp4",
+          "iconSizeBytes": 318109,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         },
         {
           "id": "sgdb_ecdb37bb6f",
@@ -86722,7 +86914,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": true,
-          "notes": "Switch 720p 30fps H264 | Sonic Frontiers Starfall"
+          "notes": "Switch 720p 30fps H264 | Sonic Frontiers Starfall",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_e9aed1276d62c74e.mp4",
+          "iconSizeBytes": 101454,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         },
         {
           "id": "v_53c8a2a6",
@@ -86740,7 +86938,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": true,
-          "notes": "Switch 720p 30fps H264 | Sonic The Hedgehog"
+          "notes": "Switch 720p 30fps H264 | Sonic The Hedgehog",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_42a893d9c60f1ae3.mp4",
+          "iconSizeBytes": 192662,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         },
         {
           "id": "v_aecabc13",
@@ -86758,7 +86962,13 @@
           "height": 720,
           "fps": 30.0,
           "hasAudio": true,
-          "notes": "Switch 720p 30fps H264 | Sonic Explosion"
+          "notes": "Switch 720p 30fps H264 | Sonic Explosion",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_56e02ba8fc3e510d.mp4",
+          "iconSizeBytes": 41020,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
         },
         {
           "id": "v_0038bbd9",
@@ -195184,6 +195394,6 @@
     }
   ],
   "totalGames": 5451,
-  "totalVariants": 7885,
-  "lastUpdated": "2026-12-22T16:20:59Z"
+  "totalVariants": 7892,
+  "lastUpdated": "2026-12-22T16:28:47Z"
 }
