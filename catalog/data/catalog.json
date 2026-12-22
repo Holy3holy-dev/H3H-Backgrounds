@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T07:57:24Z",
+  "updatedAt": "2026-12-22T09:24:01Z",
   "games": [
     {
       "titleId": "0100000000010000",
@@ -192222,9 +192222,58 @@
           "iconHeight": 256
         }
       ]
+    },
+    {
+      "titleId": "0100658013E42000",
+      "title": "Grand Theft Auto: San Andreas - The",
+      "publisher": "Nintendo Switch",
+      "variants": [
+        {
+          "id": "sgdb_bcd42eec15",
+          "name": "SteamGridDB WideGrid #2",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_d70ae4da425b6bd1.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_d70ae4da425b6bd1.jpg",
+          "sizeBytes": 550270,
+          "sha256": "D70AE4DA425B6BD106891112DCD346EB97261744DA2761D402574F0CD6D57630",
+          "durationSec": 6.0,
+          "author": "SGDB/Nosebeggar",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB WideGrid (9396КБ -> 537КБ)"
+        },
+        {
+          "id": "sgdb_4a14bff89a",
+          "name": "SteamGridDB Hero #1",
+          "style": "SteamGridDB HEVC",
+          "version": "1.0",
+          "url": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-main-09/gh_5f63513f09a46e4d.mp4",
+          "previewUrl": "https://raw.githubusercontent.com/Holy3holy-dev/H3H-Media-Storage/main/previews/gh_5f63513f09a46e4d.jpg",
+          "sizeBytes": 207242,
+          "sha256": "5F63513F09A46E4D05A18858B9F7C735A8E26A4BADDDCA9F46834F28FEE22CB0",
+          "durationSec": 2.97,
+          "author": "SGDB/Nosebeggar",
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "hasAudio": false,
+          "notes": "Latitude HEVC (hvc1) из SteamGridDB Hero (9761КБ -> 202КБ)",
+          "hasIcon": true,
+          "iconUrl": "https://github.com/Holy3holy-dev/H3H-Media-Storage/releases/download/media-icons-02/gh_9eb754a5ff807c2c.mp4",
+          "iconSizeBytes": 103240,
+          "iconCodec": "hevc",
+          "iconWidth": 256,
+          "iconHeight": 256
+        }
+      ]
     }
   ],
-  "totalGames": 5450,
-  "totalVariants": 7766,
-  "lastUpdated": "2026-12-22T07:57:24Z"
+  "totalGames": 5451,
+  "totalVariants": 7768,
+  "lastUpdated": "2026-12-22T09:24:01Z"
 }
